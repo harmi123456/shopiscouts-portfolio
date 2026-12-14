@@ -1,0 +1,47 @@
+.theme-reveal {
+  position: fixed;
+  z-index: 10050;
+  pointer-events: none;
+  border-radius: 50%;
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(0);
+  transform-origin: center center;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  contain: layout style paint;
+}
+
+html.theme-reveal-active {
+  overflow: hidden;
+}
+
+html.theme-reveal-active,
+html.theme-reveal-active * {
+  transition: none !important;
+}
+
+html.theme-settle,
+html.theme-settle * {
+  transition:
+    background-color 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+    background 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+    fill 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+    stroke 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+    outline-color 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html.theme-settle img,
+html.theme-settle video,
+html.theme-settle canvas {
+  transition: opacity 0.38s cubic-bezier(0.16, 1, 0.3, 1), filter 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.theme-settle,
+  html.theme-settle * {
+    transition: none !important;
+  }
+}

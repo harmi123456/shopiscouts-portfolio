@@ -1,0 +1,27 @@
+#smooth-wrapper {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+#smooth-content {
+  width: 100%;
+  max-width: 100%;
+  overflow: clip;
+}
+
+html.gsap-smooth-active,
+html.gsap-smooth-active body {
+  overscroll-behavior: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #smooth-wrapper {
+    position: relative;
+    height: auto;
+    overflow: visible;
+  }
+}

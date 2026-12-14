@@ -1,0 +1,158 @@
+/* Master button: contact-section__connect + site-btn--motion */
+.site-btn--motion {
+  --site-btn-fg: var(--bone);
+  --site-btn-surface: var(--bg);
+  --site-btn-hover-fg: var(--black);
+  --site-btn-hover-bg: var(--green);
+  --site-btn-hover-border: var(--green);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42em;
+  border: 1px solid color-mix(in srgb, var(--site-btn-fg) 42%, transparent);
+  cursor: pointer;
+  padding: 0.72em 1.15em;
+  background: color-mix(in srgb, var(--site-btn-surface) 62%, transparent);
+  color: var(--site-btn-fg);
+  font: 600 clamp(0.7rem, 1.35vw, 0.8125rem) / 1.2 var(--b);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 99px 99px 99px 31px;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transition:
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.35s var(--ease),
+    border-color 0.35s var(--ease),
+    background 0.35s var(--ease),
+    background-color 0.35s var(--ease),
+    text-shadow 0.35s var(--ease),
+    opacity 0.25s var(--ease);
+}
+
+button.site-btn--motion {
+  appearance: none;
+  -webkit-appearance: none;
+  font-family: inherit;
+}
+
+.site-btn--motion:hover,
+.site-btn--motion:focus-visible {
+  color: var(--site-btn-hover-fg);
+  border-color: var(--site-btn-hover-border);
+  background: var(--site-btn-hover-bg);
+  text-shadow: none;
+}
+
+.site-btn--motion:disabled {
+  opacity: 0.72;
+  cursor: wait;
+}
+
+.site-btn__arrow {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 0.95em;
+  height: 0.95em;
+  line-height: 0;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-btn__arrow svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Contact section tokens */
+.contact-section__connect.site-btn--motion {
+  --site-btn-fg: var(--ct-fg);
+  --site-btn-surface: var(--ct-bg);
+  --site-btn-hover-fg: var(--ct-bg);
+  --site-btn-hover-bg: var(--ct-accent);
+  --site-btn-hover-border: var(--ct-accent);
+  text-shadow: var(--ct-shadow);
+}
+
+/* Layout-only modifiers (no alternate visual system) */
+.site-btn--motion--full {
+  width: 100%;
+}
+
+.site-btn--motion--menu {
+  margin: -8px 0;
+  padding: 0.72em 1.15em;
+  background: color-mix(in srgb, var(--site-btn-surface) 62%, transparent);
+  color: var(--site-btn-fg);
+  font-family: var(--d);
+  font-size: clamp(0.7rem, 1.35vw, 0.8125rem);
+  letter-spacing: 0.12em;
+}
+
+.site-btn--motion--menu .sq {
+  width: 9px;
+  height: 9px;
+  background: var(--green);
+  transition: transform 0.7s var(--ease);
+}
+
+.site-btn--motion--menu .lb {
+  display: block;
+  height: 1em;
+  overflow: hidden;
+}
+
+.site-btn--motion--menu .lb span {
+  display: block;
+  height: 1em;
+  line-height: 1;
+  transition: transform 0.7s var(--ease);
+}
+
+.mn-open .site-btn--motion--menu .lb span {
+  transform: translateY(-100%);
+}
+
+.mn-open .site-btn--motion--menu .sq {
+  transform: rotate(225deg);
+}
+
+.site-btn--motion--compact {
+  padding: 0.55rem 0.75rem;
+  font-size: 10px;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  button.site-btn--motion:not(:disabled):not(.social-dock__handle):not(.contact-drawer__close):hover,
+  button.site-btn--motion:not(:disabled):not(.social-dock__handle):not(.contact-drawer__close):focus-visible,
+  a.site-btn--motion:hover,
+  a.site-btn--motion:focus-visible {
+    transform: translateY(-3px);
+    border-radius: 99px 30px 99px 99px;
+  }
+
+  button.site-btn--motion:not(:disabled):hover .site-btn__arrow,
+  button.site-btn--motion:not(:disabled):focus-visible .site-btn__arrow,
+  a.site-btn--motion:hover .site-btn__arrow,
+  a.site-btn--motion:focus-visible .site-btn__arrow {
+    transform: translate(3px, -3px);
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-btn--motion,
+  .site-btn__arrow {
+    transition: none;
+  }
+
+  .site-btn--motion:not(:disabled):hover,
+  .site-btn--motion:not(:disabled):focus-visible {
+    transform: none;
+  }
+}

@@ -1,0 +1,936 @@
+
+
+.testimonial-block {
+  grid-column-gap: var(--_size-variables---global-sizes--size-xl);
+  grid-row-gap: var(--_size-variables---global-sizes--size-xxl);
+  grid-template-rows: auto;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-columns: 1fr;
+  display: grid;
+}
+
+
+
+.testimonial-card {
+  padding: var(--_size-variables---global-sizes--size-l);
+  grid-column-gap: var(--_size-variables---global-sizes--size-s);
+  grid-row-gap: var(--_size-variables---global-sizes--size-s);
+  background-color: var(--color-style--gray);
+  grid-template-rows: auto;
+  grid-template-columns: .6fr .4fr;
+  grid-auto-columns: 1fr;
+  display: grid;
+}
+
+
+
+.testimonial-card.review {
+  padding: var(--_size-variables---global-sizes--size-xl);
+  grid-column-gap: var(--_size-variables---global-sizes--size-l);
+  grid-row-gap: var(--_size-variables---global-sizes--size-l);
+}
+
+
+
+.testimonial-left {
+  background-color: var(--color-style--white);
+  position: relative;
+  overflow: hidden;
+}
+
+
+
+.testimonial-right {
+  padding: var(--_size-variables---global-sizes--size-l);
+  grid-column-gap: var(--_size-variables---global-sizes--size-xl);
+  grid-row-gap: var(--_size-variables---global-sizes--size-xl);
+  background-color: var(--color-style--white);
+  flex-flow: column;
+  justify-content: space-between;
+  display: flex;
+}
+
+
+
+.testimonial-right.review {
+  padding: var(--_size-variables---global-sizes--size-xxl);
+}
+
+
+
+.testimonial-video {
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0%;
+}
+
+
+
+.testimonial-wrapp {
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  padding: var(--_size-variables---global-sizes--size-l);
+  background-color: var(--color-style--white);
+  pointer-events: none;
+  flex-flow: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  display: flex;
+  position: relative;
+}
+
+
+
+.testimonial-wrapp.review {
+  padding: var(--_size-variables---global-sizes--size-xxl);
+}
+
+
+
+.testimonial-5-star {
+  width: auto;
+  height: var(--_size-variables---global-sizes--size-xxl);
+  color: var(--color-style--neutral);
+}
+
+
+
+.testimonial-5-star.review {
+  height: var(--_size-variables---global-sizes--size-3xl);
+  color: #fc0;
+}
+
+
+
+.testimonial-except {
+  margin-top: var(--_size-variables---global-sizes--size-l);
+  margin-bottom: var(--_size-variables---global-sizes--size-4xl);
+  font-family: var(--_typography---text-extra-large--font);
+  font-size: var(--_typography---text-extra-large--size);
+  line-height: var(--_typography---text-extra-large--height);
+  font-weight: var(--_typography---text-extra-large--weight);
+}
+
+
+
+.testimonial-author {
+  grid-column-gap: var(--_size-variables---global-sizes--size-xs);
+  grid-row-gap: var(--_size-variables---global-sizes--size-xs);
+  justify-content: flex-start;
+  align-items: center;
+  display: flex;
+}
+
+
+
+.testimonial-author.review {
+  grid-column-gap: var(--_size-variables---global-sizes--size-s);
+  grid-row-gap: var(--_size-variables---global-sizes--size-s);
+}
+
+
+
+.testimonial-icon {
+  width: var(--_size-variables---global-sizes--size-4xl);
+  height: var(--_size-variables---global-sizes--size-4xl);
+  object-fit: cover;
+  flex: none;
+}
+
+
+
+.testimonial-wrap.video {
+  padding-bottom: var(--_size-variables---global-sizes--size-l);
+  padding-left: var(--_size-variables---global-sizes--size-m);
+  background-image: linear-gradient(180deg, var(--color-style--transparent), var(--color-style--neutral));
+  flex-flow: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  display: flex;
+  position: absolute;
+  inset: 0%;
+}
+
+
+
+.testimonial-name {
+  font-family: var(--font-family--heading);
+  color: var(--color-style--neutral);
+}
+
+
+
+.testimonial-name.review {
+  font-family: var(--_typography---heading-06--font);
+  font-size: var(--_typography---heading-06--size);
+  line-height: var(--_typography---heading-06--height);
+  font-weight: var(--_typography---heading-06--weight);
+}
+
+
+
+.testimonial-name.video {
+  z-index: 5;
+  color: var(--color-style--white);
+  position: relative;
+}
+
+
+
+.testimonial-desig {
+  font-family: var(--_typography---text-small--font);
+  font-size: var(--_typography---text-small--size);
+  line-height: var(--_typography---text-small--height);
+  font-weight: var(--font-weight--medium);
+}
+
+
+
+.testimonial-desig.video {
+  z-index: 5;
+  color: var(--color-style--off-white);
+  position: relative;
+}
+
+
+
+.testimonial-quote {
+  right: var(--_size-variables---global-sizes--size-l);
+  bottom: var(--_size-variables---global-sizes--size-l);
+  z-index: 5;
+  width: var(--_size-variables---global-sizes--size-2xl);
+  height: var(--_size-variables---global-sizes--size-2xl);
+  position: absolute;
+}
+
+
+
+.testimonial-quote.review {
+  width: var(--_size-variables---global-sizes--size-4xl);
+  height: var(--_size-variables---global-sizes--size-4xl);
+}
+
+
+
+.testimonial-quote.video {
+  z-index: 5;
+  color: var(--color-style--off-white);
+}
+
+
+
+.testimonial-info {
+  grid-column-gap: var(--_size-variables---global-sizes--size-s);
+  grid-row-gap: var(--_size-variables---global-sizes--size-s);
+  flex-flow: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  display: flex;
+}
+
+
+
+.testimonial-line {
+  width: 100%;
+  height: var(--_size-variables---global-sizes--size-tiny);
+  background-color: var(--color-style--gray);
+}
+
+
+
+.testimonial-num {
+  grid-column-gap: var(--_size-variables---global-sizes--size-xs);
+  grid-row-gap: var(--_size-variables---global-sizes--size-xs);
+  justify-content: flex-start;
+  align-items: flex-start;
+  display: flex;
+}
+
+
+
+.testimonial-num-text {
+  font-family: var(--_typography---heading-05--font);
+  color: var(--color-style--neutral);
+  font-size: var(--_typography---heading-05--size);
+  line-height: var(--_typography---heading-05--height);
+  font-weight: var(--_typography---heading-05--weight);
+}
+
+
+
+.testimonial-num-text.review {
+  font-family: var(--_typography---heading-03--font);
+  font-size: var(--_typography---heading-03--size);
+  line-height: var(--_typography---heading-03--height);
+  font-weight: var(--_typography---heading-03--weight);
+}
+
+
+
+.testimonial-num-icon {
+  width: var(--_size-variables---global-sizes--size-s);
+  height: var(--_size-variables---global-sizes--size-s);
+  color: #83cf8f;
+}
+
+
+
+.testimonial-num-icon.review {
+  width: var(--_size-variables---global-sizes--size-m);
+  height: var(--_size-variables---global-sizes--size-m);
+}
+
+
+
+.testimonial-text.review {
+  font-family: var(--_typography---text-extra-large--font);
+  font-size: var(--_typography---text-extra-large--size);
+  line-height: var(--_typography---text-extra-large--height);
+  font-weight: var(--_typography---text-extra-large--weight);
+}
+
+
+
+.marquee-section {
+  padding-top: var(--global-variables--section-gap);
+  background-color: var(--color-style--off-white);
+}
+
+
+
+.marquee-block {
+  grid-column-gap: var(--_size-variables---global-sizes--size-xl);
+  grid-row-gap: var(--_size-variables---global-sizes--size-xl);
+  flex-flow: column;
+  display: flex;
+}
+
+
+
+.marquee-loop {
+  display: flex;
+}
+
+
+
+.marquee-loop.left {
+  color: var(--color-style--dark-gray);
+  justify-content: flex-start;
+}
+
+
+
+.marquee-loop.right {
+  color: var(--color-style--neutral);
+  justify-content: flex-end;
+}
+
+
+
+.marquee-wrap {
+  flex: none;
+  justify-content: flex-start;
+  align-items: center;
+  display: flex;
+}
+
+
+
+.marquee-text {
+  margin-right: var(--_size-variables---global-sizes--size-l);
+  flex: none;
+}
+
+
+
+.marquee-icon {
+  width: var(--_size-variables---global-sizes--size-6xl);
+  margin-right: var(--_size-variables---global-sizes--size-l);
+  flex: none;
+}
+
+
+
+.feedback-block {
+  height: 600vh;
+  position: relative;
+}
+
+
+
+.feedback-sticky {
+  flex-flow: column;
+  justify-content: center;
+  min-height: 100vh;
+  display: flex;
+  position: sticky;
+  top: 0;
+  overflow: hidden;
+}
+
+
+
+.feedback-loop {
+  padding-top: var(--_size-variables---global-sizes--size-xxl);
+  padding-bottom: var(--_size-variables---global-sizes--size-xxl);
+  background-color: var(--color-style--neutral);
+  color: var(--color-style--white);
+  display: flex;
+}
+
+
+
+.feedback-wrapp {
+  z-index: 1;
+  grid-column-gap: 10vw;
+  grid-row-gap: 10vw;
+  perspective: 1000px;
+  flex-flow: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  display: flex;
+  position: absolute;
+  inset: 0% auto 0% 0%;
+}
+
+
+
+.feedback-review {
+  width: 100%;
+  height: 100%;
+  padding: var(--_size-variables---global-sizes--size-xxl);
+  border: var(--_size-variables---global-sizes--size-tiny) solid var(--color-style--gray);
+  background-color: var(--color-style--off-white);
+  flex-flow: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  display: flex;
+  position: absolute;
+}
+
+
+
+.feedback-review.front {
+  transform-style: preserve-3d;
+  transform: none;
+}
+
+
+
+.feedback-review.back {
+  border-color: var(--color-style--dark-gray);
+  background-color: var(--color-style--neutral);
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+  transform: rotateX(0)rotateY(180deg)rotateZ(0);
+}
+
+
+
+.feedback-card {
+  width: 500px;
+  height: 330px;
+  transform-style: preserve-3d;
+  position: absolute;
+  transform: none;
+}
+
+
+
+.feedback-star {
+  width: auto;
+  height: var(--_size-variables---global-sizes--size-3xl);
+  color: #fc0;
+}
+
+
+
+.feedback-text {
+  font-family: var(--_typography---text-extra-large--font);
+  font-size: var(--_typography---text-extra-large--size);
+  line-height: var(--_typography---text-extra-large--height);
+  font-weight: var(--_typography---text-extra-large--weight);
+}
+
+
+
+.feedback-auth {
+  grid-column-gap: var(--_size-variables---global-sizes--size-m);
+  grid-row-gap: var(--_size-variables---global-sizes--size-m);
+  justify-content: flex-start;
+  align-items: center;
+  display: flex;
+}
+
+
+
+.feedback-icon {
+  width: var(--_size-variables---global-sizes--size-4xl);
+  height: var(--_size-variables---global-sizes--size-4xl);
+  object-fit: cover;
+  flex: none;
+}
+
+
+
+.feedback-name {
+  font-family: var(--_typography---heading-05--font);
+  color: var(--color-style--neutral);
+  font-size: var(--_typography---heading-05--size);
+  line-height: var(--_typography---heading-05--height);
+  font-weight: var(--_typography---heading-05--weight);
+}
+
+
+
+.feedback-desig {
+  font-family: var(--_typography---text-small--font);
+  font-size: var(--_typography---text-small--size);
+  line-height: var(--_typography---text-small--height);
+  font-weight: var(--font-weight--medium);
+}
+
+
+
+.developer-marquee {
+  display: flex;
+}
+
+
+
+  .testimonial-card.review {
+    padding: var(--_size-variables---global-sizes--size-xxl);
+    grid-column-gap: var(--_size-variables---global-sizes--size-xl);
+    grid-row-gap: var(--_size-variables---global-sizes--size-xl);
+  }
+
+
+
+  .testimonial-right, .testimonial-wrapp {
+    padding: var(--_size-variables---global-sizes--size-xl);
+  }
+
+
+
+  .testimonial-5-star.review {
+    height: var(--_size-variables---global-sizes--size-4xl);
+  }
+
+
+
+  .testimonial-except {
+    margin-bottom: var(--_size-variables---global-sizes--size-5xl);
+  }
+
+
+
+  .testimonial-icon.review, .testimonial-quote.review {
+    width: var(--_size-variables---global-sizes--size-5xl);
+    height: var(--_size-variables---global-sizes--size-5xl);
+  }
+
+
+
+  .marquee-block {
+    grid-column-gap: var(--_size-variables---global-sizes--size-xxl);
+    grid-row-gap: var(--_size-variables---global-sizes--size-xxl);
+  }
+
+
+
+  .marquee-text {
+    margin-right: var(--_size-variables---global-sizes--size-xl);
+  }
+
+
+
+  .marquee-icon {
+    width: var(--_size-variables---global-sizes--size-8xl);
+    margin-right: var(--_size-variables---global-sizes--size-xl);
+  }
+
+
+
+  .feedback-loop {
+    padding-top: var(--_size-variables---global-sizes--size-4xl);
+    padding-bottom: var(--_size-variables---global-sizes--size-4xl);
+  }
+
+
+
+  .feedback-review {
+    padding: var(--_size-variables---global-sizes--size-3xl);
+  }
+
+
+
+  .feedback-card {
+    width: 575px;
+    height: 380px;
+  }
+
+
+
+  .feedback-star {
+    height: var(--_size-variables---global-sizes--size-4xl);
+  }
+
+
+
+  .feedback-icon {
+    width: var(--_size-variables---global-sizes--size-5xl);
+    height: var(--_size-variables---global-sizes--size-5xl);
+  }
+
+
+
+  .testimonial-block {
+    grid-column-gap: var(--_size-variables---global-sizes--size-xxl);
+    grid-row-gap: var(--_size-variables---global-sizes--size-3xl);
+  }
+
+
+
+  .testimonial-card {
+    padding: var(--_size-variables---global-sizes--size-xl);
+    grid-column-gap: var(--_size-variables---global-sizes--size-m);
+    grid-row-gap: var(--_size-variables---global-sizes--size-m);
+  }
+
+
+
+  .testimonial-card.review {
+    padding: var(--_size-variables---global-sizes--size-3xl);
+    grid-column-gap: var(--_size-variables---global-sizes--size-2xl);
+    grid-row-gap: var(--_size-variables---global-sizes--size-2xl);
+  }
+
+
+
+  .testimonial-right.review {
+    padding: var(--_size-variables---global-sizes--size-3xl);
+  }
+
+
+
+  .testimonial-5-star.review {
+    height: var(--_size-variables---global-sizes--size-5xl);
+  }
+
+
+
+  .testimonial-except {
+    margin-bottom: var(--_size-variables---global-sizes--size-6xl);
+  }
+
+
+
+  .testimonial-author.review {
+    grid-column-gap: var(--_size-variables---global-sizes--size-m);
+    grid-row-gap: var(--_size-variables---global-sizes--size-m);
+  }
+
+
+
+  .testimonial-icon.review {
+    width: var(--_size-variables---global-sizes--size-6xl);
+    height: var(--_size-variables---global-sizes--size-6xl);
+  }
+
+
+
+  .testimonial-quote {
+    right: var(--_size-variables---global-sizes--size-xl);
+    bottom: var(--_size-variables---global-sizes--size-xl);
+  }
+
+
+
+  .testimonial-quote.review {
+    width: var(--_size-variables---global-sizes--size-6xl);
+    height: var(--_size-variables---global-sizes--size-6xl);
+  }
+
+
+
+  .testimonial-num-icon.review {
+    width: var(--_size-variables---global-sizes--size-l);
+    height: var(--_size-variables---global-sizes--size-l);
+  }
+
+
+
+  .marquee-block {
+    grid-column-gap: var(--_size-variables---global-sizes--size-3xl);
+    grid-row-gap: var(--_size-variables---global-sizes--size-3xl);
+  }
+
+
+
+  .marquee-text {
+    margin-right: var(--_size-variables---global-sizes--size-2xl);
+  }
+
+
+
+  .marquee-icon {
+    width: var(--_size-variables---global-sizes--size-10xl);
+    margin-right: var(--_size-variables---global-sizes--size-2xl);
+  }
+
+
+
+  .feedback-loop {
+    padding-top: var(--_size-variables---global-sizes--size-6xl);
+    padding-bottom: var(--_size-variables---global-sizes--size-6xl);
+  }
+
+
+
+  .feedback-review {
+    padding: var(--_size-variables---global-sizes--size-4xl);
+  }
+
+
+
+  .feedback-card {
+    width: 690px;
+    height: 480px;
+  }
+
+
+
+  .feedback-star {
+    height: var(--_size-variables---global-sizes--size-5xl);
+  }
+
+
+
+  .feedback-icon {
+    width: var(--_size-variables---global-sizes--size-6xl);
+    height: var(--_size-variables---global-sizes--size-6xl);
+  }
+
+
+
+  .testimonial-block {
+    grid-column-gap: var(--_size-variables---global-sizes--size-l);
+    grid-row-gap: var(--_size-variables---global-sizes--size-l);
+    flex-flow: column;
+    grid-template-columns: 1fr;
+    display: flex;
+  }
+
+
+
+  .testimonial-card.review {
+    padding: var(--_size-variables---global-sizes--size-l);
+  }
+
+
+
+  .testimonial-wrapp {
+    pointer-events: auto;
+  }
+
+
+
+  .marquee-block {
+    grid-column-gap: var(--_size-variables---global-sizes--size-l);
+    grid-row-gap: var(--_size-variables---global-sizes--size-l);
+  }
+
+
+
+  .marquee-text {
+    margin-right: var(--_size-variables---global-sizes--size-m);
+  }
+
+
+
+  .marquee-icon {
+    width: var(--_size-variables---global-sizes--size-4xl);
+    margin-right: var(--_size-variables---global-sizes--size-m);
+  }
+
+
+
+  .feedback-loop {
+    padding-top: var(--_size-variables---global-sizes--size-xl);
+    padding-bottom: var(--_size-variables---global-sizes--size-xl);
+  }
+
+
+
+  .feedback-card {
+    width: 430px;
+  }
+
+
+
+  .testimonial-card {
+    padding: var(--_size-variables---global-sizes--size-m);
+  }
+
+
+
+  .testimonial-card.review {
+    padding: var(--_size-variables---global-sizes--size-m);
+    grid-column-gap: var(--_size-variables---global-sizes--size-m);
+    grid-row-gap: var(--_size-variables---global-sizes--size-m);
+    flex-flow: column;
+    grid-template-columns: 1fr;
+    display: flex;
+  }
+
+
+
+  .testimonial-right.review, .testimonial-wrapp.review {
+    padding: var(--_size-variables---global-sizes--size-l);
+  }
+
+
+
+  .testimonial-5-star.review {
+    height: var(--_size-variables---global-sizes--size-xxl);
+  }
+
+
+
+  .marquee-block {
+    grid-column-gap: var(--_size-variables---global-sizes--size-m);
+    grid-row-gap: var(--_size-variables---global-sizes--size-m);
+  }
+
+
+
+  .marquee-text {
+    margin-right: var(--_size-variables---global-sizes--size-s);
+  }
+
+
+
+  .marquee-icon {
+    width: var(--_size-variables---global-sizes--size-xxl);
+    margin-right: var(--_size-variables---global-sizes--size-s);
+  }
+
+
+
+  .feedback-loop {
+    padding-top: var(--_size-variables---global-sizes--size-m);
+    padding-bottom: var(--_size-variables---global-sizes--size-m);
+  }
+
+
+
+  .feedback-review {
+    padding: var(--_size-variables---global-sizes--size-xl);
+  }
+
+
+
+  .testimonial-card {
+    padding: var(--_size-variables---global-sizes--size-s);
+    grid-column-gap: var(--_size-variables---global-sizes--size-xs);
+    grid-row-gap: var(--_size-variables---global-sizes--size-xs);
+    flex-flow: column;
+    display: flex;
+  }
+
+
+
+  .testimonial-card.review {
+    grid-column-gap: var(--_size-variables---global-sizes--size-s);
+    grid-row-gap: var(--_size-variables---global-sizes--size-s);
+  }
+
+
+
+  .testimonial-left {
+    width: 100%;
+  }
+
+
+
+  .testimonial-left.video {
+    height: 215px;
+  }
+
+
+
+  .testimonial-right {
+    padding: var(--_size-variables---global-sizes--size-m);
+    grid-column-gap: var(--_size-variables---global-sizes--size-l);
+    grid-row-gap: var(--_size-variables---global-sizes--size-l);
+  }
+
+
+
+  .testimonial-wrapp {
+    padding: var(--_size-variables---global-sizes--size-m);
+  }
+
+
+
+  .testimonial-except {
+    margin-top: var(--_size-variables---global-sizes--size-s);
+    margin-bottom: var(--_size-variables---global-sizes--size-xxl);
+  }
+
+
+
+  .testimonial-author.review {
+    grid-column-gap: var(--_size-variables---global-sizes--size-xs);
+    grid-row-gap: var(--_size-variables---global-sizes--size-xs);
+  }
+
+
+
+  .testimonial-icon.review, .testimonial-quote.review {
+    width: var(--_size-variables---global-sizes--size-3xl);
+    height: var(--_size-variables---global-sizes--size-3xl);
+  }
+
+
+
+  .testimonial-info {
+    grid-column-gap: var(--_size-variables---global-sizes--size-xs);
+    grid-row-gap: var(--_size-variables---global-sizes--size-xs);
+  }
+
+
+
+  .marquee-block {
+    grid-column-gap: var(--_size-variables---global-sizes--size-s);
+    grid-row-gap: var(--_size-variables---global-sizes--size-s);
+  }
+
+
+
+  .marquee-text {
+    margin-right: var(--_size-variables---global-sizes--size-xs);
+  }
+
+
+
+  .marquee-icon {
+    width: var(--_size-variables---global-sizes--size-2xl);
+    margin-right: var(--_size-variables---global-sizes--size-xs);
+  }
+
+
+
+  .feedback-review {
+    padding: var(--_size-variables---global-sizes--size-m);
+  }
+
+
+
+  .feedback-card {
+    width: 270px;
+  }

@@ -1,0 +1,88 @@
+:root {
+  --black: #000000;
+  --white: #ffffff;
+  --green: #93be4a;
+  --acid: var(--green);
+  --d: 'Big Shoulders Display', 'BSD Fallback', Impact, sans-serif;
+  --b: 'Familjen Grotesk', 'FG Fallback', system-ui, sans-serif;
+  --pad: clamp(20px, 3.334vw, 48px);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #000000;
+  --fg: #ffffff;
+  --bone: var(--fg);
+  --surface: #050505;
+  --smoke: color-mix(in srgb, var(--white) 55%, var(--black));
+  --dim: color-mix(in srgb, var(--white) 22%, var(--black));
+  --bridge: #10100f;
+  --nav-fg: #ffffff;
+  --nav-blend: difference;
+  --border: color-mix(in srgb, var(--white) 14%, var(--black));
+  --selection-bg: var(--green);
+  --selection-fg: var(--black);
+  --toggle-track: color-mix(in srgb, var(--white) 10%, var(--black));
+  --toggle-thumb: var(--green);
+  --toggle-icon: var(--white);
+
+  --hero-dot-active: #93be4a;
+  --hero-dot-idle: #ffffff;
+  --hero-accent-wash: color-mix(in srgb, var(--green) 4%, var(--black));
+  --hero-headline: #ffffff;
+  --hero-body: var(--smoke);
+  --hero-scroll: var(--smoke);
+
+  --toggle-label: #ffffff;
+
+  --stw-dark-bg: #1c1c1b;
+  --stw-light-bg: #f9efe7;
+  --stw-title-on-dark: #f9efe7;
+  --stw-title-muted: #333333;
+  --stw-dot-inactive: rgba(0, 0, 0, 0.2);
+  --stw-dot-active: #93be4a;
+  --stw-end-bg: transparent;
+  --stw-accent-wash: color-mix(in srgb, var(--green) 6%, transparent);
+  --stw-selection-bg: #333333;
+  --stw-selection-fg: #f9efe7;
+}
+
+html[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f0ece5;
+  --fg: #000000;
+  --bone: #000000;
+  --surface: #f6f3ee;
+  --smoke: color-mix(in srgb, var(--black) 48%, var(--white));
+  --dim: color-mix(in srgb, var(--black) 18%, var(--white));
+  --bridge: #e4dfd6;
+  --nav-fg: #ffffff;
+  --nav-blend: difference;
+  --border: color-mix(in srgb, var(--black) 12%, var(--white));
+  --selection-bg: color-mix(in srgb, var(--green) 65%, var(--white));
+  --selection-fg: #141414;
+  --toggle-track: color-mix(in srgb, var(--black) 8%, var(--white));
+  --toggle-thumb: var(--green);
+  --toggle-icon: #141414;
+
+  --hero-dot-active: #93be4a;
+  --hero-dot-idle: #000000;
+  --hero-accent-wash: color-mix(in srgb, var(--green) 14%, var(--white));
+  --hero-headline: #000000;
+  --hero-body: color-mix(in srgb, var(--black) 56%, var(--white));
+  --hero-scroll: color-mix(in srgb, var(--black) 52%, var(--white));
+
+  --toggle-label: #000000;
+
+  --stw-dark-bg: #ddd8cf;
+  --stw-light-bg: #f2ede4;
+  --stw-title-on-dark: #000000;
+  --stw-title-muted: #2e2e2c;
+  --stw-dot-inactive: rgba(20, 20, 20, 0.1);
+  --stw-dot-active: #93be4a;
+  --stw-end-bg: #000000;
+  --stw-accent-wash: color-mix(in srgb, var(--green) 10%, transparent);
+  --stw-selection-bg: var(--green);
+  --stw-selection-fg: #141414;
+}

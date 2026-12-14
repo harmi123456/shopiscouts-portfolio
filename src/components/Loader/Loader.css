@@ -1,0 +1,170 @@
+.f-ld {
+  --loader-black: #0f0000;
+  --loader-accent: var(--green);
+  --loader-ink: #ffffff;
+  --loader-gutter: 40px;
+  --loader-mono: 'Geist Mono', ui-monospace, monospace;
+
+  z-index: 200;
+  display: none;
+  position: fixed;
+  inset: 0;
+  height: 100dvh;
+  font-size: 16px;
+  color: var(--loader-ink);
+  pointer-events: auto;
+}
+
+html.f-loading .f-ld {
+  display: block;
+}
+
+html.f-loading,
+html.f-loading body {
+  overflow: clip;
+}
+
+.f-ld__sheet {
+  position: absolute;
+  inset: 0;
+  background: var(--loader-accent);
+}
+
+.f-ld__panel {
+  position: absolute;
+  inset: 0;
+  background: var(--loader-black);
+  will-change: transform;
+}
+
+.f-ld__content {
+  position: absolute;
+  inset: 0;
+}
+
+.f-ld__mark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max-content;
+  max-width: min(90vw, 420px);
+  min-height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.f-ld__mark-inner {
+  position: relative;
+  display: inline-block;
+}
+
+.f-ld__mark-ghost,
+.f-ld__mark-fill {
+  margin: 0;
+  font: 500 clamp(1.35rem, 3.6vw, 2.125rem) / 1 var(--b);
+  letter-spacing: -0.035em;
+  text-transform: lowercase;
+  white-space: nowrap;
+  color: var(--loader-ink);
+}
+
+.f-ld__mark-ghost {
+  opacity: 0.2;
+}
+
+.f-ld__mark-fill {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0% 100% 0% 0%);
+}
+
+.f-ld__labels {
+  position: absolute;
+  left: var(--loader-gutter);
+  bottom: 45px;
+  display: grid;
+  font: 500 12px / 1 var(--loader-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.f-ld__label {
+  grid-area: 1 / 1;
+  margin-bottom: -0.25em;
+  padding-bottom: 0.25em;
+  white-space: nowrap;
+  visibility: hidden;
+}
+
+.f-ld__mask {
+  display: inline-block;
+  overflow: hidden;
+  margin-bottom: -0.25em;
+  padding-bottom: 0.25em;
+  vertical-align: bottom;
+}
+
+.f-ld__char {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.f-ld__count {
+  position: absolute;
+  right: var(--loader-gutter);
+  bottom: 40px;
+  display: flex;
+  align-items: flex-start;
+  margin: 0;
+  font: 400 clamp(72px, 12.5vw, 216px) / 0.78 var(--loader-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.06em;
+}
+
+.f-ld__pct {
+  margin: 0.08em 0 0 0.22em;
+  font-size: 0.26em;
+  line-height: 1;
+  letter-spacing: 0;
+  opacity: 0.55;
+}
+
+.f-ld__bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0.5em;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  background: var(--loader-accent);
+  will-change: transform;
+}
+
+@media (max-width: 749px) {
+  .f-ld__mark {
+    max-width: min(calc(100vw - 32px), 280px);
+    min-height: 50px;
+  }
+
+  .f-ld__mark-ghost,
+  .f-ld__mark-fill {
+    font-size: clamp(1.15rem, 5.8vw, 1.5rem);
+    white-space: normal;
+    text-wrap: balance;
+  }
+
+  .f-ld__labels {
+    left: 16px;
+    bottom: 32px;
+  }
+
+  .f-ld__count {
+    right: 16px;
+    bottom: 30px;
+    font-size: clamp(64px, 24vw, 120px);
+  }
+}

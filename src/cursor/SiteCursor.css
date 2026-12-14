@@ -1,0 +1,26 @@
+@media (min-width: 1025px) {
+  html.site-cursor,
+  html.site-cursor body {
+    cursor: url('/assets/cursor/green-cursor.webp') 7 2, auto !important;
+  }
+
+  html.site-cursor a,
+  html.site-cursor button,
+  html.site-cursor input[type='submit'],
+  html.site-cursor input[type='button'],
+  html.site-cursor select,
+  html.site-cursor [role='button'],
+  html.site-cursor .btn,
+  html.site-cursor label[for] {
+    cursor: url('/assets/cursor/green-pointer.webp') 12 2, pointer !important;
+  }
+
+  html.site-cursor input:not([type='submit']):not([type='button']):not([type='checkbox']):not(
+      [type='radio']
+    ),
+  html.site-cursor textarea,
+  html.site-cursor select,
+  html.site-cursor [contenteditable='true'] {
+    cursor: text !important;
+  }
+}

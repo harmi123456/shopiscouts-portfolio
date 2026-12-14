@@ -1,0 +1,43 @@
+export const HOW_SERVICES = [
+  {
+    id: '01',
+    index: 0,
+    bg: '#C6F432',
+    fg: '#1d2a00',
+    title: 'Shopify Theme Development',
+    description: 'The basic functionality of a Shopify store with customization options',
+    link: null,
+    sticker: 'custom-quote',
+  },
+  {
+    id: '02',
+    index: 1,
+    bg: '#FF7AC6',
+    fg: '#3d0a26',
+    title: 'Website Design',
+    description: 'Basic 4-5 pages website',
+    link: '/contact',
+    sticker: null,
+  },
+  {
+    id: '03',
+    index: 2,
+    bg: '#2E90FA',
+    fg: '#ffffff',
+    title: 'WordPress Theme Development',
+    description: 'Basic 4-5 pages website',
+    link: '/contact',
+    sticker: 'spark',
+  },
+  {
+    id: '04',
+    index: 3,
+    bg: '#ED4A1C',
+    fg: '#ffffff',
+    title: 'Emailer Design',
+    description:
+      '4-5 Emailer compatibility with Gmail, Mailchimp, Outlook, and other platforms.',
+    link: '/contact',
+    sticker: 'from-price',
+  },
+]

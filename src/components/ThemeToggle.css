@@ -1,0 +1,293 @@
+.theme-toggle {
+  --tt-track: #a9a9af;
+  --tt-thumb-dark: #17171a;
+  --tt-thumb-light: #f4f4f6;
+  --tt-on-track: #1b1b1f;
+  --tt-on-thumb-dark: #a9a9af;
+  --tt-on-thumb-light: #1b1b1f;
+  --tt-spring: cubic-bezier(0.34, 1.48, 0.64, 1);
+  --tt-scene: 0.55s var(--tt-spring);
+
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 4px 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: inherit;
+  mix-blend-mode: normal;
+  font-family: var(--b);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 4px;
+  border-radius: 999px;
+}
+
+.theme-toggle__track {
+  position: relative;
+  display: block;
+  width: 56px;
+  height: 30px;
+  border-radius: 999px;
+  overflow: visible;
+  isolation: isolate;
+}
+
+.theme-toggle__scene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  background: var(--tt-track);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--white) 22%, transparent),
+    inset 0 -1px 0 color-mix(in srgb, var(--black) 12%, transparent);
+  transition:
+    background var(--tt-scene),
+    background-color var(--tt-scene),
+    box-shadow var(--tt-scene);
+}
+
+.theme-toggle__scene::before,
+.theme-toggle__scene::after {
+  content: '';
+  position: absolute;
+  border-radius: inherit;
+  pointer-events: none;
+  transition:
+    opacity 0.58s var(--tt-spring),
+    transform 0.62s var(--tt-spring);
+}
+
+.theme-toggle__scene::before {
+  inset: -35% -20%;
+  opacity: 0.85;
+  filter: blur(10px);
+}
+
+.theme-toggle__scene::after {
+  inset: 0;
+  opacity: 0.55;
+  background: linear-gradient(
+    168deg,
+    color-mix(in srgb, var(--white) 42%, transparent) 0%,
+    transparent 42%,
+    color-mix(in srgb, var(--black) 8%, transparent) 100%
+  );
+}
+
+.theme-toggle:not(.is-dark) .theme-toggle__scene {
+  background: linear-gradient(
+    138deg,
+    color-mix(in srgb, var(--bg) 88%, var(--white) 12%) 0%,
+    var(--bridge) 48%,
+    color-mix(in srgb, var(--green) 14%, var(--surface) 86%) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--white) 70%, transparent),
+    inset 0 -1px 0 color-mix(in srgb, var(--black) 6%, transparent),
+    0 1px 2px color-mix(in srgb, var(--black) 8%, transparent);
+}
+
+.theme-toggle:not(.is-dark) .theme-toggle__scene::before {
+  background: radial-gradient(
+    ellipse 90% 110% at 22% 62%,
+    color-mix(in srgb, var(--green) 28%, var(--white)) 0%,
+    transparent 68%
+  );
+  transform: translate(6%, 4%) scale(1.02);
+}
+
+.theme-toggle.is-dark .theme-toggle__scene {
+  background: linear-gradient(
+    142deg,
+    color-mix(in srgb, var(--tt-thumb-dark) 88%, var(--black) 12%) 0%,
+    #252528 45%,
+    color-mix(in srgb, var(--green) 10%, #141416) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--white) 10%, transparent),
+    inset 0 -2px 4px color-mix(in srgb, var(--black) 45%, transparent);
+}
+
+.theme-toggle.is-dark .theme-toggle__scene::before {
+  background: radial-gradient(
+    ellipse 95% 120% at 78% 28%,
+    color-mix(in srgb, var(--green) 22%, transparent) 0%,
+    transparent 70%
+  );
+  transform: translate(-8%, 6%) scale(1.05);
+}
+
+.theme-toggle.is-dark .theme-toggle__scene::after {
+  opacity: 0.35;
+  background: linear-gradient(
+    155deg,
+    color-mix(in srgb, var(--white) 12%, transparent) 0%,
+    transparent 50%,
+    color-mix(in srgb, var(--black) 35%, transparent) 100%
+  );
+}
+
+.theme-toggle__glyph {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  width: 16px;
+  height: 16px;
+  color: var(--tt-on-track);
+  transform: translateY(-50%);
+  transition:
+    opacity 0.42s ease,
+    transform 0.55s var(--tt-spring);
+}
+
+.theme-toggle__glyph--moon {
+  left: 10px;
+}
+
+.theme-toggle__glyph--sun {
+  right: 10px;
+}
+
+.theme-toggle__icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.theme-toggle__sun-dots--solid .theme-toggle__sun-core {
+  opacity: 0;
+}
+
+.theme-toggle:not(.is-dark) .theme-toggle__glyph--moon {
+  opacity: 1;
+}
+
+.theme-toggle.is-dark .theme-toggle__glyph--moon {
+  opacity: 0;
+  transform: translateY(-50%) scale(0.88);
+}
+
+.theme-toggle:not(.is-dark) .theme-toggle__glyph--sun {
+  opacity: 0;
+  transform: translateY(-50%) scale(0.88);
+}
+
+.theme-toggle.is-dark .theme-toggle__glyph--sun {
+  opacity: 1;
+}
+
+.theme-toggle__thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  z-index: 2;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--tt-thumb-dark);
+  box-shadow: none;
+  transform: translateX(0);
+  transition: transform 0.58s var(--tt-spring);
+  will-change: transform;
+}
+
+.theme-toggle:not(.is-dark) .theme-toggle__thumb {
+  background: var(--tt-thumb-light);
+}
+
+.theme-toggle__thumb.is-light {
+  transform: translateX(26px);
+}
+
+.theme-toggle__thumb-icon {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.theme-toggle.is-dark .theme-toggle__thumb-icon {
+  color: var(--tt-on-thumb-dark);
+}
+
+.theme-toggle:not(.is-dark) .theme-toggle__thumb-icon {
+  color: var(--tt-on-thumb-light);
+}
+
+.theme-toggle__icon--thumb {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  transition:
+    opacity 0.38s ease,
+    transform 0.55s var(--tt-spring);
+}
+
+.theme-toggle__icon--thumb-moon {
+  opacity: 0;
+  transform: scale(0.62) rotate(-14deg);
+}
+
+.theme-toggle__icon--thumb-sun {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+.theme-toggle.is-dark .theme-toggle__icon--thumb-moon {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+.theme-toggle.is-dark .theme-toggle__icon--thumb-sun {
+  opacity: 0;
+  transform: scale(0.62) rotate(14deg);
+}
+
+.theme-toggle__label {
+  min-width: 3.2em;
+  text-align: left;
+  opacity: 0.88;
+  mix-blend-mode: normal;
+  color: var(--toggle-label);
+  transition: color 0.45s var(--ease);
+}
+
+@media (max-width: 760px) {
+  .theme-toggle__label {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle__thumb,
+  .theme-toggle__scene,
+  .theme-toggle__scene::before,
+  .theme-toggle__scene::after,
+  .theme-toggle__glyph,
+  .theme-toggle__icon--thumb {
+    transition: none !important;
+  }
+}
+
+.theme-toggle--dock {
+  position: fixed;
+  left: var(--pad);
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  z-index: 31;
+  padding: 6px;
+  margin: -6px;
+  mix-blend-mode: normal;
+  color: var(--fg);
+}
