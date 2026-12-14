@@ -59,7 +59,6 @@ export default function Contact() {
       <div className="contact-section__bg f-kw-bg" aria-hidden>
         <div className="contact-section__grain f-kw-grain" ref={waveRef} data-paper-shader="" />
       </div>
-      <div className="contact-section__fade" aria-hidden="true" />
       <h2 id="contact-heading" className="sr-only">
         Contact
       </h2>

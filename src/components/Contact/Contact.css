@@ -47,11 +47,6 @@
     linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.12) 42%, rgba(0, 0, 0, 0.58) 100%);
 }
 
-/* Hero-style fade layer (light mode only — see html[data-theme='light'] rules below) */
-.contact-section__fade {
-  display: none;
-}
-
 .contact-section__grain.f-kw-grain {
   position: absolute;
   inset: 0;
@@ -75,44 +70,9 @@
 
 .contact-section__screen {
   position: relative;
-  z-index: 2;
+  z-index: 1;
   width: 100%;
   min-height: clamp(14rem, 38vh, 22rem);
-}
-
-/* Light mode: soft page-color blends (mirrors .banner-root .hero__fade technique) */
-html[data-theme='light'] .contact-section::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 1;
-  height: clamp(56px, 10vh, 112px);
-  pointer-events: none;
-  background: linear-gradient(
-    180deg,
-    var(--bg) 0%,
-    color-mix(in srgb, var(--bg) 72%, transparent) 46%,
-    transparent 100%
-  );
-}
-
-html[data-theme='light'] .contact-section__fade {
-  display: block;
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 1;
-  height: 34%;
-  pointer-events: none;
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--bg) 0%, transparent) 0%,
-    color-mix(in srgb, var(--bg) 75%, transparent) 45%,
-    var(--bg) 80%
-  );
 }
 
 .contact-section__screen::before {
