@@ -358,7 +358,8 @@ html[data-theme='dark'] .banner-root .atf-meta__l:first-child {
   }
 
   .banner-root .hero__inner {
-    height: calc(var(--atf-hero) + 18svh);
+    height: 100%;
+    min-height: 100svh;
   }
 
   .banner-root .hero__gradient::before {
@@ -373,7 +374,7 @@ html[data-theme='dark'] .banner-root .atf-meta__l:first-child {
 
   .banner-root .atf-what {
     top: auto;
-    bottom: calc(16vh + 24px);
+    bottom: clamp(92px, 12.5svh, 124px);
     right: calc(var(--gutter) + var(--atf-dock-inset));
     grid-template-columns: minmax(0, 1fr);
     row-gap: 16px;

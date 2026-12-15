@@ -50,7 +50,7 @@ html[data-theme='dark'] {
 
 html[data-theme='light'] {
   color-scheme: light;
-  --bg: #f0ece5;
+  --bg: #fafafa;
   --fg: #000000;
   --bone: #000000;
   --surface: #f6f3ee;

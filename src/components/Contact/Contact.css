@@ -27,12 +27,24 @@
   overflow: hidden;
 }
 
+html[data-theme='light'] .contact-section__bg.f-kw-bg {
+  background: #fafafa;
+}
+
+html[data-theme='light'] .contact-section {
+  --ct-fg: #000000;
+  --ct-shadow: 0 2px 28px rgba(255, 255, 255, 0.55), 0 0 1px rgba(255, 255, 255, 0.85);
+}
+
+html[data-theme='light'] .contact-section:hover{
+  --ct-shadow: 0 2px 28px rgba(0, 0, 0, 0.55), 0 0 1px rgba(0, 0, 0, 0.85);
+}
+
 .contact-section__bg.f-kw-bg::before {
   content: '';
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: url('/assets/melon-hero/hero-still-1600.webp') 50% 42% / cover no-repeat;
   filter: hue-rotate(108deg) saturate(0.92) brightness(0.32);
   opacity: 0.72;
 }
@@ -42,9 +54,9 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background:
+  /* background:
     radial-gradient(ellipse 90% 80% at 50% 48%, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.62) 72%),
-    linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.12) 42%, rgba(0, 0, 0, 0.58) 100%);
+    linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.12) 42%, rgba(0, 0, 0, 0.58) 100%); */
 }
 
 .contact-section__grain.f-kw-grain {
@@ -75,7 +87,7 @@
   min-height: clamp(14rem, 38vh, 22rem);
 }
 
-.contact-section__screen::before {
+/* .contact-section__screen::before {
   content: '';
   position: absolute;
   inset: -8% -5%;
@@ -86,7 +98,7 @@
     rgba(0, 0, 0, 0.38) 0%,
     transparent 70%
   );
-}
+} */
 
 .contact-section__center {
   position: absolute;
@@ -405,10 +417,41 @@
   align-self: flex-start;
 }
 
+html[data-theme='light'] .contact-drawer__submit.site-btn--motion {
+  --site-btn-surface: #ffffff;
+  --site-btn-fg: var(--fg);
+  --site-btn-hover-fg: var(--black);
+  --site-btn-hover-bg: var(--green);
+  --site-btn-hover-border: var(--green);
+  background: #ffffff;
+  border-color: var(--border);
+}
+
+html[data-theme='light'] .contact-section__connect.site-btn--motion {
+  --site-btn-surface: #ffffff;
+  --site-btn-fg: var(--fg);
+  --site-btn-hover-fg: var(--ct-bg);
+  --site-btn-hover-bg: var(--ct-accent);
+  --site-btn-hover-border: var(--ct-accent);
+  background: #ffffff;
+  border-color: color-mix(in srgb, var(--fg) 18%, transparent);
+}
+
+html[data-theme='light'] .contact-drawer__submit.site-btn--motion:hover,
+html[data-theme='light'] .contact-drawer__submit.site-btn--motion:focus-visible,
+html[data-theme='light'] .contact-section__connect.site-btn--motion:hover,
+html[data-theme='light'] .contact-section__connect.site-btn--motion:focus-visible {
+  color: var(--black);
+  border-color: var(--green);
+  background: var(--green);
+  background-color: var(--green);
+  text-shadow: none;
+}
+
 @media (max-width: 900px) {
   .contact-section__screen {
-    min-height: clamp(16rem, 44vh, 20rem);
-    padding-bottom: 2rem;
+    min-height: clamp(12rem, 34vh, 17rem);
+    padding-bottom: 1.25rem;
   }
 
   .contact-section__row--phone {
@@ -426,7 +469,12 @@
 @media (max-width: 600px) {
   .contact-section {
     margin-top: clamp(1.25rem, 4vh, 2rem);
-    --ct-pad-y: clamp(3.25rem, 9vh, 4.5rem);
+    --ct-pad-y: clamp(2.25rem, 6vh, 3.25rem);
+  }
+
+  .contact-section__screen {
+    min-height: clamp(10.5rem, 30vh, 14rem);
+    padding-bottom: 0.75rem;
   }
 
   .contact-section__center {

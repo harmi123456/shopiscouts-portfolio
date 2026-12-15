@@ -1,12 +1,12 @@
 .site-footer {
-  --footer-bg: #f5f5f5;
+  /* --footer-bg: #f5f5f5; */
   --footer-fg: #0b0b0b;
   --footer-muted: color-mix(in srgb, var(--footer-fg) 50%, transparent);
   --footer-bar-fg: color-mix(in srgb, var(--footer-fg) 55%, transparent);
   --footer-border: color-mix(in srgb, var(--footer-fg) 12%, transparent);
   --footer-link-hover: var(--green);
   width: 100%;
-  background: var(--footer-bg);
+  background: transparent;
   color: var(--footer-fg);
   font-family: var(--b);
 }
@@ -27,7 +27,6 @@ html[data-theme='light'] .site-footer {
   align-items: center;
   gap: clamp(1rem, 3vw, 2rem);
   padding: 22px var(--pad);
-  border-top: 1px solid var(--footer-border);
 }
 
 .site-footer__copy {

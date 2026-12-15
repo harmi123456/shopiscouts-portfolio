@@ -223,6 +223,12 @@
 
   .latest-work__proj {
     max-width: 100vw;
+    padding-bottom: 3.75rem;
+  }
+
+  .latest-work__cap {
+    z-index: 5;
+    max-width: min(92%, calc(100vw - var(--lw-gutter) * 2));
   }
 }
 
