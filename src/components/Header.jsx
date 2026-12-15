@@ -18,7 +18,19 @@ const MOBILE_LINKS = [
   { sectionId: 'contact', num: '04', label: 'Contact' },
 ]
 
+const LEGACY_HOME = '/old'
+
 const MENU_MS = 800
+
+function navSectionBase(sectionId, pathname) {
+  if (sectionId === 'about') return LEGACY_HOME
+  if (pathname === '/') return '/'
+  return LEGACY_HOME
+}
+
+function navSectionHref(sectionId, pathname) {
+  return `${navSectionBase(sectionId, pathname)}#${sectionId}`
+}
 
 export default function Header() {
   const navigate = useNavigate()
@@ -90,17 +102,24 @@ export default function Header() {
           return true
         }
 
-        if (pathname !== '/') {
-          navigate('/', { replace: true })
-        }
-        window.history.replaceState(null, '', `/#${sectionId}`)
+        const base = navSectionBase(sectionId, pathname)
 
-        if (!scrollToTarget()) {
-          requestAnimationFrame(() => {
-            if (!scrollToTarget()) {
-              window.setTimeout(scrollToTarget, 120)
-            }
-          })
+        const runScroll = () => {
+          if (!scrollToTarget()) {
+            requestAnimationFrame(() => {
+              if (!scrollToTarget()) {
+                window.setTimeout(scrollToTarget, 160)
+              }
+            })
+          }
+        }
+
+        if (pathname !== base) {
+          navigate({ pathname: base, hash: `#${sectionId}` })
+          window.setTimeout(runScroll, 280)
+        } else {
+          window.history.replaceState(null, '', `${base}#${sectionId}`)
+          runScroll()
         }
 
         if (closeMenuAfter) closeMenu()
@@ -133,37 +152,60 @@ export default function Header() {
   return (
     <>
       <header className="nav">
-        <div className="me">
-          <a className="me__part" href="/" onClick={goTo('/')}>
-            Jay Varmora
+        <div className="nav__bar">
+          <a className="nav__mark" href="/" onClick={goTo('/')} aria-label="Jay Varmora, home">
+            <span className="nav__logo" aria-hidden="true">
+              J
+            </span>
           </a>
-        </div>
-        <div className="nav-end">
-          <ul>
-            {DESKTOP_LINKS.map(({ sectionId, label }) => (
-              <li key={sectionId}>
-                <a href={`/#${sectionId}`} data-t={label} onClick={goToSection(sectionId)}>
-                  <span>{label}</span>
+
+          <nav className="nav__primary" aria-label="Primary">
+            <ul className="nav__links" role="list">
+              {DESKTOP_LINKS.map(({ sectionId, label }) => (
+                <li key={sectionId} className="nav__item">
+                  <a
+                    className="nav__link"
+                    href={navSectionHref(sectionId, pathname)}
+                    onClick={goToSection(sectionId)}
+                  >
+                    {label}
+                  </a>
+                </li>
+              ))}
+              <li className="nav__item">
+                <a className="nav__link" href="/old" onClick={goTo('/old')}>
+                  Old
                 </a>
               </li>
-            ))}
-          </ul>
+            </ul>
+          </nav>
+
+          <button
+            type="button"
+            className="nav__menu-button mtog"
+            id="mtog"
+            aria-expanded={menuOpen}
+            aria-controls={menuId}
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            onClick={toggleMenu}
+          >
+            <svg
+              className="nav__menu-icon"
+              xmlns="http://www.w3.org/2000/svg"
+              width="18"
+              height="18"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              aria-hidden="true"
+            >
+              <line x1="2.75" y1="3.75" x2="13.25" y2="3.75" />
+              <line x1="2.75" y1="8" x2="13.25" y2="8" />
+            </svg>
+          </button>
         </div>
-        <button
-          type="button"
-          className="mtog site-btn--motion site-btn--motion--menu"
-          id="mtog"
-          aria-expanded={menuOpen}
-          aria-controls={menuId}
-          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-          onClick={toggleMenu}
-        >
-          <span className="sq" aria-hidden="true" />
-          <span className="lb" aria-hidden="true">
-            <span>Menu</span>
-            <span>Close</span>
-          </span>
-        </button>
       </header>
 
       <div
@@ -186,7 +228,7 @@ export default function Header() {
             {MOBILE_LINKS.map(({ sectionId, num, label }) => (
               <li key={sectionId}>
                 <a
-                  href={`/#${sectionId}`}
+                  href={navSectionHref(sectionId, pathname)}
                   onClick={goToSection(sectionId, { closeMenuAfter: true })}
                 >
                   <span className="mn-n">{num}</span>
@@ -197,6 +239,15 @@ export default function Header() {
                 </a>
               </li>
             ))}
+            <li>
+              <a href="/old" onClick={goTo('/old', { closeMenuAfter: true })}>
+                <span className="mn-n">05</span>
+                <span className="mn-t">Old</span>
+                <span className="mn-a" aria-hidden="true">
+                  →
+                </span>
+              </a>
+            </li>
           </ol>
         </nav>
         <div className="mn-f">

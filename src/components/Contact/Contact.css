@@ -4,13 +4,13 @@
   --ct-accent: #c8f07a;
   --ct-bg: #000000;
   --ct-ease: cubic-bezier(0.625, 0.05, 0, 1);
-  --ct-fs: clamp(2.35rem, 9.5vw, 8.5rem);
+  --ct-fs: clamp(2.05rem, 8.35vw, 7.45rem);
   --ct-k: calc(var(--ct-fs) / 6.5rem);
-  --ct-pad-y: clamp(4.5rem, 11vh, 6.5rem);
+  --ct-pad-y: clamp(3.9rem, 9.5vh, 5.65rem);
   --ct-shadow: 0 2px 28px rgba(0, 0, 0, 0.55), 0 0 1px rgba(0, 0, 0, 0.85);
   position: relative;
   z-index: 2;
-  margin-top: clamp(2rem, 5vh, 3.5rem);
+  margin-top: clamp(1.75rem, 4.35vh, 3rem);
   padding: var(--ct-pad-y) 0;
   color: var(--ct-fg);
   background: var(--ct-bg);
@@ -84,7 +84,7 @@ html[data-theme='light'] .contact-section:hover{
   position: relative;
   z-index: 1;
   width: 100%;
-  min-height: clamp(14rem, 38vh, 22rem);
+  min-height: clamp(12.25rem, 33.5vh, 19.25rem);
 }
 
 /* .contact-section__screen::before {
@@ -107,7 +107,7 @@ html[data-theme='light'] .contact-section:hover{
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(0.85rem, 2vw, 1.35rem);
+  gap: clamp(0.72rem, 1.75vw, 1.15rem);
   padding: 0 max(var(--pad), 1.25rem);
   transform: translate(-50%, -50%);
 }
@@ -143,7 +143,7 @@ html[data-theme='light'] .contact-section:hover{
   font-family: var(--b);
   font-weight: 600;
   letter-spacing: -0.03em;
-  font-size: clamp(1.05rem, 5.65vw, 8.75rem);
+  font-size: clamp(0.92rem, 4.95vw, 7.7rem);
   text-transform: none;
   white-space: nowrap;
 }
@@ -165,7 +165,7 @@ html[data-theme='light'] .contact-section:hover{
   flex-direction: column;
   align-items: stretch;
   max-width: 100%;
-  padding-bottom: calc(14px * var(--ct-k));
+  padding-bottom: calc(12px * var(--ct-k));
   transform: translateY(110%);
   transition: transform 0.9s var(--ct-ease);
 }
@@ -224,7 +224,7 @@ html[data-theme='light'] .contact-section:hover{
 
 .contact-section__actions {
   z-index: 2;
-  margin-top: clamp(0.35rem, 1.2vw, 0.65rem);
+  margin-top: clamp(0.3rem, 1.05vw, 0.55rem);
   text-align: center;
   opacity: 0;
   transform: translateY(12px);
@@ -450,31 +450,31 @@ html[data-theme='light'] .contact-section__connect.site-btn--motion:focus-visibl
 
 @media (max-width: 900px) {
   .contact-section__screen {
-    min-height: clamp(12rem, 34vh, 17rem);
-    padding-bottom: 1.25rem;
+    min-height: clamp(10.5rem, 29.5vh, 14.75rem);
+    padding-bottom: 1.05rem;
   }
 
   .contact-section__row--phone {
     white-space: normal;
-    font-size: clamp(1.85rem, 11vw, 3.25rem);
+    font-size: clamp(1.62rem, 9.65vw, 2.85rem);
   }
 
   .contact-section__row--email {
     white-space: nowrap;
-    font-size: clamp(0.82rem, 3.45vw, 1.2rem);
+    font-size: clamp(0.72rem, 3.05vw, 1.05rem);
     letter-spacing: -0.02em;
   }
 }
 
 @media (max-width: 600px) {
   .contact-section {
-    margin-top: clamp(1.25rem, 4vh, 2rem);
-    --ct-pad-y: clamp(2.25rem, 6vh, 3.25rem);
+    margin-top: clamp(1.1rem, 3.5vh, 1.75rem);
+    --ct-pad-y: clamp(1.95rem, 5.25vh, 2.85rem);
   }
 
   .contact-section__screen {
-    min-height: clamp(10.5rem, 30vh, 14rem);
-    padding-bottom: 0.75rem;
+    min-height: clamp(9.15rem, 26.5vh, 12.25rem);
+    padding-bottom: 0.65rem;
   }
 
   .contact-section__center {
@@ -484,7 +484,7 @@ html[data-theme='light'] .contact-section__connect.site-btn--motion:focus-visibl
 
   .contact-section__row--email {
     white-space: normal;
-    font-size: clamp(0.92rem, 4.6vw, 1.15rem);
+    font-size: clamp(0.8rem, 4.05vw, 1rem);
     word-break: break-all;
     line-height: 1.05;
   }

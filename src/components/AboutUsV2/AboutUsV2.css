@@ -1,0 +1,358 @@
+/* Capabilities — matched to spicydesign.ca caps__stage (scoped) */
+
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&display=swap');
+
+.about-us-v2--caps {
+  --au2-cap-gutter: clamp(16px, 3.4vw, 60px);
+  --au2-cap-nav: 72px;
+  --au2-cap-bg: #000000;
+  --au2-cap-text: #ffffff;
+  --au2-cap-dim: #6b6b6b;
+  --au2-cap-soft: #a3a3a3;
+  --au2-cap-active: var(--green);
+  --au2-cap-rule: color-mix(in srgb, var(--au2-cap-text) 28%, transparent);
+
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  background: var(--au2-cap-bg);
+  color: var(--au2-cap-text);
+  font-family: 'Roboto Flex', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-synthesis: none;
+  font-optical-sizing: none;
+}
+
+html[data-theme='dark'] .about-us-v2--caps {
+  --au2-cap-bg: #000000;
+  --au2-cap-text: #ffffff;
+  --au2-cap-dim: #6b6b6b;
+  --au2-cap-soft: #a3a3a3;
+}
+
+html[data-theme='light'] .about-us-v2--caps {
+  --au2-cap-bg: #ffffff;
+  --au2-cap-text: #000000;
+  --au2-cap-dim: #b3b3b3;
+  --au2-cap-soft: #5c5c5c;
+}
+
+.about-us-v2__caps {
+  display: block;
+  background: var(--au2-cap-bg);
+}
+
+.about-us-v2__caps-stage {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1840px;
+  margin-inline: auto;
+  padding-inline: var(--au2-cap-gutter);
+  background: var(--au2-cap-bg);
+}
+
+.about-us-v2.is-caps-pinned .about-us-v2__caps-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100svh;
+  min-height: 100svh;
+  padding: calc(var(--au2-cap-nav) + 6px) var(--au2-cap-gutter) clamp(16px, 3vh, 36px);
+}
+
+.about-us-v2__caps-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding-bottom: clamp(12px, 2.4vh, 26px);
+}
+
+.about-us-v2__caps-head h2 {
+  margin: 0;
+  font-size: clamp(18px, 1.5vw, 22px);
+  font-weight: 620;
+  letter-spacing: normal;
+  color: var(--au2-cap-text);
+}
+
+.about-us-v2__caps-count {
+  margin-inline-start: auto;
+  font-size: 15px;
+  font-weight: 520;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: normal;
+  color: var(--au2-cap-soft);
+}
+
+.about-us-v2:not(.is-caps-pinned) .about-us-v2__caps-count {
+  display: none;
+}
+
+.about-us-v2__caps-list {
+  min-width: 0;
+  width: 100%;
+}
+
+.about-us-v2.is-caps-pinned .about-us-v2__caps-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: repeat(4, auto) minmax(var(--au2-caps-detail-h, 0), auto);
+  row-gap: 0;
+  align-content: center;
+  min-height: 0;
+  min-width: 0;
+  flex: 1;
+  --au2-caps-rows: 5;
+}
+
+.about-us-v2.is-caps-pinned .about-us-v2__cap {
+  display: contents;
+}
+
+.about-us-v2__cap-h {
+  margin: 0;
+  font-size: inherit;
+}
+
+.about-us-v2.is-caps-pinned .about-us-v2__cap-h {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  height: var(--cap-h, 60px);
+  min-height: var(--cap-h, 60px);
+  box-sizing: border-box;
+  /* overflow: hidden; */
+}
+
+.about-us-v2__cap-line {
+  --cap-opsz: 144;
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  font: inherit;
+  color: var(--au2-cap-text);
+  cursor: default;
+}
+
+.about-us-v2.is-caps-pinned .about-us-v2__cap-h .about-us-v2__cap-line {
+  max-width: 100%;
+  min-width: 0;
+  /* overflow: hidden; */
+}
+
+.about-us-v2.is-caps-pinned .about-us-v2__cap-line {
+  cursor: pointer;
+  color: color-mix(
+    in srgb,
+    var(--au2-cap-active) calc(var(--cap-s, 0) * 100%),
+    var(--au2-cap-dim)
+  );
+}
+
+.about-us-v2.is-caps-pinned .about-us-v2__cap.is-on .about-us-v2__cap-line {
+  color: color-mix(in srgb, var(--au2-cap-active) 92%, var(--au2-cap-text));
+}
+
+.about-us-v2__cap-line:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 2px;
+}
+
+.about-us-v2__cap-label {
+  display: block;
+  font-size: clamp(40px, 9vw, 150px);
+  line-height: 0.9;
+  font-weight: 820;
+  font-stretch: 75%;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.about-us-v2[data-caps-ready].is-caps-pinned .about-us-v2__cap-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  /* overflow: hidden; */
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.about-us-v2__cap-fit.fit {
+  display: flex;
+  justify-content: space-between;
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  margin-inline: auto;
+  white-space: pre;
+  line-height: 0.76;
+  font-weight: 820;
+  font-stretch: normal;
+  letter-spacing: normal;
+}
+
+.about-us-v2__cap-fit {
+  display: none;
+}
+
+.about-us-v2[data-caps-ready].is-caps-pinned .about-us-v2__cap-fit.fit {
+  display: flex;
+  max-height: 100%;
+}
+
+.about-us-v2.is-caps-pinned .about-us-v2__cap-fit.fit,
+.about-us-v2.is-caps-pinned .about-us-v2__cap-fit .ch {
+  transition: none;
+}
+
+.about-us-v2__cap-fit .ch {
+  display: block;
+  flex: 0 0 auto;
+  font-weight: inherit;
+  font-family: inherit;
+  letter-spacing: normal;
+  font-variation-settings:"wdth" var(--w, 100),"opsz" 144;
+}
+
+/* .about-us-v2.is-caps-pinned .about-us-v2__cap.is-on .about-us-v2__cap-fit .ch {
+  font-variation-settings:
+    'wdth' var(--w, 100),
+    'opsz' var(--cap-opsz, 14);
+} */
+
+.about-us-v2__cap-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 4fr);
+  gap: clamp(16px, 4vw, 72px);
+  align-items: start;
+  padding-top: clamp(14px, 2.4vh, 26px);
+}
+
+.about-us-v2.is-caps-pinned[data-caps-ready] .about-us-v2__cap-detail {
+  grid-row: var(--au2-caps-rows, 5);
+  grid-column: 1;
+  align-self: start;
+  min-height: var(--au2-caps-detail-h, 0);
+  opacity: 0;
+  translate: 0 16px;
+  pointer-events: none;
+  transition:
+    opacity 0.3s linear,
+    translate 0.5s var(--ease, ease);
+}
+
+.about-us-v2.is-caps-pinned[data-caps-ready] .about-us-v2__cap.is-on .about-us-v2__cap-detail {
+  opacity: 1;
+  translate: 0 0;
+  pointer-events: auto;
+  transition-delay: 0.12s;
+}
+
+.about-us-v2.is-caps-pinned[data-caps-ready] .about-us-v2__cap:not(.is-on) .about-us-v2__cap-detail {
+  visibility: hidden;
+  transition:
+    opacity 0.3s linear,
+    translate 0.5s var(--ease, ease),
+    visibility 0s 0.3s;
+}
+
+.about-us-v2__cap-text {
+  font-size: clamp(17px, 1.5vw, 23px);
+  line-height: 1.38;
+  max-width: 50ch;
+  font-weight: 400;
+  letter-spacing: normal;
+  color: var(--au2-cap-text);
+}
+
+.about-us-v2__cap-text p {
+  margin: 0;
+}
+
+.about-us-v2__cap-text > * + * {
+  margin-top: 0.8em;
+}
+
+.about-us-v2__cap-items {
+  grid-column: 2;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--au2-cap-rule);
+}
+
+.about-us-v2__cap-items li {
+  padding: 9px 0;
+  border-bottom: 1px solid var(--au2-cap-rule);
+  font-size: 15px;
+  font-weight: 520;
+  letter-spacing: normal;
+  line-height: 1.5;
+  color: var(--au2-cap-soft);
+  transition: color 0.28s var(--ease, ease);
+}
+
+.about-us-v2.is-caps-pinned .about-us-v2__cap.is-on .about-us-v2__cap-items li {
+  color: color-mix(in srgb, var(--au2-cap-soft) 55%, var(--au2-cap-text));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .about-us-v2.is-caps-pinned .about-us-v2__cap.is-on .about-us-v2__cap-items li:hover {
+    color: color-mix(in srgb, var(--au2-cap-active) 38%, var(--au2-cap-text));
+  }
+}
+
+.about-us-v2:not(.is-caps-pinned) .about-us-v2__caps-stage {
+  padding: clamp(64px, 10vh, 120px) var(--au2-cap-gutter);
+}
+
+.about-us-v2:not(.is-caps-pinned) .about-us-v2__cap + .about-us-v2__cap {
+  margin-top: clamp(40px, 7vh, 80px);
+}
+
+@media (width <= 749px) {
+  .about-us-v2--caps {
+    --au2-cap-gutter: clamp(16px, 4vw, 24px);
+    --au2-cap-nav: 64px;
+  }
+
+  .about-us-v2__cap-detail {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .about-us-v2__cap-items {
+    grid-column: 1;
+  }
+
+  .about-us-v2__cap-label {
+    font-size: clamp(34px, 9vw, 72px);
+  }
+
+  .about-us-v2__cap-text {
+    max-width: none;
+    font-size: clamp(16px, 4.2vw, 18px);
+    line-height: 1.42;
+  }
+}
+
+@media (width >= 750px) and (width <= 1100px) {
+  .about-us-v2__cap-label {
+    font-size: clamp(38px, 8vw, 110px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-us-v2.is-caps-pinned .about-us-v2__cap-detail {
+    opacity: 1 !important;
+    visibility: visible !important;
+    translate: none !important;
+  }
+}
