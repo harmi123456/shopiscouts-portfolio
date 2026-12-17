@@ -16,35 +16,35 @@ export default function How() {
 
   return (
     <section
-      className="how-section"
-      id="how"
+      className="services-section"
+      id="services"
       aria-label="Services"
-      data-how
+      data-services
       ref={rootRef}
     >
-      <svg className="how-section__path" aria-hidden>
-        <path data-how-path />
+      <svg className="services-section__path" aria-hidden>
+        <path data-services-path />
       </svg>
-      <ol className="how-section__cards" data-how-cards>
+      <ol className="services-section__cards" data-services-cards>
         {HOW_SERVICES.map((item) => (
           <li
             key={item.id}
-            className="how-section__card"
+            className="services-section__card"
             style={{
               '--bg': item.bg,
               '--fg': item.fg,
               '--i': item.index,
             }}
-            data-how-card
+            data-services-card
           >
-            <span className="how-section__num">{item.id}</span>
+            <span className="services-section__num">{item.id}</span>
             {item.sticker ? <HowCardSticker kind={item.sticker} /> : null}
-            <div className="how-section__body">
+            <div className="services-section__body">
               <h3>{item.title}</h3>
               <p>{item.description}</p>
               {item.link ? (
                 <a
-                  className="how-section__more"
+                  className="services-section__more"
                   href="#"
                   onClick={(e) => {
                     e.preventDefault()

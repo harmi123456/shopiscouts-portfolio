@@ -48,19 +48,144 @@ export function initMobiusHero(root) {
   let gsapCtx = null
   let introObserver = null
   let clockTimer = 0
+  let scrollTimelineMounted = false
+  let scrollTl = null
+  let stickyScrollTrigger = null
+
+  const resetScrollTransforms = () => {
+    if (stack) gsap.set(stack, { y: 0, clearProps: 'transform' })
+    cards.forEach((card) => {
+      gsap.set(card, { y: 0, x: 0, rotation: 0, scale: 1, autoAlpha: 1, clearProps: 'transform' })
+    })
+    if (wordBlock) gsap.set(wordBlock, { y: 0, clearProps: 'transform' })
+    if (introWrap) gsap.set(introWrap, { y: 0, autoAlpha: 1, clearProps: 'transform' })
+    if (bg) gsap.set(bg, { y: 0, scale: 1, clearProps: 'transform' })
+    introWrap?.classList.remove('is-mobius-intro-sticky')
+  }
+
+  const teardownScrollTimeline = () => {
+    stickyScrollTrigger?.kill()
+    stickyScrollTrigger = null
+    scrollTl?.scrollTrigger?.kill()
+    scrollTl?.kill()
+    scrollTl = null
+    scrollTimelineMounted = false
+    resetScrollTransforms()
+  }
+
+  const mountScrollTimeline = () => {
+    if (scrollTimelineMounted || reduced || !section || !cards.length) return
+    scrollTimelineMounted = true
+
+    resetScrollTransforms()
+
+    const scrollDistance = isPhone() ? '+=100%' : '+=120%'
+    const lift = isPhone() ? -innerHeight * 1.05 : -innerHeight * 1.15
+
+    if (isPhone()) {
+      stickyScrollTrigger = ScrollTrigger.create({
+        trigger: section,
+        start: 'top top',
+        end: scrollDistance,
+        invalidateOnRefresh: true,
+        onToggle: (self) => {
+          introWrap?.classList.toggle('is-mobius-intro-sticky', self.isActive)
+        },
+      })
+      return
+    }
+
+    scrollTl = gsap.timeline({
+      scrollTrigger: {
+        trigger: section,
+        start: 'top top',
+        end: scrollDistance,
+        scrub: 0.9,
+        invalidateOnRefresh: true,
+      },
+    })
+
+    if (stack) {
+      scrollTl.fromTo(stack, { y: 0 }, { y: lift * 0.52, ease: 'none' }, 0)
+    }
+
+    cards.forEach((card, index) => {
+      const slot = card.closest('.mobius-hero__card-slot')
+      const factor = Number(slot?.dataset.scrollFactor || 1)
+      const drift = factor > 1 ? 14 : -12
+      const sway = index % 2 ? 36 : -32
+
+      scrollTl.fromTo(
+        card,
+        { y: 0, x: 0, rotation: 0, scale: 1 },
+        {
+          y: lift * factor,
+          x: sway,
+          rotation: drift,
+          scale: 1.05,
+          ease: 'none',
+        },
+        0,
+      )
+    })
+
+    scrollTl.fromTo(
+      cards,
+      { autoAlpha: 1 },
+      {
+        autoAlpha: 0,
+        ease: 'none',
+        duration: 0.18,
+      },
+      0.82,
+    )
+
+    if (wordBlock) {
+      scrollTl.fromTo(wordBlock, { y: 0 }, { y: -56, ease: 'none' }, 0)
+    }
+
+    if (introWrap) {
+      scrollTl.fromTo(
+        introWrap,
+        { y: 0, autoAlpha: 1 },
+        {
+          y: -120,
+          autoAlpha: 0,
+          ease: 'none',
+        },
+        0.08,
+      )
+    }
+
+    if (bg) {
+      scrollTl.fromTo(
+        bg,
+        { y: 0, scale: 1 },
+        {
+          y: -innerHeight * 0.12,
+          scale: 1.08,
+          ease: 'none',
+        },
+        0,
+      )
+    }
+  }
 
   const revealStatic = () => {
     root.classList.add('is-mobius-ready')
     if (introInner) gsap.set(introInner, { clearProps: 'all' })
-    if (wordBlock) gsap.set(wordBlock, { clearProps: 'transform' })
+    if (wordBlock) gsap.set(wordBlock, { y: 0, clearProps: 'transform' })
     if (wordInner) gsap.set(wordInner, { clearProps: 'all' })
     if (metaInner) gsap.set(metaInner, { clearProps: 'all' })
     if (copyInner) gsap.set(copyInner, { clearProps: 'all' })
-    if (stack) gsap.set(stack, { clearProps: 'transform,opacity' })
-    if (bg) gsap.set(bg, { clearProps: 'transform' })
+    if (bg) gsap.set(bg, { y: 0, scale: 1, clearProps: 'transform' })
+    if (introWrap) gsap.set(introWrap, { y: 0, autoAlpha: 1, clearProps: 'transform' })
+    if (stack) gsap.set(stack, { y: 0 })
     cards.forEach((card) => {
-      gsap.set(card, { clearProps: 'transform,opacity,visibility' })
+      gsap.set(card, { y: 0, x: 0, rotation: 0, scale: 1, autoAlpha: 1 })
     })
+    mountScrollTimeline()
+    ScrollTrigger.refresh()
   }
 
   const runIntro = () => {
@@ -91,7 +216,6 @@ export function initMobiusHero(root) {
       defaults: { ease: 'mobiusEase' },
       onComplete: () => {
         revealStatic()
-        ScrollTrigger.refresh()
       },
     })
 
@@ -153,92 +277,20 @@ export function initMobiusHero(root) {
       revealStatic()
       return
     }
-
-    const scrollDistance = isPhone() ? '+=100%' : '+=120%'
-    const lift = isPhone() ? -innerHeight * 1.05 : -innerHeight * 1.15
-
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: section,
-        start: 'top top',
-        end: scrollDistance,
-        scrub: 0.55,
-        invalidateOnRefresh: true,
-      },
-    })
-
-    if (stack) {
-      tl.to(stack, { y: lift * 0.52, ease: 'power1.out' }, 0)
-    }
-
-    cards.forEach((card, index) => {
-      const slot = card.closest('.mobius-hero__card-slot')
-      const factor = Number(slot?.dataset.scrollFactor || 1)
-      const drift = factor > 1 ? 14 : -12
-      const sway = index % 2 ? 36 : -32
-      tl.to(
-        card,
-        {
-          y: lift * factor,
-          x: sway,
-          rotation: drift,
-          scale: 1.05,
-          ease: 'power1.out',
-        },
-        0,
-      )
-    })
-
-    tl.to(
-      cards,
-      {
-        autoAlpha: 0,
-        ease: 'none',
-        duration: 0.18,
-      },
-      0.82,
-    )
-
-    if (wordBlock) {
-      tl.to(
-        wordBlock,
-        {
-          y: isPhone() ? -32 : -56,
-          ease: 'none',
-        },
-        0,
-      )
-    }
-
-    if (introWrap) {
-      tl.to(
-        introWrap,
-        {
-          y: isPhone() ? -80 : -120,
-          autoAlpha: 0,
-          ease: 'none',
-        },
-        0.08,
-      )
-    }
-
-    if (bg) {
-      tl.to(
-        bg,
-        {
-          y: -innerHeight * 0.12,
-          scale: 1.08,
-          ease: 'none',
-        },
-        0,
-      )
-    }
   }, root)
 
   const onSmootherReady = () => ScrollTrigger.refresh()
   window.addEventListener('scrollsmoother:ready', onSmootherReady)
 
-  const onResize = () => ScrollTrigger.refresh()
+  const onResize = () => {
+    if (!root.classList.contains('is-mobius-ready')) {
+      ScrollTrigger.refresh()
+      return
+    }
+    teardownScrollTimeline()
+    mountScrollTimeline()
+    ScrollTrigger.refresh()
+  }
   window.addEventListener('resize', onResize, { passive: true })
 
   return () => {
@@ -247,7 +299,9 @@ export function initMobiusHero(root) {
     window.removeEventListener('scrollsmoother:ready', onSmootherReady)
     window.removeEventListener('resize', onResize)
     introTl?.kill()
+    teardownScrollTimeline()
     gsapCtx?.revert()
+    introWrap?.classList.remove('is-mobius-intro-sticky')
     root.classList.remove('is-mobius-ready')
   }
 }

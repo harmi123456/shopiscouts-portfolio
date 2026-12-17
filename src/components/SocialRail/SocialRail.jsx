@@ -1,5 +1,6 @@
 import '@fortawesome/fontawesome-free/css/all.min.css'
 import { useEffect, useId, useRef, useState } from 'react'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import {
   CUSTOMIZE_MAILTO,
   JAY_EMAIL,
@@ -35,45 +36,103 @@ export default function SocialRail() {
   }, [open])
 
   useEffect(() => {
-    const footer = document.querySelector('.site-footer')
-    const scroller = document.querySelector('#smooth-wrapper')
     const root = rootRef.current
-    const handle = root?.querySelector('.social-dock__handle')
-    if (!footer || !root || !handle) return undefined
+    if (!root) return undefined
 
     const liftSteps = Array.from({ length: 21 }, (_, index) => index / 20)
+    let footer = null
+    let io = null
+    let ro = null
+    let contentObserver = null
+    let scrollBound = false
 
     const updateFooterOffset = () => {
+      if (!footer) return
       const footerTop = footer.getBoundingClientRect().top
       const viewportH = window.innerHeight
       const dockInset = 12
       const gap = 8
-      const lift = Math.max(0, viewportH - footerTop - dockInset + gap)
-      const liftPx = `${lift}px`
-      root.style.setProperty('--social-dock-footer-lift', liftPx)
-      handle.style.setProperty('--social-dock-footer-lift', liftPx)
+      const dockH = root.offsetHeight || 124
+      const rawLift = viewportH - footerTop - dockInset + gap
+      const maxLift = Math.max(0, viewportH - dockH - dockInset - 16)
+      const lift = Math.min(maxLift, Math.max(0, rawLift))
+      root.style.setProperty('--social-dock-footer-lift', `${lift}px`)
     }
 
-    updateFooterOffset()
+    const bindFooter = () => {
+      if (footer) return true
+      footer = document.querySelector('.site-footer')
+      if (!footer) return false
 
-    const io = new IntersectionObserver(() => updateFooterOffset(), {
-      root: null,
-      threshold: liftSteps,
-    })
-    io.observe(footer)
+      updateFooterOffset()
 
-    const ro = new ResizeObserver(updateFooterOffset)
-    ro.observe(footer)
-    scroller?.addEventListener('scroll', updateFooterOffset, { passive: true })
-    window.addEventListener('resize', updateFooterOffset, { passive: true })
+      io = new IntersectionObserver(() => updateFooterOffset(), {
+        root: null,
+        threshold: liftSteps,
+      })
+      io.observe(footer)
+
+      ro = new ResizeObserver(updateFooterOffset)
+      ro.observe(footer)
+
+      return true
+    }
+
+    const onScroll = () => updateFooterOffset()
+
+    const attachScroll = () => {
+      if (scrollBound) return
+      scrollBound = true
+      ScrollTrigger.addEventListener('scroll', onScroll)
+      ScrollTrigger.addEventListener('scrollEnd', onScroll)
+      window.addEventListener('resize', onScroll, { passive: true })
+    }
+
+  const onSmootherReady = () => {
+      bindFooter()
+      updateFooterOffset()
+      attachScroll()
+    }
+
+    if (!bindFooter()) {
+      const content = document.getElementById('smooth-content')
+      if (content) {
+        contentObserver = new MutationObserver(() => {
+          if (bindFooter()) {
+            updateFooterOffset()
+            attachScroll()
+            contentObserver?.disconnect()
+            contentObserver = null
+          }
+        })
+        contentObserver.observe(content, { childList: true, subtree: true })
+      }
+    } else {
+      attachScroll()
+    }
+
+    if (document.documentElement.classList.contains('gsap-smooth-active')) {
+      onSmootherReady()
+    } else {
+      window.addEventListener('scrollsmoother:ready', onSmootherReady, { once: true })
+    }
+
+    window.setTimeout(() => {
+      bindFooter()
+      updateFooterOffset()
+    }, 480)
 
     return () => {
-      io.disconnect()
-      ro.disconnect()
-      scroller?.removeEventListener('scroll', updateFooterOffset)
-      window.removeEventListener('resize', updateFooterOffset)
+      contentObserver?.disconnect()
+      io?.disconnect()
+      ro?.disconnect()
+      window.removeEventListener('scrollsmoother:ready', onSmootherReady)
+      if (scrollBound) {
+        ScrollTrigger.removeEventListener('scroll', onScroll)
+        ScrollTrigger.removeEventListener('scrollEnd', onScroll)
+        window.removeEventListener('resize', onScroll)
+      }
       root.style.removeProperty('--social-dock-footer-lift')
-      handle.style.removeProperty('--social-dock-footer-lift')
     }
   }, [])
 

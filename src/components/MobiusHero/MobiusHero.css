@@ -211,39 +211,63 @@ html[data-theme='light'] .mobius-hero__card-slot--portrait .mobius-hero__card {
 }
 
 @media (width <= 749px) {
+  .mobius-hero {
+    --mobius-rail-pad: clamp(3.35rem, 14vw, 4.65rem);
+    --mobius-footer-band: 5.15rem;
+    padding-bottom: max(8px, env(safe-area-inset-bottom, 0px));
+  }
+
   .mobius-hero__intro-wrap {
-    top: calc(68px + 6px);
-    max-width: min(280px, 78vw);
+    top: calc(72px + max(14px, env(safe-area-inset-top, 0px)));
+    left: max(var(--pad), env(safe-area-inset-left, 0px));
+    right: max(var(--pad), env(safe-area-inset-right, 0px));
+    max-width: none;
+    width: auto;
+  }
+
+  .mobius-hero__intro-wrap.is-mobius-intro-sticky {
+    position: fixed;
+    z-index: 9;
+  }
+
+  .mobius-hero__intro {
+    font-size: clamp(11px, 3.05vw, 13px);
+    line-height: 1.43;
+    max-width: 36em;
   }
 
   .mobius-hero__stack {
-    width: min(92vw, 460px);
-    height: min(52vh, 480px);
-    top: 46%;
+    left: 50%;
+    width: min(100%, 440px);
+    height: clamp(312px, 44vh, 428px);
+    top: calc(44% + 0.35rem);
+    transform: translate(-50%, -50%);
   }
 
   .mobius-hero__card-slot {
-    width: clamp(148px, 42vw, 228px);
+    width: clamp(168px, 50vw, 258px);
   }
 
   .mobius-hero__card-slot--portrait {
-    width: clamp(158px, 46vw, 242px);
+    width: clamp(228px, 68vw, 332px);
+    aspect-ratio: 4 / 5.35;
   }
 
   .mobius-hero__word {
     left: max(var(--pad), env(safe-area-inset-left, 0px));
     right: max(var(--pad), env(safe-area-inset-right, 0px));
-    bottom: clamp(5.5rem, 16vh, 7.25rem);
+    bottom: calc(var(--mobius-footer-band) + env(safe-area-inset-bottom, 0px));
+    padding-right: var(--mobius-rail-pad);
   }
 
   .mobius-hero__word-mask {
     padding-top: 0.34em;
     margin-top: -0.34em;
-    padding-bottom: 0.08em;
+    padding-bottom: 0.1em;
   }
 
   .mobius-hero__word-inner {
-    font-size: clamp(1.85rem, 11.4vw, 4.35rem);
+    font-size: clamp(1.8rem, 11vw, 4.2rem);
     line-height: 0.84;
     letter-spacing: -0.028em;
     white-space: normal;
@@ -252,61 +276,128 @@ html[data-theme='light'] .mobius-hero__card-slot--portrait .mobius-hero__card {
     text-wrap: balance;
   }
 
-  .mobius-hero__reg {
-    font-size: 0.24em;
-    margin-left: 0.06em;
-  }
-
   .mobius-hero__bottom {
     left: max(var(--pad), env(safe-area-inset-left, 0px));
     right: max(var(--pad), env(safe-area-inset-right, 0px));
-    bottom: clamp(14px, 2.8vh, 26px);
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
     align-items: flex-start;
     text-align: left;
-    padding-right: 0;
+    gap: 8px;
+    padding-right: var(--mobius-rail-pad);
   }
 
   .mobius-hero__copy-inner {
-    font-size: clamp(1.05rem, 6.4vw, 1.65rem);
+    font-size: clamp(1rem, 5.8vw, 1.55rem);
   }
 
   .mobius-hero__meta-inner {
     font-size: 10px;
     letter-spacing: 0.05em;
+    line-height: 1.35;
   }
 }
 
 @media (width <= 390px) {
+  .mobius-hero {
+    --mobius-footer-band: 4.85rem;
+  }
+
   .mobius-hero__stack {
-    height: min(48vh, 420px);
-    top: 44%;
+    height: clamp(292px, 42vh, 396px);
+    top: calc(43% + 0.25rem);
+  }
+
+  .mobius-hero__card-slot--portrait {
+    width: clamp(212px, 65vw, 304px);
   }
 
   .mobius-hero__word-inner {
-    font-size: clamp(1.65rem, 10.6vw, 3.65rem);
-  }
-
-  .mobius-hero__word {
-    bottom: clamp(5rem, 15vh, 6.5rem);
+    font-size: clamp(1.62rem, 10.4vw, 3.55rem);
   }
 }
 
 @media (width >= 750px) and (width <= 1100px) {
+  .mobius-hero {
+    --mobius-rail-pad: clamp(3.75rem, 9vw, 5.25rem);
+    --mobius-footer-band: 5.65rem;
+  }
+
+  .mobius-hero__intro-wrap {
+    top: calc(86px + 14px);
+    max-width: min(400px, 54vw);
+  }
+
+  .mobius-hero__intro {
+    font-size: clamp(12px, 1.45vw, 14px);
+    line-height: 1.44;
+  }
+
   .mobius-hero__stack {
-    width: min(64vw, 540px);
-    height: min(62vh, 640px);
+    left: 50%;
+    width: min(56vw, 520px);
+    height: min(50vh, 560px);
+    top: 50%;
+    transform: translate(-50%, -50%);
   }
 
   .mobius-hero__card-slot {
-    width: clamp(188px, 28vw, 268px);
+    width: clamp(192px, 27vw, 272px);
   }
 
   .mobius-hero__card-slot--portrait {
-    width: clamp(204px, 30vw, 300px);
+    width: clamp(228px, 31vw, 318px);
+  }
+
+  .mobius-hero__word {
+    left: var(--pad);
+    right: var(--pad);
+    bottom: calc(var(--mobius-footer-band) + env(safe-area-inset-bottom, 0px));
+    padding-right: var(--mobius-rail-pad);
   }
 
   .mobius-hero__word-inner {
-    font-size: clamp(2.8rem, 14vw, 10rem);
+    font-size: clamp(2.55rem, 11.5vw, 7.25rem);
+    white-space: normal;
+    max-width: min(72vw, 34rem);
+    line-height: 0.84;
+    text-wrap: balance;
+  }
+
+  .mobius-hero__bottom {
+    left: var(--pad);
+    right: var(--pad);
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    align-items: flex-start;
+    text-align: left;
+    gap: 10px;
+    padding-right: var(--mobius-rail-pad);
+  }
+
+  .mobius-hero__copy-inner {
+    font-size: clamp(1.15rem, 2.4vw, 2.1rem);
+  }
+}
+
+@media (width >= 750px) and (width <= 900px) {
+  .mobius-hero {
+    --mobius-footer-band: clamp(7rem, 16vh, 8.5rem);
+  }
+
+  .mobius-hero__word {
+    z-index: 2;
+    max-width: min(70vw, 28rem);
+  }
+
+  .mobius-hero__word-inner {
+    font-size: clamp(2.25rem, 9.5vw, 5.5rem);
+    line-height: 0.86;
+    max-width: 100%;
+  }
+
+  .mobius-hero__bottom {
+    z-index: 10;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    max-width: min(52vw, 16rem);
   }
 }
 

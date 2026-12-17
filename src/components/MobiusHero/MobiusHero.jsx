@@ -21,7 +21,7 @@ export default function MobiusHero() {
           <p className="mobius-hero__intro">
             <span className="mobius-hero__intro-mask">
               <span className="mobius-hero__intro-inner">
-                <strong>Jay Varmora®</strong>
+                <strong>Jay Varmora</strong>
                 {' — Shopify Developer crafting high-performance eCommerce experiences through clean code, creative thinking, and modern web technologies. Building scalable Shopify stores and seamless digital experiences for ambitious brands.'}
               </span>
             </span>
@@ -62,7 +62,7 @@ export default function MobiusHero() {
         <div className="mobius-hero__word" aria-hidden="true">
           <p className="mobius-hero__word-mask">
             <span className="mobius-hero__word-inner">
-              JAY VARMORA<sup className="mobius-hero__reg">®</sup>
+              JAY VARMORA
             </span>
           </p>
         </div>

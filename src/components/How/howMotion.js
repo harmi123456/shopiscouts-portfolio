@@ -15,13 +15,13 @@ function getScroller() {
 }
 
 export function initHow(root) {
-  if (root.dataset.howMotionInit === '1') return () => {}
-  root.dataset.howMotionInit = '1'
+  if (root.dataset.servicesMotionInit === '1') return () => {}
+  root.dataset.servicesMotionInit = '1'
 
   const section = root
-  const cardsList = root.querySelector('[data-how-cards]')
-  const cardEls = [...root.querySelectorAll('[data-how-card]')]
-  const pathEl = root.querySelector('[data-how-path]')
+  const cardsList = root.querySelector('[data-services-cards]')
+  const cardEls = [...root.querySelectorAll('[data-services-card]')]
+  const pathEl = root.querySelector('[data-services-path]')
   const reduced =
     window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
     location.search.includes('static')
@@ -30,7 +30,7 @@ export function initHow(root) {
 
   if (!cardsList || !pathEl || !cardEls.length) {
     return () => {
-      delete root.dataset.howMotionInit
+      delete root.dataset.servicesMotionInit
       cleanups.forEach((fn) => fn?.())
     }
   }
@@ -126,7 +126,7 @@ export function initHow(root) {
       window.removeEventListener(READY_EVENT, onReady)
       ro.disconnect()
       pathTrigger?.kill()
-      delete root.dataset.howMotionInit
+      delete root.dataset.servicesMotionInit
       cleanups.forEach((fn) => fn?.())
     }
   }
@@ -153,7 +153,7 @@ export function initHow(root) {
     ro.disconnect()
     revealObserver.disconnect()
     pathTrigger?.kill()
-    delete root.dataset.howMotionInit
+    delete root.dataset.servicesMotionInit
     cardsList.classList.remove('armed', 'in', 'done')
     cleanups.forEach((fn) => fn?.())
   }

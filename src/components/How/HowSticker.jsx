@@ -8,7 +8,7 @@ function HoloPill({ dark, label, width, height, viewBox, shapeId, children, text
   const cx = textX ?? (viewBox.split(' ').map(Number)[2] / 2 || 50)
 
   return (
-    <span className={`how-holo${dark ? ' how-holo--dark' : ''}`} data-holo style={{ width, height }}>
+    <span className={`services-holo${dark ? ' services-holo--dark' : ''}`} data-holo style={{ width, height }}>
       <svg viewBox={viewBox} width={width} height={height} aria-hidden>
         <defs>
           <linearGradient
@@ -42,11 +42,11 @@ function HoloPill({ dark, label, width, height, viewBox, shapeId, children, text
           </radialGradient>
           <g id={shape}>{children}</g>
         </defs>
-        <use href={`#${shape}`} className="how-holo__border" />
+        <use href={`#${shape}`} className="services-holo__border" />
         <use href={`#${shape}`} style={{ fill: `url(#${foilId})` }} />
-        <use href={`#${shape}`} className="how-holo__shine" style={{ fill: `url(#${shineId})` }} />
+        <use href={`#${shape}`} className="services-holo__shine" style={{ fill: `url(#${shineId})` }} />
         <g>
-          <text className="how-holo__ink-t how-holo__pill-t" x={cx} y={textY ?? 40} textAnchor="middle">
+          <text className="services-holo__ink-t services-holo__pill-t" x={cx} y={textY ?? 40} textAnchor="middle">
             {label}
           </text>
         </g>
@@ -59,7 +59,7 @@ export function HowCardSticker({ kind }) {
   if (kind === 'custom-quote') {
     return (
       <div
-        className="how-sticker how-sticker--md card-sticker md"
+        className="services-sticker services-sticker--md card-sticker md"
         style={{ right: '-22px', top: '-18px', '--rot': '8deg', animationDelay: '0.2s' }}
         aria-hidden
         data-sticker
@@ -87,7 +87,7 @@ export function HowCardSticker({ kind }) {
   if (kind === 'spark') {
     return (
       <div
-        className="how-sticker how-sticker--sm card-sticker sm"
+        className="services-sticker services-sticker--sm card-sticker sm"
         style={{ left: '-26px', bottom: '34%', '--rot': '-14deg', animationDelay: '0.4s' }}
         aria-hidden
         data-sticker
@@ -95,11 +95,11 @@ export function HowCardSticker({ kind }) {
         <div className="peel-box" data-peel>
           <div className="peel-top">
             <div className="art" data-art>
-              <span className="how-holo" data-holo style={{ width: 76, height: 76 }}>
+              <span className="services-holo" data-holo style={{ width: 76, height: 76 }}>
                 <svg viewBox="0 0 120 120" width={76} height={76} aria-hidden>
                   <defs>
                     <linearGradient
-                      id="how-spark-foil"
+                      id="services-spark-foil"
                       gradientUnits="userSpaceOnUse"
                       x1="0"
                       y1="0"
@@ -117,7 +117,7 @@ export function HowCardSticker({ kind }) {
                       <stop offset="1" stopColor="#c6f432" />
                     </linearGradient>
                     <radialGradient
-                      id="how-spark-shine"
+                      id="services-spark-shine"
                       gradientUnits="userSpaceOnUse"
                       cx="60"
                       cy="60"
@@ -127,16 +127,16 @@ export function HowCardSticker({ kind }) {
                       <stop offset="0" stopColor="#fff" stopOpacity="0.95" />
                       <stop offset="1" stopColor="#fff" stopOpacity="0" />
                     </radialGradient>
-                    <g id="how-spark-shape">
+                    <g id="services-spark-shape">
                       <path d="M60 4c4 30 26 52 56 56-30 4-52 26-56 56-4-30-26-52-56-56 30-4 52-26 56-56z" />
                     </g>
                   </defs>
-                  <use href="#how-spark-shape" className="how-holo__border" />
-                  <use href="#how-spark-shape" style={{ fill: 'url(#how-spark-foil)' }} />
+                  <use href="#services-spark-shape" className="services-holo__border" />
+                  <use href="#services-spark-shape" style={{ fill: 'url(#services-spark-foil)' }} />
                   <use
-                    href="#how-spark-shape"
-                    className="how-holo__shine"
-                    style={{ fill: 'url(#how-spark-shine)' }}
+                    href="#services-spark-shape"
+                    className="services-holo__shine"
+                    style={{ fill: 'url(#services-spark-shine)' }}
                   />
                 </svg>
               </span>
@@ -150,7 +150,7 @@ export function HowCardSticker({ kind }) {
   if (kind === 'from-price') {
     return (
       <div
-        className="how-sticker how-sticker--lg card-sticker lg"
+        className="services-sticker services-sticker--lg card-sticker lg"
         style={{ left: '40px', top: '-26px', '--rot': '-9deg', animationDelay: '0.5s' }}
         aria-hidden
         data-sticker

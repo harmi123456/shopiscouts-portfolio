@@ -42,7 +42,7 @@
   --fb-card-w: 500px;
   --fb-card-h: 330px;
   --fb-card-gutter: 40px;
-  --fb-scroll-height: 600vh;
+  --fb-scroll-height: 260vh;
   --fb-section-bg: #fafafa;
   --fb-card-face-bg: #fafafa;
   --fb-card-face-border: #eaeaea;
@@ -359,7 +359,7 @@ html[data-theme='dark'] .feedback-section .feedback-loop {
 @media screen and (max-width: 991px) {
   .feedback-section {
     --fb-h1: 60px;
-    --fb-scroll-height: 520vh;
+    --fb-scroll-height: 230vh;
   }
 }
 
@@ -367,7 +367,7 @@ html[data-theme='dark'] .feedback-section .feedback-loop {
   .feedback-section {
     --fb-card-w: 400px;
     --fb-card-gutter: 48px;
-    --fb-scroll-height: 480vh;
+    --fb-scroll-height: 205vh;
     --fb-marquee-gap: var(--fb-size-l);
     --fb-text-lg: 17px;
     --fb-h5: 22px;
@@ -406,7 +406,7 @@ html[data-theme='dark'] .feedback-section .feedback-loop {
     --fb-card-w: 320px;
     --fb-card-h: 360px;
     --fb-card-gutter: 40px;
-    --fb-scroll-height: 440vh;
+    --fb-scroll-height: 188vh;
     --fb-h1: 52px;
     --fb-marquee-gap: var(--fb-size-m);
     --fb-text-lg: 15px;

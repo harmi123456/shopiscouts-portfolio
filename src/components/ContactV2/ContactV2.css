@@ -10,7 +10,7 @@
   --ct-shadow: 0 2px 28px rgba(0, 0, 0, 0.55), 0 0 1px rgba(0, 0, 0, 0.85);
   position: relative;
   z-index: 2;
-  margin-top: clamp(1.75rem, 4.35vh, 3rem);
+  margin-top: 0;
   padding: var(--ct-pad-y) 0;
   color: var(--ct-fg);
   background: transparent;
@@ -551,10 +551,16 @@ html[data-theme='light'] .contact-v2__connect.site-btn--motion:focus-visible {
   }
 }
 
+@media (max-width: 767px) {
+  .contact-v2 {
+    margin-top: 0;
+    --ct-pad-y: clamp(1.65rem, 4.25vh, 2.35rem);
+  }
+}
+
 @media (max-width: 600px) {
   .contact-v2 {
-    margin-top: clamp(1.1rem, 3.5vh, 1.75rem);
-    --ct-pad-y: clamp(1.95rem, 5.25vh, 2.85rem);
+    --ct-pad-y: clamp(1.5rem, 3.75vh, 2.1rem);
   }
 
   .contact-v2__screen {

@@ -354,10 +354,6 @@ html[data-theme='light'] .social-dock__trigger.is-open .social-dock__handle.site
     right: max(12px, env(safe-area-inset-right, 0px));
   }
 
-  .social-dock__trigger.is-open {
-    width: min(300px, calc(100vw - 24px));
-  }
-
   .social-dock__trigger.is-open .social-dock__panel {
     max-width: max-content;
   }

@@ -41,6 +41,7 @@ html[data-theme='light'] .about-us-v2--caps {
 .about-us-v2__caps {
   display: block;
   background: var(--au2-cap-bg);
+  padding-bottom: clamp(28px, 5.5vh, 72px);
 }
 
 .about-us-v2__caps-stage {
@@ -323,9 +324,17 @@ html[data-theme='light'] .about-us-v2--caps {
     --au2-cap-nav: 64px;
   }
 
+  .about-us-v2__caps {
+    padding-bottom: clamp(24px, 4.5vh, 48px);
+  }
+
   .about-us-v2__cap-detail {
     grid-template-columns: 1fr;
     gap: 16px;
+  }
+
+  .about-us-v2__caps-head{
+    padding-top: 20px;
   }
 
   .about-us-v2__cap-items {
