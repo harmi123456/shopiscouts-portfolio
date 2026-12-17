@@ -1,6 +1,5 @@
 @import './theme/themes.css';
 @import './styles/globalButtonHover.css';
-@import url('https://cdn.jsdelivr.net/npm/geist@1.4.2/dist/fonts/geist-mono/style.min.css');
 
 * {
   box-sizing: border-box;

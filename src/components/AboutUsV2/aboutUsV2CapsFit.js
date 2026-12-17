@@ -199,7 +199,9 @@ const ROBOTO_FLEX_CSS =
 
 function ensureRobotoFlexStylesheet() {
   const id = 'about-us-v2-roboto-flex'
-  if (document.getElementById(id)) return Promise.resolve()
+  if (document.getElementById(id) || document.querySelector('link[href*="Roboto+Flex"]')) {
+    return Promise.resolve()
+  }
   return new Promise((resolve, reject) => {
     const link = document.createElement('link')
     link.id = id

@@ -64,7 +64,7 @@ html.f-loading body {
 .f-ld__mark-ghost,
 .f-ld__mark-fill {
   margin: 0;
-  font: 500 clamp(1.35rem, 3.6vw, 2.125rem) / 1 var(--b);
+  font: 500 clamp(2.45rem, 3.85vw, 5.3rem) / 1 var(--b);
   letter-spacing: -0.035em;
   text-transform: lowercase;
   white-space: nowrap;
@@ -152,7 +152,7 @@ html.f-loading body {
 
   .f-ld__mark-ghost,
   .f-ld__mark-fill {
-    font-size: clamp(1.15rem, 5.8vw, 1.5rem);
+    font-size: clamp(1.22rem, 6.15vw, 1.62rem);
     white-space: normal;
     text-wrap: balance;
   }

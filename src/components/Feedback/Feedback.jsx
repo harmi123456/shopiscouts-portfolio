@@ -1,6 +1,5 @@
 import { useEffect, useRef } from 'react'
 import { FEEDBACK_ITEMS } from './feedbackData.js'
-import '@fortawesome/fontawesome-free/css/all.min.css'
 import { FeedbackStars, MarqueeMark } from './FeedbackIcons.jsx'
 import { initFeedback } from './feedbackMotion.js'
 import './Feedback.css'

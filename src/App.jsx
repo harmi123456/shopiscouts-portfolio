@@ -1,13 +1,11 @@
+import { lazy, Suspense } from 'react'
 import { Route, Routes } from 'react-router-dom'
 import Header from './components/Header'
 import { useGsapScroll } from './scroll/useGsapScroll.js'
 import Loader from './components/Loader/Loader.jsx'
-import Banner from './components/Banner/Banner.jsx'
 import LatestWork from './components/LatestWork/LatestWork.jsx'
-import About from './components/About/About.jsx'
 import How from './components/How/How.jsx'
 import Feedback from './components/Feedback/Feedback.jsx'
-import Contact from './components/Contact/Contact.jsx'
 import ContactV2 from './components/ContactV2/ContactV2.jsx'
 import Footer from './components/Footer/Footer.jsx'
 import MobiusHero from './components/MobiusHero/MobiusHero.jsx'
@@ -17,18 +15,13 @@ import SiteCursor from './cursor/SiteCursor.jsx'
 import './scroll/smoothScroll.css'
 import './App.css'
 
-function OldHomePage() {
+const OldHomePage = lazy(() => import('./pages/OldHomePage.jsx'))
+
+function LegacyRoute() {
   return (
-    <main className="page-shell" id="top">
-      <Banner />
-      <LatestWork />
-      <About />
-      <How />
-      <Feedback />
-      {/* <ContactV2 /> */}
-      <Contact />
-      <Footer />
-    </main>
+    <Suspense fallback={null}>
+      <OldHomePage />
+    </Suspense>
   )
 }
 
@@ -60,13 +53,13 @@ function App() {
         <div id="smooth-content">
           <Routes>
             <Route path="/" element={<HomePage />} />
-            <Route path="/old" element={<OldHomePage />} />
-            <Route path="/work" element={<OldHomePage />} />
-            <Route path="/about" element={<OldHomePage />} />
-            <Route path="/products" element={<OldHomePage />} />
-            <Route path="/process" element={<OldHomePage />} />
-            <Route path="/experience" element={<OldHomePage />} />
-            <Route path="/contact" element={<OldHomePage />} />
+            <Route path="/old" element={<LegacyRoute />} />
+            <Route path="/work" element={<LegacyRoute />} />
+            <Route path="/about" element={<LegacyRoute />} />
+            <Route path="/products" element={<LegacyRoute />} />
+            <Route path="/process" element={<LegacyRoute />} />
+            <Route path="/experience" element={<LegacyRoute />} />
+            <Route path="/contact" element={<LegacyRoute />} />
           </Routes>
         </div>
       </div>

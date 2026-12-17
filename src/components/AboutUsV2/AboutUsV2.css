@@ -1,7 +1,5 @@
 /* Capabilities — matched to spicydesign.ca caps__stage (scoped) */
 
-@import url('https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&display=swap');
-
 .about-us-v2--caps {
   --au2-cap-gutter: clamp(16px, 3.4vw, 60px);
   --au2-cap-nav: 72px;
