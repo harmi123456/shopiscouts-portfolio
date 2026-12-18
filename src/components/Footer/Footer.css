@@ -5,6 +5,7 @@
   --footer-bar-fg: color-mix(in srgb, var(--footer-fg) 55%, transparent);
   --footer-border: color-mix(in srgb, var(--footer-fg) 12%, transparent);
   --footer-link-hover: var(--green);
+  --footer-ask-char-ease: cubic-bezier(0.22, 1, 0.36, 1);
   width: 100%;
   background: transparent;
   color: var(--footer-fg);
@@ -66,30 +67,135 @@ html[data-theme='light'] .site-footer {
   flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
-  gap: 0.35rem 0.55rem;
-}
-
-.site-footer__ask-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
+  column-gap: 0.5rem;
+  row-gap: 0.35rem;
 }
 
 .site-footer__ask-sep {
+  flex: 0 0 auto;
+  align-self: center;
   color: var(--footer-muted);
+  font-size: 14px;
+  line-height: 1;
   user-select: none;
 }
 
 .site-footer__ask-links a {
-  font-size: 14px;
-  line-height: 1.2;
+  --footer-ask-fs: 14px;
+  --ask-lh: 1.2;
+  --footer-ask-track: 0;
+  --footer-ask-track-hover: 0.07em;
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  align-self: center;
+  font-size: var(--footer-ask-fs);
+  line-height: var(--ask-lh);
+  letter-spacing: var(--footer-ask-track);
   color: var(--footer-fg);
   white-space: nowrap;
-  transition: color 0.28s var(--ease), opacity 0.28s var(--ease);
+  text-decoration: none;
+  transition: letter-spacing 0.45s var(--footer-ask-char-ease);
 }
 
-.site-footer__ask-links a:hover {
+.site-footer__ask-links a:hover,
+.site-footer__ask-links a:focus-visible {
+  letter-spacing: var(--footer-ask-track-hover);
+}
+
+.site-footer__ask-link-mask {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  height: calc(var(--footer-ask-fs) * var(--ask-lh));
+  line-height: var(--ask-lh);
+}
+
+.site-footer__ask-link-row {
+  display: inline-flex;
+  align-items: center;
+  height: calc(var(--footer-ask-fs) * var(--ask-lh));
+  white-space: nowrap;
+  letter-spacing: inherit;
+}
+
+.site-footer__ask-link-row--base {
+  transition:
+    transform 0.42s var(--footer-ask-char-ease),
+    opacity 0.32s var(--footer-ask-char-ease);
+}
+
+.site-footer__ask-link-row--hover {
+  position: absolute;
+  inset: 0 auto auto 0;
+  pointer-events: none;
+}
+
+.site-footer__ask-link-char-wrap {
+  display: inline-block;
+  overflow: hidden;
+  height: calc(var(--footer-ask-fs) * var(--ask-lh));
+  line-height: var(--ask-lh);
+  vertical-align: top;
+}
+
+.site-footer__ask-link-char {
+  display: block;
+  line-height: var(--ask-lh);
+  transition: transform 0.38s var(--footer-ask-char-ease);
+}
+
+.site-footer__ask-link-row--base .site-footer__ask-link-char {
+  transform: translateY(0);
+}
+
+.site-footer__ask-link-row--hover .site-footer__ask-link-char {
   color: var(--footer-link-hover);
+  transform: translateY(110%);
+}
+
+.site-footer__ask-links a:hover .site-footer__ask-link-row--base,
+.site-footer__ask-links a:focus-visible .site-footer__ask-link-row--base {
+  transform: translateY(-100%);
+  opacity: 0;
+}
+
+.site-footer__ask-links a:hover .site-footer__ask-link-row--hover .site-footer__ask-link-char,
+.site-footer__ask-links a:focus-visible .site-footer__ask-link-row--hover .site-footer__ask-link-char {
+  transform: translateY(0);
+  transition-delay: calc(var(--char-i, 0) * 28ms);
+}
+
+.site-footer__ask-links a:not(:hover):not(:focus-visible) .site-footer__ask-link-row--hover .site-footer__ask-link-char {
+  transition-delay: 0ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-footer__ask-links a {
+    transition: none;
+  }
+
+  .site-footer__ask-link-row--base,
+  .site-footer__ask-link-char {
+    transition: none;
+  }
+
+  .site-footer__ask-links a:hover .site-footer__ask-link-row--base,
+  .site-footer__ask-links a:focus-visible .site-footer__ask-link-row--base {
+    transform: none;
+    opacity: 1;
+  }
+
+  .site-footer__ask-link-row--hover {
+    position: static;
+    display: none;
+  }
+
+  .site-footer__ask-links a:hover,
+  .site-footer__ask-links a:focus-visible {
+    letter-spacing: var(--footer-ask-track);
+    color: var(--footer-link-hover);
+  }
 }
 
 @media (max-width: 768px) {

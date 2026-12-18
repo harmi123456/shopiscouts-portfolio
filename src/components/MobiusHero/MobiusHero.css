@@ -138,7 +138,7 @@ html[data-theme='light'] .mobius-hero__card-slot--portrait .mobius-hero__card {
   object-position: center 14%;
 }
 
-.mobius-hero-root:not(.is-mobius-ready) .mobius-hero__card {
+.mobius-hero-root:not(.is-mobius-ready) .mobius-hero__card-slot:not(.mobius-hero__card-slot--portrait) .mobius-hero__card {
   opacity: 0;
 }
 

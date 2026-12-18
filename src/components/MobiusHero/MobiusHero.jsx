@@ -44,16 +44,32 @@ export default function MobiusHero() {
               }}
             >
               <figure className="mobius-hero__card">
-                <img
-                  src={card.image}
-                  alt={card.alt}
-                  width={card.width}
-                  height={card.height}
-                  sizes="(max-width: 749px) 50vw, 28vw"
-                  loading={index === MOBIUS_HERO_CARDS.length - 1 ? 'eager' : 'lazy'}
-                  fetchPriority={index === MOBIUS_HERO_CARDS.length - 1 ? 'high' : undefined}
-                  decoding="async"
-                />
+                {card.imageWebp ? (
+                  <picture>
+                    <source srcSet={card.imageWebp} type="image/webp" />
+                    <img
+                      src={card.image}
+                      alt={card.alt}
+                      width={card.width}
+                      height={card.height}
+                      sizes="(max-width: 749px) 50vw, 28vw"
+                      loading="eager"
+                      fetchPriority="high"
+                      decoding="async"
+                    />
+                  </picture>
+                ) : (
+                  <img
+                    src={card.image}
+                    alt={card.alt}
+                    width={card.width}
+                    height={card.height}
+                    sizes="(max-width: 749px) 50vw, 28vw"
+                    loading={index === MOBIUS_HERO_CARDS.length - 1 ? 'eager' : 'lazy'}
+                    fetchPriority={index === MOBIUS_HERO_CARDS.length - 1 ? 'high' : undefined}
+                    decoding="async"
+                  />
+                )}
               </figure>
             </div>
           ))}

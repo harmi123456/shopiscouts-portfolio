@@ -10,7 +10,7 @@ function MarqueeStrip() {
     <div className="marquee-wrap">
       {units.map((i) => (
         <div key={i} className="marquee-unit">
-          <h1 className="marquee-text">TESTIMONIAL</h1>
+          <h2 className="marquee-text">TESTIMONIAL</h2>
           <MarqueeMark className="marquee-icon" />
         </div>
       ))}

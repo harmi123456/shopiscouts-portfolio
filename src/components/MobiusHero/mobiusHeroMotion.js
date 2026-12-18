@@ -201,9 +201,12 @@ export function initMobiusHero(root) {
     const stackRise = isPhone() ? innerHeight * 0.14 : innerHeight * 0.18
     const enterY = isPhone() ? innerHeight * 0.12 : innerHeight * 0.16
     const frontLast = cards.length - 1
+    const frontCard = cards[frontLast]
+    const backCards = cards.filter((_, index) => index !== frontLast)
 
     gsap.set(stack, { y: stackRise })
-    gsap.set(cards, { y: enterY, autoAlpha: 0 })
+    gsap.set(backCards, { y: enterY, autoAlpha: 0 })
+    gsap.set(frontCard, { y: enterY, autoAlpha: 1 })
     gsap.set([introInner, metaInner, copyInner].filter(Boolean), { yPercent: 115, autoAlpha: 0 })
     gsap.set(wordInner, { yPercent: 108, autoAlpha: 0 })
     if (bg) gsap.set(bg, { scale: 1.06, y: 24 })
@@ -224,13 +227,14 @@ export function initMobiusHero(root) {
     cards.forEach((card, index) => {
       const slot = card.closest('.mobius-hero__card-slot')
       const delay = Number(slot?.dataset.introDelay || 0)
+      const isFront = index === frontLast
       introTl.to(
         card,
         {
           y: 0,
           rotation: 0,
-          autoAlpha: 1,
-          duration: index === frontLast ? 1.45 : 1.2,
+          ...(isFront ? {} : { autoAlpha: 1 }),
+          duration: isFront ? 1.45 : 1.2,
         },
         0.06 + delay,
       )

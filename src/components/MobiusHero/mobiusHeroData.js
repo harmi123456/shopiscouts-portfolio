@@ -47,9 +47,10 @@ export const MOBIUS_HERO_CARDS = [
   {
     id: 'card-front',
     image: '/assets/about/head.png',
+    imageWebp: '/assets/about/head.webp',
     alt: 'Jay Varmora, Shopify Developer',
-    width: 1024,
-    height: 1280,
+    width: 240,
+    height: 240,
     rot: 5,
     x: 4,
     y: -5,

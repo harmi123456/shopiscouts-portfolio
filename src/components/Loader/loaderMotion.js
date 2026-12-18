@@ -91,6 +91,12 @@ function waitImage(img) {
 }
 
 function trackImages(report) {
+  const lcpUrl = '/assets/about/head.webp'
+  const isLcpHero = (img) => {
+    const src = img.currentSrc || img.src || ''
+    return src.includes('head.webp') || src.includes('head.png')
+  }
+
   const images = [...document.images].filter(
     (img) => img.loading !== 'lazy' && !img.closest('.f-ld'),
   )
@@ -98,6 +104,10 @@ function trackImages(report) {
     report('images', 1)
     return () => {}
   }
+
+  const heroImage = images.find(isLcpHero)
+  const otherImages = images.filter((img) => !isLcpHero(img))
+
   let done = 0
   let settled = false
   const forceDone = () => {
@@ -107,11 +117,24 @@ function trackImages(report) {
   }
   const tick = () => {
     done += 1
-    report('images', done / images.length)
-    if (done >= images.length) forceDone()
+    const total = (heroImage ? 1 : 0) + otherImages.length
+    report('images', total ? done / total : 1)
+    if (done >= total) forceDone()
   }
-  const safety = window.setTimeout(forceDone, 4500)
-  void Promise.all(images.map((img) => waitImage(img).then(tick)))
+  const safety = window.setTimeout(forceDone, 3200)
+
+  const heroPromise = heroImage
+    ? waitImage(heroImage).then(tick)
+    : Promise.resolve().then(() => {
+        const preload = new Image()
+        preload.src = lcpUrl
+        return waitImage(preload).then(tick)
+      })
+
+  void Promise.all([
+    heroPromise,
+    ...otherImages.map((img) => waitImage(img).then(tick)),
+  ]).catch(forceDone)
   return () => window.clearTimeout(safety)
 }
 
@@ -126,8 +149,13 @@ function trackFonts(report) {
     settled = true
     report('fonts', 1)
   }
-  const safety = window.setTimeout(finish, 3500)
-  void document.fonts.ready.then(finish).catch(finish)
+  const safety = window.setTimeout(finish, 1400)
+  void Promise.race([
+    document.fonts.ready,
+    new Promise((resolve) => window.setTimeout(resolve, 1400)),
+  ])
+    .then(finish)
+    .catch(finish)
   return () => {
     settled = true
     window.clearTimeout(safety)

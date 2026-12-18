@@ -1,4 +1,4 @@
-const ENDPOINT = 'https://formsubmit.co/ajax/jayvarmora16@gmail.com'
+const ENDPOINT = import.meta.env.VITE_CONTACT_API_URL ?? '/api/contact'
 
 export async function submitContactForm({ name, email, message }) {
   const response = await fetch(ENDPOINT, {
@@ -7,22 +7,13 @@ export async function submitContactForm({ name, email, message }) {
       'Content-Type': 'application/json',
       Accept: 'application/json',
     },
-    body: JSON.stringify({
-      name,
-      email,
-      message,
-      _subject: 'New message from portfolio',
-      _template: 'table',
-    }),
+    body: JSON.stringify({ name, email, message }),
   })
 
-  if (!response.ok) {
-    throw new Error('Request failed')
-  }
+  const data = await response.json().catch(() => ({}))
 
-  const data = await response.json()
-  if (data?.success === 'false') {
-    throw new Error('Rejected')
+  if (!response.ok || data?.success === false) {
+    throw new Error(data?.message || 'Request failed')
   }
 
   return data
