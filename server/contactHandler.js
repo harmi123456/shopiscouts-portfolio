@@ -22,11 +22,25 @@ function normalizeRequestBody(req) {
   return {}
 }
 
+function publicErrorMessage(error, status) {
+  if (error.code === 'MAIL_UNAVAILABLE_LOCAL') {
+    return 'Email cannot be sent from local development. Use the deployed site contact API or email jayvarmora16@gmail.com directly.'
+  }
+  if (error.code === 'MAIL_UNAVAILABLE_VERCEL' || error.code === 'SENDMAIL_UNAVAILABLE' || status === 503) {
+    return 'Email delivery is temporarily unavailable. Please email jayvarmora16@gmail.com directly.'
+  }
+  if (error.code === 'CONTACT_FROM_EMAIL_MISSING' || status === 500) {
+    return 'Could not send message.'
+  }
+  if (status === 429) return 'Too many requests. Please wait a few minutes and try again.'
+  return error.message || 'Could not send message.'
+}
+
 export async function handleContactPost(req, res) {
   if (isRateLimited(getClientIp(req))) {
     res.status(429).json({
       success: false,
-      message: 'Too many requests. Please wait a few minutes and try again.',
+      message: publicErrorMessage({ code: 'RATE_LIMIT' }, 429),
     })
     return
   }
@@ -38,28 +52,19 @@ export async function handleContactPost(req, res) {
   } catch (error) {
     const status =
       error.status ||
-      (['SENDMAIL_UNAVAILABLE', 'MAIL_NOT_CONFIGURED', 'RESEND_NOT_CONFIGURED'].includes(error.code)
+      (error.code === 'SENDMAIL_UNAVAILABLE' ||
+      error.code === 'MAIL_UNAVAILABLE_VERCEL' ||
+      error.code === 'MAIL_UNAVAILABLE_LOCAL'
         ? 503
-        : error.code === 'RESEND_SEND_FAILED'
-          ? 502
-          : 500)
+        : 500)
 
     if (status >= 500) {
-      console.error('[contact]', error)
+      console.error('[contact]', error.message || error)
     }
-
-    const publicMessage =
-      status === 500
-        ? 'Could not send message.'
-        : status === 502
-          ? 'Email could not be delivered. Check sender domain configuration.'
-          : status === 503
-            ? error.message || 'Email service is not available.'
-            : error.message
 
     res.status(status).json({
       success: false,
-      message: publicMessage,
+      message: publicErrorMessage(error, status),
     })
   }
 }

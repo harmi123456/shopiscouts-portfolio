@@ -1,51 +1,46 @@
-import 'dotenv/config'
-import cors from 'cors'
-import express from 'express'
-import { handleContactPost } from './contactHandler.js'
-import { getEmailDeliveryStatus } from './deliverEmail.js'
+import './loadEnv.js'
+import { createContactApp } from './createApp.js'
+import { getEmailDeliveryStatus, isLocalWindowsDev } from './deliverEmail.js'
+import { resolveSendmailPath } from './mailTransport.js'
 
-const app = express()
+const app = createContactApp()
 const port = Number(process.env.PORT || 3001)
 
-app.set('trust proxy', 1)
-
-const allowedOrigins = process.env.CORS_ORIGIN?.split(',')
-  .map((value) => value.trim())
-  .filter(Boolean)
-
-app.use(
-  cors(
-    allowedOrigins?.length
-      ? {
-          origin(origin, callback) {
-            if (!origin || allowedOrigins.includes(origin)) {
-              callback(null, true)
-              return
-            }
-            callback(new Error('Not allowed by CORS'))
-          },
-        }
-      : undefined,
-  ),
-)
-
-app.use(express.json({ limit: '32kb' }))
-
-app.get('/api/health', (_req, res) => {
-  res.json({
-    ok: true,
-    mail: getEmailDeliveryStatus(),
-  })
-})
-
-app.post('/api/contact', handleContactPost)
-
-app.listen(port, () => {
-  const mail = getEmailDeliveryStatus()
-  console.log(`Contact API listening on http://localhost:${port}`)
-  if (!mail.available) {
-    console.warn(`[contact] Mail not configured. ${mail.hint ?? 'Set RESEND_API_KEY.'}`)
-  } else {
-    console.log(`[contact] Mail provider: ${mail.provider}`)
+function logStartup() {
+  if (isLocalWindowsDev()) {
+    console.log(
+      '[contact] Local Windows dev — sendmail is not used. Mail sends only on cPanel; POST /api/contact returns a delivery-unavailable response.',
+    )
+    return
   }
-})
+
+  const mail = getEmailDeliveryStatus()
+  if (!mail.available) {
+    console.warn(`[contact] Mail not available. ${mail.reason ?? 'No sendmail transport.'}`)
+    return
+  }
+  console.log(`[contact] Sendmail transport: ${resolveSendmailPath()}`)
+}
+
+function listen() {
+  const usesPassenger =
+    typeof process.env.PASSENGER_APP_ENV !== 'undefined' ||
+    typeof process.env.PASSENGER_APP_ROOT !== 'undefined'
+
+  if (usesPassenger) {
+    app.listen('passenger', () => {
+      console.log('[contact] Passenger contact API ready')
+      logStartup()
+    })
+    return
+  }
+
+  app.listen(port, () => {
+    console.log(`Contact API listening on port ${port}`)
+    logStartup()
+  })
+}
+
+listen()
+
+export default app

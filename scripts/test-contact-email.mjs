@@ -1,24 +1,25 @@
-import 'dotenv/config'
-import { getEmailDeliveryStatus } from '../server/deliverEmail.js'
+import '../server/loadEnv.js'
+import { getMailStatusForApi } from '../server/deliverEmail.js'
 import { sendContactEmail } from '../server/contactService.js'
 
-const status = getEmailDeliveryStatus()
-console.log('Mail status:', status)
+const mail = getMailStatusForApi()
+console.log('Mail status:', JSON.stringify(mail, null, 2))
 
-if (!status.available) {
-  console.error('\nCannot test: mail is not configured. Set RESEND_API_KEY in .env')
+if (!mail.available) {
+  console.error('\nCannot send: no compatible mail transport.')
+  if (mail.reason) console.error(mail.reason)
   process.exit(1)
 }
 
 try {
   const result = await sendContactEmail({
     name: 'Portfolio Test',
-    email: 'test@example.com',
+    email: 'visitor@example.com',
     phone: '+91 97230 47268',
-    message: `Automated contact API test at ${new Date().toISOString()}`,
+    message: `Automated sendmail test at ${new Date().toISOString()}`,
   })
   console.log('Send result:', result)
-  console.log('\nCheck the CONTACT_TO_EMAIL inbox for the message (and Resend dashboard → Logs).')
+  console.log(`\nCheck ${process.env.CONTACT_TO_EMAIL || 'jayvarmora16@gmail.com'} for delivery.`)
 } catch (error) {
   console.error('Send failed:', error.message)
   process.exit(1)

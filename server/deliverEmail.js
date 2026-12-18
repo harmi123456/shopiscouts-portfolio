@@ -1,50 +1,91 @@
-import { sendViaResend } from './resendProvider.js'
-import { resolveSendmailPath } from './mailTransport.js'
+import { getContactMailConfig } from './contactEnv.js'
+import { createSendmailTransport, resolveSendmailPath } from './mailTransport.js'
+import { isCpanelRuntime, isLocalWindowsDev, isVercelServerless } from './runtime.js'
 
-export function getEmailDeliveryStatus() {
-  if (process.env.RESEND_API_KEY?.trim()) {
+const LOCAL_WINDOWS_REASON =
+  'Local Windows development does not use sendmail. Deploy the contact API on cPanel to send email.'
+
+/**
+ * Public shape for GET /api/contact-status
+ */
+export function getMailStatusForApi() {
+  if (isVercelServerless()) {
     return {
-      provider: 'resend',
-      available: true,
-      vercel: Boolean(process.env.VERCEL),
+      available: false,
+      transport: 'sendmail',
+      reason: 'Contact API cannot run on serverless hosting; use cPanel Node.js with sendmail.',
+    }
+  }
+
+  if (isLocalWindowsDev()) {
+    return {
+      available: false,
+      transport: 'sendmail',
+      reason: LOCAL_WINDOWS_REASON,
+    }
+  }
+
+  const { fromAddress } = getContactMailConfig()
+  if (!fromAddress) {
+    return {
+      available: false,
+      transport: 'sendmail',
+      reason: 'CONTACT_FROM_EMAIL is not configured on the server.',
     }
   }
 
   const sendmailPath = resolveSendmailPath()
   if (sendmailPath) {
     return {
-      provider: 'sendmail',
       available: true,
-      path: sendmailPath,
+      transport: 'sendmail',
+      reason: null,
     }
   }
 
   return {
-    provider: 'none',
     available: false,
-    hint:
-      process.env.VERCEL === '1'
-        ? 'Set RESEND_API_KEY in Vercel project settings (Sendmail is not available on Vercel).'
-        : 'Set RESEND_API_KEY or configure a local sendmail binary.',
+    transport: 'sendmail',
+    reason: 'Sendmail executable not found',
   }
 }
 
-function selectProvider() {
-  const forced = process.env.EMAIL_PROVIDER?.trim().toLowerCase()
-
-  if (forced === 'resend') {
-    return process.env.RESEND_API_KEY?.trim() ? 'resend' : null
+/** @deprecated Use getMailStatusForApi for HTTP responses */
+export function getEmailDeliveryStatus() {
+  const api = getMailStatusForApi()
+  const sendmailPath = isLocalWindowsDev() ? null : resolveSendmailPath()
+  return {
+    ...api,
+    provider: api.transport,
+    runtime: isVercelServerless() ? 'vercel-serverless' : isCpanelRuntime() ? 'cpanel-node' : 'node',
+    sendmailPath: sendmailPath ?? null,
+    reason: api.reason ?? undefined,
   }
+}
 
-  if (forced === 'sendmail') {
-    return resolveSendmailPath() ? 'sendmail' : null
+export function assertMailDeliveryAvailable() {
+  const status = getMailStatusForApi()
+  if (status.available) return
+
+  const error = new Error(status.reason || 'Email delivery is unavailable.')
+  if (isLocalWindowsDev()) {
+    error.code = 'MAIL_UNAVAILABLE_LOCAL'
+    error.status = 503
+    throw error
   }
-
-  if (process.env.RESEND_API_KEY?.trim()) return 'resend'
-
-  if (process.env.VERCEL === '1') return null
-
-  return resolveSendmailPath() ? 'sendmail' : null
+  if (isVercelServerless()) {
+    error.code = 'MAIL_UNAVAILABLE_VERCEL'
+    error.status = 503
+    throw error
+  }
+  if (status.reason?.includes('CONTACT_FROM_EMAIL')) {
+    error.code = 'CONTACT_FROM_EMAIL_MISSING'
+    error.status = 500
+    throw error
+  }
+  error.code = 'SENDMAIL_UNAVAILABLE'
+  error.status = 503
+  throw error
 }
 
 function formatFrom(fromName, fromAddress) {
@@ -53,44 +94,27 @@ function formatFrom(fromName, fromAddress) {
 }
 
 export async function deliverEmail({ fromName, fromAddress, to, replyTo, subject, text, html }) {
-  const provider = selectProvider()
+  assertMailDeliveryAvailable()
+
+  if (!fromAddress) {
+    const error = new Error('CONTACT_FROM_EMAIL is not configured on the server.')
+    error.code = 'CONTACT_FROM_EMAIL_MISSING'
+    error.status = 500
+    throw error
+  }
+
+  const transporter = createSendmailTransport()
   const from = formatFrom(fromName, fromAddress)
+  const result = await transporter.sendMail({
+    from,
+    to,
+    replyTo,
+    subject,
+    text,
+    html,
+  })
 
-  if (provider === 'resend') {
-    return sendViaResend({ from, to, replyTo, subject, text, html })
-  }
-
-  if (provider === 'sendmail') {
-    const { createSendmailTransport } = await import('./mailTransport.js')
-    const transporter = createSendmailTransport()
-    const result = await transporter.sendMail({
-      from,
-      to,
-      replyTo,
-      subject,
-      text,
-      html,
-    })
-    return { id: result.messageId ?? null }
-  }
-
-  const error = new Error(
-    process.env.VERCEL === '1'
-      ? 'Email is not configured for Vercel. Add RESEND_API_KEY to your project environment variables.'
-      : 'Email delivery is not configured. Set RESEND_API_KEY or enable sendmail on the server.',
-  )
-  error.code = 'MAIL_NOT_CONFIGURED'
-  error.status = 503
-  throw error
+  return { id: result.messageId ?? null }
 }
 
-export function resolveFromAddress() {
-  const configured = process.env.CONTACT_FROM_EMAIL?.trim()
-  if (configured) return configured
-
-  if (process.env.RESEND_API_KEY?.trim()) {
-    return 'onboarding@resend.dev'
-  }
-
-  return null
-}
+export { isCpanelRuntime, isLocalWindowsDev, isVercelServerless } from './runtime.js'

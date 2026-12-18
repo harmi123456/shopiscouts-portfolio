@@ -111,9 +111,11 @@ export default function ContactDrawer({ open, onClose }) {
       })
       setStatus('success')
       setStatusText('Thanks — your message was sent. I will get back to you soon.')
-    } catch {
+    } catch (err) {
       setStatus('error')
-      setStatusText('Something went wrong. Please try again or email jayvarmora16@gmail.com.')
+      const fallback =
+        'Something went wrong. Please try again or email jayvarmora16@gmail.com.'
+      setStatusText(err instanceof Error && err.message ? err.message : fallback)
     }
   }
 

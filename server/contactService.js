@@ -1,7 +1,10 @@
+import { getContactMailConfig } from './contactEnv.js'
 import { buildContactEmailHtml, buildContactEmailText } from './emailTemplate.js'
-import { deliverEmail, resolveFromAddress } from './deliverEmail.js'
+import { assertMailDeliveryAvailable, deliverEmail } from './deliverEmail.js'
 
-export const DEFAULT_RECIPIENT = 'harmipagada4@gmail.com'
+export { DEFAULT_CONTACT_TO as DEFAULT_RECIPIENT } from './contactEnv.js'
+
+export const CONTACT_SUBJECT = 'New Portfolio Contact Submission'
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const PHONE_RE = /^[\d\s+().-]{7,24}$/
@@ -37,27 +40,33 @@ export function validateContactPayload(body) {
 }
 
 export async function sendContactEmail({ name, email, phone, message }) {
-  const to = process.env.CONTACT_TO_EMAIL?.trim() || DEFAULT_RECIPIENT
-  const fromAddress = resolveFromAddress()
-  const fromName = process.env.CONTACT_FROM_NAME?.trim() || 'Jay Varmora Portfolio'
+  assertMailDeliveryAvailable()
 
-  if (!fromAddress) {
-    const error = new Error('CONTACT_FROM_EMAIL is not configured on the server.')
-    error.status = 500
-    throw error
-  }
-
+  const { to, fromAddress, fromName } = getContactMailConfig()
   const submittedAt = new Date()
-  const subject = 'Jay Varmora — Contact form'
 
   await deliverEmail({
     fromName,
     fromAddress,
     to,
     replyTo: email,
-    subject,
-    text: buildContactEmailText({ name, email, phone, message, submittedAt }),
-    html: buildContactEmailHtml({ subject, name, email, phone, message, submittedAt }),
+    subject: CONTACT_SUBJECT,
+    text: buildContactEmailText({
+      subject: CONTACT_SUBJECT,
+      name,
+      email,
+      phone,
+      message,
+      submittedAt,
+    }),
+    html: buildContactEmailHtml({
+      subject: CONTACT_SUBJECT,
+      name,
+      email,
+      phone,
+      message,
+      submittedAt,
+    }),
   })
 
   return { success: true, message: 'Mail has been sent.' }

@@ -59,11 +59,12 @@ export function buildContactEmailHtml({ subject, name, email, phone, message, su
 </html>`
 }
 
-export function buildContactEmailText({ name, email, phone, message, submittedAt }) {
+export function buildContactEmailText({ subject, name, email, phone, message, submittedAt }) {
   const when = submittedAt.toISOString()
   return [
     'New portfolio contact form submission',
     '',
+    `Subject: ${subject}`,
     `Name: ${name}`,
     `Email: ${email}`,
     `Contact number: ${phone}`,

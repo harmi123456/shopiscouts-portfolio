@@ -1,4 +1,6 @@
-const ENDPOINT = import.meta.env.VITE_CONTACT_API_URL ?? '/api/contact'
+const DEFAULT_CONTACT_ENDPOINT = '/api/contact'
+
+const ENDPOINT = import.meta.env.VITE_CONTACT_API_URL?.trim() || DEFAULT_CONTACT_ENDPOINT
 
 export async function submitContactForm({ name, email, phone, message }) {
   const response = await fetch(ENDPOINT, {
