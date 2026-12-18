@@ -8,6 +8,7 @@
     "dev:api": "node server/index.js",
     "dev:full": "concurrently -k -n vite,api -c cyan,magenta \"npm run dev\" \"npm run dev:api\"",
     "start:api": "node server/index.js",
+    "test:contact-email": "node scripts/test-contact-email.mjs",
     "build": "vite build",
     "lint": "oxlint",
     "preview": "vite preview"

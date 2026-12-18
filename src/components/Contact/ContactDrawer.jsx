@@ -4,6 +4,7 @@ import { submitContactForm } from './contactSubmit.js'
 import ButtonArrow from '../ui/ButtonArrow.jsx'
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+const PHONE_RE = /^[\d\s+().-]{7,24}$/
 const DRAWER_MS = 680
 
 export default function ContactDrawer({ open, onClose }) {
@@ -16,6 +17,7 @@ export default function ContactDrawer({ open, onClose }) {
   const [visible, setVisible] = useState(false)
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
+  const [phone, setPhone] = useState('')
   const [message, setMessage] = useState('')
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState('idle')
@@ -26,14 +28,17 @@ export default function ContactDrawer({ open, onClose }) {
     if (!name.trim()) next.name = 'Name is required.'
     if (!email.trim()) next.email = 'Email is required.'
     else if (!EMAIL_RE.test(email.trim())) next.email = 'Enter a valid email address.'
+    if (!phone.trim()) next.phone = 'Contact number is required.'
+    else if (!PHONE_RE.test(phone.trim())) next.phone = 'Enter a valid contact number.'
     if (!message.trim()) next.message = 'Project details are required.'
     setErrors(next)
     return Object.keys(next).length === 0
-  }, [name, email, message])
+  }, [name, email, phone, message])
 
   const resetForm = useCallback(() => {
     setName('')
     setEmail('')
+    setPhone('')
     setMessage('')
     setErrors({})
     setStatus('idle')
@@ -101,6 +106,7 @@ export default function ContactDrawer({ open, onClose }) {
       await submitContactForm({
         name: name.trim(),
         email: email.trim(),
+        phone: phone.trim(),
         message: message.trim(),
       })
       setStatus('success')
@@ -196,6 +202,26 @@ export default function ContactDrawer({ open, onClose }) {
               {errors.email ? (
                 <span id={`${titleId}-email-err`} className="contact-drawer__error" role="alert">
                   {errors.email}
+                </span>
+              ) : null}
+            </label>
+
+            <label className="contact-drawer__field">
+              <span className="contact-drawer__label">Contact number</span>
+              <input
+                type="tel"
+                name="phone"
+                autoComplete="tel"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                className="contact-drawer__input"
+                disabled={status === 'loading'}
+                aria-invalid={Boolean(errors.phone)}
+                aria-describedby={errors.phone ? `${titleId}-phone-err` : undefined}
+              />
+              {errors.phone ? (
+                <span id={`${titleId}-phone-err`} className="contact-drawer__error" role="alert">
+                  {errors.phone}
                 </span>
               ) : null}
             </label>

@@ -1,13 +1,13 @@
 const ENDPOINT = import.meta.env.VITE_CONTACT_API_URL ?? '/api/contact'
 
-export async function submitContactForm({ name, email, message }) {
+export async function submitContactForm({ name, email, phone, message }) {
   const response = await fetch(ENDPOINT, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
       Accept: 'application/json',
     },
-    body: JSON.stringify({ name, email, message }),
+    body: JSON.stringify({ name, email, phone, message }),
   })
 
   const data = await response.json().catch(() => ({}))
