@@ -126,14 +126,14 @@ function scrollToElement(target) {
 
 function BrandMark() {
   return (
-    <svg width="16" height="18" viewBox="0 0 16 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path
-        d="M11.5 2V11.2C11.5 13.851 9.48528 16 7 16C5.15 16 3.55 14.85 2.85 13.2"
-        stroke="#A3E635"
-        strokeWidth="2.6"
-        strokeLinecap="round"
-      />
-    </svg>
+    <img
+      className="nav__brand-mark"
+      src="/brand/jay-monogram.svg"
+      width={18}
+      height={18}
+      alt=""
+      decoding="async"
+    />
   )
 }
 
