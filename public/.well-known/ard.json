@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:jayvarmora.com:portfolio",
+      "displayName": "Jay Varmora Portfolio",
+      "type": "text/markdown",
+      "url": "https://jayvarmora.com/llms.txt",
+      "representativeQueries": [
+        "Who is Jay Varmora?",
+        "What technologies does Jay Varmora work with?",
+        "Where can I view Jay Varmora's portfolio?"
+      ]
+    }
+  ]
+}

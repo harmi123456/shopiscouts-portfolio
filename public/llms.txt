@@ -1,0 +1,20 @@
+# Jay Varmora — Frontend Developer
+
+> Official portfolio of Jay Varmora, a frontend developer specializing in React.js, JavaScript, modern web development, and interactive digital experiences.
+
+## About
+Jay Varmora is a frontend developer focused on building responsive, modern, and user-friendly web applications.
+
+## Skills
+- HTML, CSS, JavaScript
+- React.js
+- Node.js and Express.js
+- Shopify development
+- Responsive web design
+- Frontend performance optimization
+
+## Portfolio
+Explore the website to learn about Jay Varmora's professional experience, technical skills, and selected projects.
+
+## Contact
+Official portfolio contact form is available on the website.
