@@ -36,19 +36,69 @@ function publicErrorMessage(error, status) {
   return error.message || 'Could not send message.'
 }
 
+
+import { isRateLimited } from './rateLimit.js'
+import { sendContactEmail, validateContactPayload } from './contactService.js'
+
+export function getClientIp(req) {
+  return req.ip || req.socket?.remoteAddress || 'unknown'
+}
+
+function normalizeRequestBody(req) {
+  const body = req.body
+
+  if (body && typeof body === 'object' && !Buffer.isBuffer(body)) {
+    return body
+  }
+
+  if (typeof body === 'string' && body.length) {
+    try {
+      return JSON.parse(body)
+    } catch {
+      return {}
+    }
+  }
+
+  return {}
+}
+
+function publicErrorMessage(error, status) {
+  if (error.code === 'MAIL_UNAVAILABLE_LOCAL') {
+    return 'Email cannot be sent from local development. Use the deployed site contact API or email jayvarmora16@gmail.com directly.'
+  }
+
+  if (
+    error.code === 'MAIL_UNAVAILABLE_VERCEL' ||
+    error.code === 'SENDMAIL_UNAVAILABLE' ||
+    status === 503
+  ) {
+    return 'Email delivery is temporarily unavailable. Please email jayvarmora16@gmail.com directly.'
+  }
+
+  if (error.code === 'CONTACT_FROM_EMAIL_MISSING' || status === 500) {
+    return 'Could not send message.'
+  }
+
+  if (status === 429) {
+    return 'Too many requests. Please wait a few minutes and try again.'
+  }
+
+  return error.message || 'Could not send message.'
+}
+
 export async function handleContactPost(req, res) {
   if (isRateLimited(getClientIp(req))) {
-    res.status(429).json({
+    return res.status(429).json({
       success: false,
       message: publicErrorMessage({ code: 'RATE_LIMIT' }, 429),
     })
-    return
   }
 
   try {
     const payload = validateContactPayload(normalizeRequestBody(req))
     const result = await sendContactEmail(payload)
-    res.status(200).json(result)
+
+    return res.status(200).json(result)
   } catch (error) {
     const status =
       error.status ||
@@ -62,7 +112,7 @@ export async function handleContactPost(req, res) {
       console.error('[contact]', error.message || error)
     }
 
-    res.status(status).json({
+    return res.status(status).json({
       success: false,
       message: publicErrorMessage(error, status),
     })

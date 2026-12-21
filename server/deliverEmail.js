@@ -8,6 +8,7 @@ const LOCAL_WINDOWS_REASON =
 /**
  * Public shape for GET /api/contact-status
  */
+
 export function getMailStatusForApi() {
   if (isVercelServerless()) {
     return {
@@ -25,16 +26,8 @@ export function getMailStatusForApi() {
     }
   }
 
-  const { fromAddress } = getContactMailConfig()
-  if (!fromAddress) {
-    return {
-      available: false,
-      transport: 'sendmail',
-      reason: 'CONTACT_FROM_EMAIL is not configured on the server.',
-    }
-  }
-
   const sendmailPath = resolveSendmailPath()
+
   if (sendmailPath) {
     return {
       available: true,
@@ -49,6 +42,8 @@ export function getMailStatusForApi() {
     reason: 'Sendmail executable not found',
   }
 }
+
+
 
 /** @deprecated Use getMailStatusForApi for HTTP responses */
 export function getEmailDeliveryStatus() {
@@ -89,19 +84,28 @@ export function assertMailDeliveryAvailable() {
 }
 
 function formatFrom(fromName, fromAddress) {
-  if (fromAddress.includes('<')) return fromAddress
-  return `"${fromName}" <${fromAddress}>`
+  const safeName = String(fromName || 'Portfolio Contact').replace(/[\r\n"]/g, '')
+  const safeAddress = String(fromAddress || '').trim()
+
+  if (!safeAddress || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(safeAddress)) {
+    const error = new Error('Invalid sender email address.')
+    error.code = 'INVALID_SENDER_EMAIL'
+    error.status = 400
+    throw error
+  }
+
+  return `"${safeName}" <${safeAddress}>`
 }
 
 export async function deliverEmail({ fromName, fromAddress, to, replyTo, subject, text, html }) {
   assertMailDeliveryAvailable()
 
-  if (!fromAddress) {
-    const error = new Error('CONTACT_FROM_EMAIL is not configured on the server.')
-    error.code = 'CONTACT_FROM_EMAIL_MISSING'
-    error.status = 500
-    throw error
-  }
+  // if (!fromAddress) {
+  //   const error = new Error('CONTACT_FROM_EMAIL is not configured on the server.')
+  //   error.code = 'CONTACT_FROM_EMAIL_MISSING'
+  //   error.status = 500
+  //   throw error
+  // }
 
   const transporter = createSendmailTransport()
   const from = formatFrom(fromName, fromAddress)
