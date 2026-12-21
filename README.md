@@ -56,7 +56,7 @@ npm run verify
 |--------|--------|
 | **Root Directory** | `backend` |
 | **Runtime** | Node |
-| **Build Command** | `npm install` |
+| **Build Command** | `npm install` (not `npm run build` — there is no build script) |
 | **Start Command** | `npm start` |
 
 4. Environment variables (from `backend/.env.example`):

@@ -61,7 +61,13 @@ export async function handleContactPost(req, res) {
       error.status || (error.code === 'SMTP_UNAVAILABLE' ? 503 : 500)
 
     if (status >= 500) {
-      console.error('[contact]', error.message || error)
+      const safe =
+        error instanceof Error && error.code !== 'EAUTH'
+          ? error.message
+          : error instanceof Error
+            ? 'Email delivery failed.'
+            : String(error)
+      console.error('[contact]', safe)
     }
 
     return res.status(status).json({

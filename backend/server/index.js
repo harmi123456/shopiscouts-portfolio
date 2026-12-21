@@ -1,9 +1,14 @@
 import './loadEnv.js'
 import { createContactApp } from './createApp.js'
 import { getMailStatusForApi } from './deliverEmail.js'
+import { isProduction } from './runtime.js'
 
 const app = createContactApp()
-const port = Number(process.env.PORT || 10000)
+const port = Number(process.env.PORT || (isProduction() ? '' : 10000))
+if (!Number.isFinite(port) || port <= 0) {
+  console.error('[contact] PORT environment variable is required in production (Render sets this automatically).')
+  process.exit(1)
+}
 const host = '0.0.0.0'
 
 app.listen(port, host, () => {

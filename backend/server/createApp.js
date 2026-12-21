@@ -53,5 +53,13 @@ export function createContactApp() {
 
   app.post('/api/contact', handleContactPost)
 
+  app.use((err, _req, res, next) => {
+    if (err?.message === 'Not allowed by CORS') {
+      res.status(403).json({ success: false, message: 'Origin not allowed.' })
+      return
+    }
+    next(err)
+  })
+
   return app
 }
