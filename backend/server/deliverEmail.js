@@ -1,5 +1,10 @@
 import { getContactMailConfig } from './contactEnv.js'
-import { createSmtpTransport, isSmtpConfigured } from './mailTransport.js'
+import {
+  createSmtpTransport,
+  isSmtpConfigured,
+  verifySmtpConnection,
+} from './mailTransport.js'
+import { enrichSmtpSendError, logSmtpError } from './smtpDiagnostics.js'
 
 /**
  * Public shape for GET /api/contact-status
@@ -18,7 +23,7 @@ export function getMailStatusForApi() {
     return {
       available: false,
       transport: 'smtp',
-      reason: 'CONTACT_FROM_EMAIL is not configured on the server.',
+      reason: 'CONTACT_FROM_EMAIL or SMTP_USER is not configured on the server.',
     }
   }
 
@@ -29,12 +34,28 @@ export function getMailStatusForApi() {
   }
 }
 
+export async function getMailStatusForApiVerified() {
+  const base = getMailStatusForApi()
+  if (!base.available) return base
+
+  const verified = await verifySmtpConnection()
+  if (verified.ok) return base
+
+  return {
+    available: false,
+    transport: 'smtp',
+    reason: verified.reason || 'SMTP connection verification failed.',
+    verifyCode: verified.code,
+    verifyResponseCode: verified.responseCode,
+  }
+}
+
 export function assertMailDeliveryAvailable() {
   const status = getMailStatusForApi()
   if (status.available) return
 
   const error = new Error(status.reason || 'Email delivery is unavailable.')
-  if (status.reason?.includes('CONTACT_FROM_EMAIL')) {
+  if (status.reason?.includes('CONTACT_FROM_EMAIL') || status.reason?.includes('SMTP_USER')) {
     error.code = 'CONTACT_FROM_EMAIL_MISSING'
     error.status = 500
     throw error
@@ -70,14 +91,23 @@ export async function deliverEmail({ fromName, fromAddress, to, replyTo, subject
 
   const transporter = createSmtpTransport()
   const from = formatFrom(fromName, fromAddress)
-  const result = await transporter.sendMail({
-    from,
-    to,
-    replyTo,
-    subject,
-    text,
-    html,
-  })
 
-  return { id: result.messageId ?? null }
+  try {
+    const result = await transporter.sendMail({
+      from,
+      to,
+      replyTo,
+      subject,
+      text,
+      html,
+    })
+    return { id: result.messageId ?? null }
+  } catch (error) {
+    logSmtpError('sendMail failed', error)
+    throw enrichSmtpSendError(error)
+  } finally {
+    transporter.close()
+  }
 }
+
+export { verifySmtpConnection } from './mailTransport.js'

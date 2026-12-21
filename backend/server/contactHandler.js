@@ -1,5 +1,6 @@
 import { isRateLimited } from './rateLimit.js'
 import { sendContactEmail, validateContactPayload } from './contactService.js'
+import { logSmtpError, publicSmtpDetail, formatSmtpErrorForLog } from './smtpDiagnostics.js'
 
 export function getClientIp(req) {
   const forwarded = req.headers?.['x-forwarded-for']
@@ -28,11 +29,22 @@ function normalizeRequestBody(req) {
 }
 
 function publicErrorMessage(error, status) {
+  const smtpDetail = publicSmtpDetail(error)
+  if (smtpDetail) return smtpDetail
+
   if (error.code === 'SMTP_UNAVAILABLE' || status === 503) {
     return 'Email delivery is temporarily unavailable. Please email jayvarmora16@gmail.com directly.'
   }
 
-  if (error.code === 'CONTACT_FROM_EMAIL_MISSING' || status === 500) {
+  if (error.code === 'SMTP_SEND_FAILED' || error.code === 'SMTP_AUTH_FAILED') {
+    return 'Email delivery failed. Please try again later or email jayvarmora16@gmail.com directly.'
+  }
+
+  if (error.code === 'CONTACT_FROM_EMAIL_MISSING' || error.code === 'INVALID_SENDER_EMAIL') {
+    return 'Could not send message.'
+  }
+
+  if (status === 500) {
     return 'Could not send message.'
   }
 
@@ -58,16 +70,17 @@ export async function handleContactPost(req, res) {
     return res.status(200).json(result)
   } catch (error) {
     const status =
-      error.status || (error.code === 'SMTP_UNAVAILABLE' ? 503 : 500)
+      error.status ||
+      (error.code === 'SMTP_UNAVAILABLE' || error.code === 'SMTP_AUTH_FAILED'
+        ? 503
+        : error.code === 'SMTP_SEND_FAILED'
+          ? 502
+          : 500)
 
-    if (status >= 500) {
-      const safe =
-        error instanceof Error && error.code !== 'EAUTH'
-          ? error.message
-          : error instanceof Error
-            ? 'Email delivery failed.'
-            : String(error)
-      console.error('[contact]', safe)
+    if (error.code === 'SMTP_SEND_FAILED' || error.code === 'SMTP_AUTH_FAILED' || error.smtp) {
+      logSmtpError('POST /api/contact', error.cause || error)
+    } else if (status >= 500) {
+      console.error('[contact]', error.message || formatSmtpErrorForLog(error))
     }
 
     return res.status(status).json({
