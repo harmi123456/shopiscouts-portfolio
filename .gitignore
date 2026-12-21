@@ -9,11 +9,13 @@ lerna-debug.log*
 
 node_modules
 dist
+dist-ssr
+*.local
+
+# Environment
 .env
 .env.*
 !.env.example
-dist-ssr
-*.local
 
 # Editor directories and files
 .vscode/*
@@ -25,3 +27,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Legacy root artifacts (use frontend/dist and per-package node_modules)
+/frontend/dist
+/backend/node_modules
+/frontend/node_modules

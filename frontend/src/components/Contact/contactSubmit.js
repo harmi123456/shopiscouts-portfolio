@@ -1,9 +1,16 @@
-const DEFAULT_CONTACT_ENDPOINT = '/api/contact'
-
-const ENDPOINT = import.meta.env.VITE_CONTACT_API_URL?.trim() || DEFAULT_CONTACT_ENDPOINT
+function resolveContactEndpoint() {
+  const base = import.meta.env.VITE_API_URL?.trim().replace(/\/$/, '')
+  if (base) return `${base}/api/contact`
+  if (import.meta.env.DEV) return '/api/contact'
+  throw new Error(
+    'VITE_API_URL is not configured. Set it in Vercel environment variables and redeploy.',
+  )
+}
 
 export async function submitContactForm({ name, email, phone, message }) {
-  const response = await fetch(ENDPOINT, {
+  const endpoint = resolveContactEndpoint()
+
+  const response = await fetch(endpoint, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',

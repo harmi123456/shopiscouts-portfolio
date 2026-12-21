@@ -42,8 +42,7 @@ export function validateContactPayload(body) {
 export async function sendContactEmail({ name, email, phone, message }) {
   assertMailDeliveryAvailable()
 
-  const { to, fromName } = getContactMailConfig()
-const fromAddress = email
+  const { to, fromAddress, fromName } = getContactMailConfig()
   const submittedAt = new Date()
 
   await deliverEmail({

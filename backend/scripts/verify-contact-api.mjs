@@ -1,11 +1,12 @@
 /**
- * Local verification (no cPanel). Exits 0 when checks pass.
+ * Local verification (no live SMTP send). Exits 0 when checks pass.
  */
 import '../server/loadEnv.js'
-import { getContactMailConfig, DEFAULT_CONTACT_TO } from '../server/contactEnv.js'
+import { DEFAULT_CONTACT_TO, getContactMailConfig } from '../server/contactEnv.js'
 import { getMailStatusForApi } from '../server/deliverEmail.js'
 import { validateContactPayload } from '../server/contactService.js'
 import { createContactApp } from '../server/createApp.js'
+import { isSmtpConfigured } from '../server/mailTransport.js'
 
 const REQUIRED_TO = 'jayvarmora16@gmail.com'
 let failed = 0
@@ -60,11 +61,16 @@ for (const [label, body] of [
 }
 
 const mail = getMailStatusForApi()
-if (mail.transport !== 'sendmail') fail('mail status transport', mail.transport)
-else ok('contact-status uses sendmail transport')
+if (mail.transport !== 'smtp') fail('mail status transport', mail.transport)
+else ok('contact-status uses smtp transport')
 
 if (typeof mail.available !== 'boolean') fail('mail.available type')
-else ok(`mail.available is ${mail.available} (${mail.reason ?? 'ready'})`)
+else {
+  ok(
+    `mail.available is ${mail.available}` +
+      (mail.reason ? ` (${mail.reason})` : isSmtpConfigured() ? ' (ready)' : ''),
+  )
+}
 
 const app = createContactApp()
 if (!app) fail('createContactApp')

@@ -2,6 +2,7 @@ import cors from 'cors'
 import express from 'express'
 import { handleContactPost } from './contactHandler.js'
 import { getMailStatusForApi } from './deliverEmail.js'
+import { isProduction } from './runtime.js'
 
 export function createContactApp() {
   const app = express()
@@ -25,14 +26,18 @@ export function createContactApp() {
         allowedHeaders: ['Content-Type', 'Accept'],
       }),
     )
-  } else {
+  } else if (!isProduction()) {
     app.use(cors())
+  } else {
+    console.warn('[cors] CORS_ORIGIN is empty in production — cross-origin browser requests will be blocked.')
   }
 
   app.use(express.json({ limit: '32kb' }))
 
   app.get('/', (_req, res) => {
-    res.json({
+    res.status(200).json({
+      ok: true,
+      health: 'ok',
       service: 'portfolio-contact-api',
       endpoints: ['GET /api/contact-status', 'POST /api/contact'],
     })
