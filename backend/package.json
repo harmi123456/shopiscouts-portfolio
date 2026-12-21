@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "build": "node scripts/render-build.mjs",
     "start": "node server/index.js",
     "dev": "node --watch server/index.js",
     "verify": "node scripts/verify-contact-api.mjs"
