@@ -1,12 +1,12 @@
 /**
- * Local verification (no live SMTP send). Exits 0 when checks pass.
+ * Local verification (no live Resend send). Exits 0 when checks pass.
  */
 import '../server/loadEnv.js'
 import { DEFAULT_CONTACT_TO, getContactMailConfig } from '../server/contactEnv.js'
 import { getMailStatusForApi } from '../server/deliverEmail.js'
 import { validateContactPayload } from '../server/contactService.js'
 import { createContactApp } from '../server/createApp.js'
-import { isSmtpConfigured } from '../server/mailTransport.js'
+import { isResendConfigured } from '../server/resendClient.js'
 
 const REQUIRED_TO = 'jayvarmora16@gmail.com'
 let failed = 0
@@ -61,14 +61,14 @@ for (const [label, body] of [
 }
 
 const mail = getMailStatusForApi()
-if (mail.transport !== 'smtp') fail('mail status transport', mail.transport)
-else ok('contact-status uses smtp transport')
+if (mail.transport !== 'resend') fail('mail status transport', mail.transport)
+else ok('contact-status uses resend transport')
 
 if (typeof mail.available !== 'boolean') fail('mail.available type')
 else {
   ok(
     `mail.available is ${mail.available}` +
-      (mail.reason ? ` (${mail.reason})` : isSmtpConfigured() ? ' (ready)' : ''),
+      (mail.reason ? ` (${mail.reason})` : isResendConfigured() ? ' (ready)' : ''),
   )
 }
 

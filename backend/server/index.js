@@ -1,8 +1,6 @@
 import './loadEnv.js'
 import { createContactApp } from './createApp.js'
 import { getMailStatusForApi } from './deliverEmail.js'
-import { verifySmtpConnection } from './mailTransport.js'
-import { logSmtpError } from './smtpDiagnostics.js'
 import { isProduction } from './runtime.js'
 
 const app = createContactApp()
@@ -18,25 +16,11 @@ app.listen(port, host, () => {
 
   const mail = getMailStatusForApi()
   if (!mail.available) {
-    console.warn(`[contact] Mail not available. ${mail.reason ?? 'SMTP not ready.'}`)
+    console.warn(`[contact] Mail not available. ${mail.reason ?? 'Resend not ready.'}`)
     return
   }
 
-  console.log(`[contact] SMTP config present (${mail.transport})`)
-
-  verifySmtpConnection()
-    .then((result) => {
-      if (result.ok) {
-        console.log('[contact] SMTP verify OK')
-        return
-      }
-      console.warn(
-        `[contact] SMTP verify failed: ${result.reason ?? 'unknown'}${result.code ? ` (${result.code})` : ''}`,
-      )
-    })
-    .catch((error) => {
-      logSmtpError('startup verify', error)
-    })
+  console.log(`[contact] Resend configured (${mail.transport})`)
 })
 
 export default app

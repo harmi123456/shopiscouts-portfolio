@@ -1,6 +1,6 @@
 import { isRateLimited } from './rateLimit.js'
 import { sendContactEmail, validateContactPayload } from './contactService.js'
-import { logSmtpError, publicSmtpDetail, formatSmtpErrorForLog } from './smtpDiagnostics.js'
+import { logEmailError, publicEmailDetail, formatEmailErrorForLog } from './emailDiagnostics.js'
 
 export function getClientIp(req) {
   const forwarded = req.headers?.['x-forwarded-for']
@@ -29,14 +29,14 @@ function normalizeRequestBody(req) {
 }
 
 function publicErrorMessage(error, status) {
-  const smtpDetail = publicSmtpDetail(error)
-  if (smtpDetail) return smtpDetail
+  const emailDetail = publicEmailDetail(error)
+  if (emailDetail) return emailDetail
 
-  if (error.code === 'SMTP_UNAVAILABLE' || status === 503) {
+  if (error.code === 'RESEND_UNAVAILABLE' || status === 503) {
     return 'Email delivery is temporarily unavailable. Please email jayvarmora16@gmail.com directly.'
   }
 
-  if (error.code === 'SMTP_SEND_FAILED' || error.code === 'SMTP_AUTH_FAILED') {
+  if (error.code === 'RESEND_SEND_FAILED' || error.code === 'RESEND_AUTH_FAILED') {
     return 'Email delivery failed. Please try again later or email jayvarmora16@gmail.com directly.'
   }
 
@@ -71,16 +71,20 @@ export async function handleContactPost(req, res) {
   } catch (error) {
     const status =
       error.status ||
-      (error.code === 'SMTP_UNAVAILABLE' || error.code === 'SMTP_AUTH_FAILED'
+      (error.code === 'RESEND_UNAVAILABLE' || error.code === 'RESEND_AUTH_FAILED'
         ? 503
-        : error.code === 'SMTP_SEND_FAILED'
+        : error.code === 'RESEND_SEND_FAILED'
           ? 502
           : 500)
 
-    if (error.code === 'SMTP_SEND_FAILED' || error.code === 'SMTP_AUTH_FAILED' || error.smtp) {
-      logSmtpError('POST /api/contact', error.cause || error)
+    if (
+      error.code === 'RESEND_SEND_FAILED' ||
+      error.code === 'RESEND_AUTH_FAILED' ||
+      error.resend
+    ) {
+      logEmailError('POST /api/contact', error.cause || error)
     } else if (status >= 500) {
-      console.error('[contact]', error.message || formatSmtpErrorForLog(error))
+      console.error('[contact]', error.message || formatEmailErrorForLog(error))
     }
 
     return res.status(status).json({

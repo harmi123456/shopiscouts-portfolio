@@ -1,52 +1,40 @@
 import { getContactMailConfig } from './contactEnv.js'
-import {
-  createSmtpTransport,
-  isSmtpConfigured,
-  verifySmtpConnection,
-} from './mailTransport.js'
-import { enrichSmtpSendError, logSmtpError } from './smtpDiagnostics.js'
+import { isResendConfigured, getResendClient } from './resendClient.js'
+import { enrichResendSendError, logEmailError } from './emailDiagnostics.js'
 
 /**
  * Public shape for GET /api/contact-status
  */
 export function getMailStatusForApi() {
-  if (!isSmtpConfigured()) {
+  if (!isResendConfigured()) {
     return {
       available: false,
-      transport: 'smtp',
-      reason: 'SMTP is not fully configured (SMTP_HOST, SMTP_USER, SMTP_PASS).',
+      transport: 'resend',
+      reason: 'RESEND_API_KEY is not configured on the server.',
     }
   }
 
-  const { fromAddress } = getContactMailConfig()
+  const { to, fromAddress } = getContactMailConfig()
+  if (!to) {
+    return {
+      available: false,
+      transport: 'resend',
+      reason: 'CONTACT_TO_EMAIL is not configured on the server.',
+    }
+  }
+
   if (!fromAddress) {
     return {
       available: false,
-      transport: 'smtp',
-      reason: 'CONTACT_FROM_EMAIL or SMTP_USER is not configured on the server.',
+      transport: 'resend',
+      reason: 'CONTACT_FROM_EMAIL is not configured on the server.',
     }
   }
 
   return {
     available: true,
-    transport: 'smtp',
+    transport: 'resend',
     reason: null,
-  }
-}
-
-export async function getMailStatusForApiVerified() {
-  const base = getMailStatusForApi()
-  if (!base.available) return base
-
-  const verified = await verifySmtpConnection()
-  if (verified.ok) return base
-
-  return {
-    available: false,
-    transport: 'smtp',
-    reason: verified.reason || 'SMTP connection verification failed.',
-    verifyCode: verified.code,
-    verifyResponseCode: verified.responseCode,
   }
 }
 
@@ -55,12 +43,12 @@ export function assertMailDeliveryAvailable() {
   if (status.available) return
 
   const error = new Error(status.reason || 'Email delivery is unavailable.')
-  if (status.reason?.includes('CONTACT_FROM_EMAIL') || status.reason?.includes('SMTP_USER')) {
+  if (status.reason?.includes('CONTACT_FROM_EMAIL')) {
     error.code = 'CONTACT_FROM_EMAIL_MISSING'
     error.status = 500
     throw error
   }
-  error.code = 'SMTP_UNAVAILABLE'
+  error.code = 'RESEND_UNAVAILABLE'
   error.status = 503
   throw error
 }
@@ -76,7 +64,7 @@ function formatFrom(fromName, fromAddress) {
     throw error
   }
 
-  return `"${safeName}" <${safeAddress}>`
+  return `${safeName} <${safeAddress}>`
 }
 
 export async function deliverEmail({ fromName, fromAddress, to, replyTo, subject, text, html }) {
@@ -89,25 +77,31 @@ export async function deliverEmail({ fromName, fromAddress, to, replyTo, subject
     throw error
   }
 
-  const transporter = createSmtpTransport()
+  const resend = getResendClient()
   const from = formatFrom(fromName, fromAddress)
+  const toList = Array.isArray(to) ? to : [to]
 
   try {
-    const result = await transporter.sendMail({
+    const { data, error } = await resend.emails.send({
       from,
-      to,
+      to: toList,
       replyTo,
       subject,
       text,
       html,
     })
-    return { id: result.messageId ?? null }
+
+    if (error) {
+      logEmailError('resend.emails.send rejected', error)
+      throw enrichResendSendError({ message: error.message, resend: error })
+    }
+
+    return { id: data?.id ?? null }
   } catch (error) {
-    logSmtpError('sendMail failed', error)
-    throw enrichSmtpSendError(error)
-  } finally {
-    transporter.close()
+    if (error.code === 'RESEND_SEND_FAILED' || error.code === 'RESEND_AUTH_FAILED') {
+      throw error
+    }
+    logEmailError('resend.emails.send failed', error)
+    throw enrichResendSendError(error)
   }
 }
-
-export { verifySmtpConnection } from './mailTransport.js'

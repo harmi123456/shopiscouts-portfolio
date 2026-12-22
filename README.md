@@ -1,6 +1,6 @@
 # Jay Varmora — Portfolio (monorepo)
 
-React + Vite frontend (Vercel) and Express contact API (Render) with SMTP email delivery.
+React + Vite frontend (Vercel) and Express contact API (Render) with Resend email delivery.
 
 ```text
 portfolio/
@@ -17,7 +17,7 @@ portfolio/
 ```bash
 cd backend
 cp .env.example .env
-# Edit .env: SMTP_*, CONTACT_* (optional for API-only tests)
+# Edit .env: RESEND_API_KEY, CONTACT_* (optional for API-only tests)
 npm install
 npm run dev
 ```
@@ -66,14 +66,10 @@ npm run verify
 | `NODE_ENV` | `production` |
 | `PORT` | Render sets this automatically (e.g. `10000`) |
 | `CORS_ORIGIN` | Your Vercel URL, e.g. `https://your-app.vercel.app` (comma-separated for previews) |
+| `RESEND_API_KEY` | Resend API key (never commit) |
 | `CONTACT_TO_EMAIL` | Inbox for submissions |
-| `CONTACT_FROM_EMAIL` | Verified SMTP sender |
+| `CONTACT_FROM_EMAIL` | Sender allowed in Resend (default test: `onboarding@resend.dev`) |
 | `CONTACT_FROM_NAME` | Display name in From header |
-| `SMTP_HOST` | e.g. `smtp.gmail.com` or your provider |
-| `SMTP_PORT` | Usually `587` |
-| `SMTP_SECURE` | `false` for STARTTLS on 587 |
-| `SMTP_USER` | SMTP username |
-| `SMTP_PASS` | SMTP password or app password (never commit) |
 
 5. Deploy and note the public URL, e.g. `https://your-service.onrender.com`.
 6. Confirm:
@@ -83,7 +79,7 @@ curl -s https://your-service.onrender.com/
 curl -s https://your-service.onrender.com/api/contact-status
 ```
 
-`mail.available` should be `true` when SMTP and `CONTACT_FROM_EMAIL` are set.
+`mail.available` should be `true` when `RESEND_API_KEY` is set (`transport: resend`).
 
 ## Deploy frontend → Vercel
 
@@ -110,7 +106,7 @@ No trailing slash. Redeploy after adding the variable.
 ## Contact form flow
 
 - Browser → `POST {VITE_API_URL}/api/contact` (JSON: `name`, `email`, `phone`, `message`).
-- API validates input, rate-limits by IP, sends mail via **SMTP**.
+- API validates input, rate-limits by IP, sends mail via **Resend**.
 - **From:** `CONTACT_FROM_EMAIL` / `CONTACT_FROM_NAME`.
 - **Reply-To:** visitor’s email.
 - **To:** `CONTACT_TO_EMAIL` (default `jayvarmora16@gmail.com` if unset).
@@ -120,7 +116,7 @@ Success is returned only after Nodemailer accepts the message.
 ## Manual setup checklist
 
 - [ ] Render web service with `backend` root and env vars
-- [ ] SMTP provider credentials and verified sender address
+- [ ] `RESEND_API_KEY` and allowed sender (`CONTACT_FROM_EMAIL`)
 - [ ] Vercel project with `frontend` root and `VITE_API_URL`
 - [ ] `CORS_ORIGIN` on Render matches the live Vercel URL(s)
 - [ ] Test contact form on production; confirm inbox delivery
