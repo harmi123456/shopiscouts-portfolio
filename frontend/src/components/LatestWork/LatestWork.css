@@ -243,6 +243,11 @@
     padding-bottom: 16.5svh;
   }
 
+  .latest-work__head-inner{
+    flex-direction: column;
+    gap: 12px;
+  }
+
   .latest-work__head {
     align-items: last baseline;
     padding-bottom: clamp(1rem, 3.5vh, 1.5rem);
@@ -255,6 +260,10 @@
 
   .latest-work--gl .latest-work__track {
     padding-top: calc(var(--lw-col-w) * 9 / 16 * 0.22 + clamp(1.25rem, 4vw, 2rem));
+  }
+
+  .latest-work__track {
+    row-gap: clamp(11.5rem, 24vw, 11.5rem);
   }
 
   .latest-work__proj {

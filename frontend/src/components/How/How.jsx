@@ -30,8 +30,8 @@ export default function How() {
           <span className="services-section__title-accent">convert</span>
         </h2>
         <p className="services-section__lede">
-          Outcome-led work from first theme to ongoing optimization. Scoped per project; retainers
-          when you want a long-term partner.
+          Hireable engagements — custom themes, redesigns, CRO sprints, and retainers. Each card
+          below is a service you can scope with a fixed quote or ongoing plan.
         </p>
       </header>
       </div>

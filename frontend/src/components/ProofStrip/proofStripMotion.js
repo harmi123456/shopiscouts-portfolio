@@ -75,12 +75,30 @@ function bindStepScroll(root, reduced, mobile) {
 
   if (!steps.length || !layout) return () => {}
 
-  if (reduced || mobile) {
+  if (reduced) {
     setActive(root, 0)
     return () => {}
   }
 
   const scroller = getScroller()
+
+  if (mobile) {
+    const triggers = steps.map((step, index) =>
+      ScrollTrigger.create({
+        trigger: step,
+        scroller,
+        start: 'top 58%',
+        end: 'top 42%',
+        invalidateOnRefresh: true,
+        onEnter: () => setActive(root, index),
+        onEnterBack: () => setActive(root, index),
+      }),
+    )
+    setActive(root, 0)
+    return () => {
+      triggers.forEach((t) => t.kill())
+    }
+  }
 
   let activeIdx = -1
 
@@ -108,12 +126,12 @@ function bindStepScroll(root, reduced, mobile) {
   }
 }
 
-function bindStickyPin(root, reduced, mobile) {
+function bindStickyPin(root, reduced, disablePin) {
   const layout = root.querySelector('[data-proof-layout]')
   const media = root.querySelector('.proof-strip__media')
   const stepsCol = root.querySelector('.proof-strip__steps')
 
-  if (!layout || !media || !stepsCol || reduced || mobile) return () => {}
+  if (!layout || !media || !stepsCol || reduced || disablePin) return () => {}
 
   const scroller = getScroller()
 
@@ -131,6 +149,22 @@ function bindStickyPin(root, reduced, mobile) {
   return () => {
     pin.kill()
   }
+}
+
+function bindProofHeadReveal(root, reduced, mobile) {
+  if (reduced || !mobile) return () => {}
+  const head = root.querySelector('[data-proof-reveal]')
+  if (!head) return () => {}
+
+  const st = ScrollTrigger.create({
+    trigger: head,
+    scroller: getScroller(),
+    start: 'top 92%',
+    once: true,
+    onEnter: () => head.classList.add('is-in'),
+  })
+
+  return () => st.kill()
 }
 
 function bindStepClicks(root) {
@@ -160,15 +194,18 @@ export function initProofStrip(root) {
 
   let scrollCleanup = () => {}
   let pinCleanup = () => {}
+  let headRevealCleanup = () => {}
 
   const cleanups = [bindStepClicks(root)]
 
   const bootScroll = () => {
     scrollCleanup()
     pinCleanup()
+    headRevealCleanup()
     const mobile = mobileMq.matches
     scrollCleanup = bindStepScroll(root, reduced, mobile)
     pinCleanup = bindStickyPin(root, reduced, mobile)
+    headRevealCleanup = bindProofHeadReveal(root, reduced, mobile)
     ScrollTrigger.refresh()
   }
 
@@ -191,6 +228,7 @@ export function initProofStrip(root) {
     window.clearTimeout(root._proofSlideTimer)
     scrollCleanup()
     pinCleanup()
+    headRevealCleanup()
     delete root.dataset.proofMotionInit
     cleanups.forEach((fn) => fn?.())
   }

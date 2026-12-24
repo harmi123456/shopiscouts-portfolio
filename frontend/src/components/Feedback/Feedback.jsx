@@ -10,7 +10,9 @@ function MarqueeStrip() {
     <div className="marquee-wrap">
       {units.map((i) => (
         <div key={i} className="marquee-unit">
-          <h2 className="marquee-text">TESTIMONIAL</h2>
+          <h2 className="marquee-text" aria-hidden="true">
+            TESTIMONIAL
+          </h2>
           <MarqueeMark className="marquee-icon" />
         </div>
       ))}
@@ -22,12 +24,17 @@ function FeedbackCard({ item, featured }) {
   return (
     <div className={`feedback-card _${item.id}${featured ? ' feedback-card--featured' : ''}`}>
       <div className="feedback-review front">
-        {featured ? <p className="feedback-card__eyebrow">Client words</p> : null}
+        {featured ? <p className="feedback-card__eyebrow">Sample presentation</p> : null}
         <FeedbackStars className="feedback-star" />
         <div className="feedback-text">{item.quote}</div>
-        {item.result ? <p className="feedback-result">{item.result}</p> : null}
         <div className="feedback-auth">
-          <img loading="lazy" src={item.photo} alt={item.name} className="feedback-icon" />
+          {item.photo ? (
+            <img loading="lazy" src={item.photo} alt="" className="feedback-icon" />
+          ) : (
+            <span className="feedback-icon feedback-icon--sample" aria-hidden="true">
+              ···
+            </span>
+          )}
           <div className="feedback-info">
             <div className="feedback-name">{item.name}</div>
             <div className="feedback-desig">{item.role}</div>
@@ -57,7 +64,7 @@ export default function Feedback() {
       <div className="feedback-block">
         <div className="feedback-sticky">
           <div className="feedback-layout">
-            <div className="feedback-loop">
+            <div className="feedback-loop" aria-hidden="true">
               <MarqueeStrip />
               <MarqueeStrip />
             </div>

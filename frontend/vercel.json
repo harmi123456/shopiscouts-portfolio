@@ -3,7 +3,7 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
-      "source": "/((?!robots\\.txt$|llms\\.txt$|\\.well-known/ard\\.json$).*)",
+      "source": "/((?!robots\\.txt$|sitemap\\.xml$|llms\\.txt$|\\.well-known/ard\\.json$).*)",
       "destination": "/index.html"
     }
   ],
@@ -11,6 +11,10 @@
     {
       "source": "/robots.txt",
       "headers": [{ "key": "Content-Type", "value": "text/plain; charset=utf-8" }]
+    },
+    {
+      "source": "/sitemap.xml",
+      "headers": [{ "key": "Content-Type", "value": "application/xml; charset=utf-8" }]
     },
     {
       "source": "/llms.txt",

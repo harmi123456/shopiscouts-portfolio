@@ -32,7 +32,6 @@ export default function MobiusHero() {
             <span className="mobius-hero__proof-mask">
               <span className="mobius-hero__proof-inner">
                 Shopify · CRO · Performance
-                <span className="mobius-hero__proof-ph"> — verified stats [TBD]</span>
               </span>
             </span>
           </p>

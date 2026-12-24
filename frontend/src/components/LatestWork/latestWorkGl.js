@@ -7,6 +7,7 @@ gsap.registerPlugin(ScrollTrigger, ScrollSmoother)
 const VIDEO_BASE = 'https://melon.studio/media/video'
 const VID_DUR = 0.35
 const VID_EASE = 'power1.inOut'
+const SCROLLER = '#smooth-wrapper'
 const PHONE_MAX = 749
 const GRID_X = 36
 const GRID_Y = 48
@@ -276,6 +277,10 @@ function smoothstep(from, to, v) {
 
 function roundDx(v) {
   return Math.round(v * 10) / 10
+}
+
+function getScroller() {
+  return ScrollSmoother.get?.() ? SCROLLER : undefined
 }
 
 function scrollVelocity() {
@@ -576,7 +581,6 @@ export function initLatestWorkGl(root) {
 
   let sheetV = 0
   let lastT = 0
-  let lastSecTop = null
   let raf = 0
   let inView = false
   let exclusive = null
@@ -609,10 +613,7 @@ export function initLatestWorkGl(root) {
     const dt = Math.min(3, (dtMs * 60) / 1000)
     lastT = time
     const secNow = root.getBoundingClientRect()
-    const visualVel =
-      lastSecTop == null ? 0 : ((secNow.top - lastSecTop) / dtMs) * 1000
-    lastSecTop = secNow.top
-    const vel = Math.max(Math.abs(scrollVelocity()), Math.abs(visualVel))
+    const vel = Math.abs(scrollVelocity())
     const raw = Math.min(1, Math.tanh(vel / cfg.VEL_NORM) ** 2)
     sheetV += (raw - sheetV) * (1 - Math.pow(1 - cfg.V_SMOOTH, dt))
     if (sheetV < V_EPS) sheetV = 0
@@ -717,8 +718,6 @@ export function initLatestWorkGl(root) {
   }
 
   measure()
-  ScrollTrigger.addEventListener('refreshInit', measure)
-  ScrollTrigger.addEventListener('refresh', onRefresh)
   addEventListener('resize', onRefresh)
 
   const onScroll = () => kick()
@@ -726,6 +725,7 @@ export function initLatestWorkGl(root) {
 
   const st = ScrollTrigger.create({
     trigger: root,
+    scroller: getScroller(),
     start: 'top bottom',
     end: 'bottom top',
     onUpdate: kick,
@@ -787,8 +787,6 @@ export function initLatestWorkGl(root) {
     cancelAnimationFrame(raf)
     io.disconnect()
     st.kill()
-    ScrollTrigger.removeEventListener('refreshInit', measure)
-    ScrollTrigger.removeEventListener('refresh', onRefresh)
     removeEventListener('resize', onRefresh)
     gsap.ticker.remove(onScroll)
     cleanups.forEach((fn) => fn())

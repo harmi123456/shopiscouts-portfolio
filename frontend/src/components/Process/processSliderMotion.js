@@ -25,7 +25,7 @@ export function applyProcessStep(panel, step) {
   }
 }
 
-export function transitionProcessSlide(panel, step, reduced) {
+export function transitionProcessSlide(panel, reduced, onContentSwap) {
   return new Promise((resolve) => {
     if (!panel) {
       resolve()
@@ -34,8 +34,12 @@ export function transitionProcessSlide(panel, step, reduced) {
     const parts = slideParts(panel)
     gsap.killTweensOf(parts)
 
+    const swapContent = () => {
+      if (typeof onContentSwap === 'function') onContentSwap()
+    }
+
     if (reduced) {
-      applyProcessStep(panel, step)
+      swapContent()
       gsap.set(parts, { autoAlpha: 1, y: 0 })
       resolve()
       return
@@ -48,7 +52,7 @@ export function transitionProcessSlide(panel, step, reduced) {
       stagger: 0.045,
       ease: 'power2.in',
       onComplete: () => {
-        applyProcessStep(panel, step)
+        swapContent()
         gsap.fromTo(
           parts,
           { autoAlpha: 0, y: 18 },

@@ -85,6 +85,7 @@
 .services-section__lede {
   margin-inline: auto;
   text-align: center;
+  max-width: 100%;
 }
 
 .latest-work__intro {
@@ -92,11 +93,19 @@
 }
 
 .proof-strip__title {
+  max-width: 100%;
+  min-width: 0;
+  text-wrap: pretty;
   color: var(--proof-paper);
 }
 
 .proof-strip__title-dim {
+  display: block;
   color: var(--proof-muted-2);
+}
+
+.proof-strip__title-bright {
+  display: block;
 }
 
 html[data-theme='light'] .proof-strip__title,

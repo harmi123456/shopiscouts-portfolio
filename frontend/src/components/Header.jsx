@@ -26,8 +26,6 @@ const MOBILE_LINKS = [
   { sectionId: 'contact', num: '06', label: 'Contact' },
 ]
 
-const LEGACY_HOME = '/old'
-
 const MENU_MS = 800
 const NAV_SCROLL_DURATION = 1.45
 /** Keeps section titles below floating nav (scroll-mt-20 ≈ 80px) */
@@ -52,17 +50,12 @@ const HOME_SPY_SECTIONS = [
   { domId: 'contact-v2', navId: 'contact' },
 ]
 
-const OLD_SPY_SECTIONS = [
-  { domId: 'hero', navId: '' },
-  { domId: 'latest-work', navId: 'latest-work' },
-  { domId: 'about', navId: 'about' },
-  { domId: 'services', navId: 'services' },
-  { domId: 'contact', navId: 'contact' },
-]
+function isPrimarySitePath(pathname) {
+  return pathname === '/' || pathname.startsWith('/work/')
+}
 
 function navSectionBase(_sectionId, pathname) {
-  if (pathname === '/') return '/'
-  return LEGACY_HOME
+  return isPrimarySitePath(pathname) ? '/' : '/'
 }
 
 function navSectionHref(sectionId, pathname) {
@@ -70,7 +63,7 @@ function navSectionHref(sectionId, pathname) {
 }
 
 function spySectionsForPath(pathname) {
-  return pathname === '/' ? HOME_SPY_SECTIONS : OLD_SPY_SECTIONS
+  return pathname === '/' ? HOME_SPY_SECTIONS : []
 }
 
 function resolveActiveNavSection(pathname) {
@@ -412,17 +405,6 @@ export default function Header() {
                 </li>
               )
             })}
-            <li className="nav__item nav__item--divider" aria-hidden="true">
-              <span className="nav__divider" />
-            </li>
-            <li className="nav__item">
-              <a className="nav__link nav__link--old" href="/old" onClick={goTo('/old')}>
-                <span>Old</span>
-                <span className="material-symbols-outlined nav__icon-outward" aria-hidden="true">
-                  arrow_outward
-                </span>
-              </a>
-            </li>
           </ul>
 
           <div className="nav__actions">
@@ -499,15 +481,6 @@ export default function Header() {
                 </a>
               </li>
             ))}
-            <li>
-              <a href="/old" onClick={goTo('/old', { closeMenuAfter: true })}>
-                <span className="mn-n">06</span>
-                <span className="mn-t">Old</span>
-                <span className="mn-a" aria-hidden="true">
-                  →
-                </span>
-              </a>
-            </li>
           </ol>
         </nav>
         <div className="mn-f">

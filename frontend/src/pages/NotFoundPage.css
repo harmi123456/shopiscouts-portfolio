@@ -1,0 +1,51 @@
+.not-found {
+  padding-top: clamp(6rem, 14vw, 8rem);
+  padding-bottom: clamp(2rem, 5vw, 3rem);
+  min-height: 60vh;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.not-found__inner {
+  max-width: 28rem;
+}
+
+.not-found__code {
+  margin: 0 0 0.5rem;
+  font-family: var(--m);
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--fg) 50%, transparent);
+}
+
+.not-found__title {
+  margin: 0 0 0.75rem;
+  font-family: var(--b);
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.not-found__text {
+  margin: 0 0 1.5rem;
+  font-family: var(--b);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--fg) 72%, transparent);
+}
+
+.not-found__link {
+  font-family: var(--m);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--fg);
+  border-bottom: 1px solid color-mix(in srgb, var(--fg) 35%, transparent);
+}
+
+.not-found__link:hover {
+  border-bottom-color: var(--fg);
+}

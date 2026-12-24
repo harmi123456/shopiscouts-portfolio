@@ -5,44 +5,44 @@ export const ABOUT_US_V2_CAPABILITIES = [
     label: 'Stores and themes',
     fit: 'STORES & THEMES',
     text:
-      'New builds, redesigns, and migrations focused on conversion, speed, and merchandising workflows your team can run day to day.',
+      'When the storefront feels slow, cluttered, or hard for merchandising to update, I help teams rebuild around clearer shopping paths and a theme editor they can trust.',
     bullets: [
-      'Custom theme design and development',
-      'Redesigns and migrations',
-      'Performance and accessibility budgets',
+      'Launch and relaunch planning for Shopify storefronts',
+      'Theme architecture that matches how your catalog is sold',
+      'Performance and accessibility guardrails baked into templates',
     ],
   },
   {
     label: 'Custom Shopify work',
     fit: 'CUSTOM SHOPIFY',
     text:
-      'When off-the-shelf is not enough — tailored sections, integrations, and checkout-adjacent logic shaped around how your brand sells.',
+      'Off-the-shelf themes and apps only get you so far. I build custom sections, integrations, and checkout-adjacent UX when your catalog or offer needs more control.',
     bullets: [
-      'Custom sections and templates',
-      'Apps and API integrations',
-      'Discount and checkout UX support',
+      'Tailored sections and metafield-driven content',
+      'Third-party app styling and integration touchpoints',
+      'Cart, discount, and checkout flows that match your offer',
     ],
   },
   {
     label: 'CRO & optimization',
     fit: 'CRO & OPTIMIZE',
     text:
-      'Iterative improvements on PDP, cart, and key templates — grounded in analytics and measurable UX goals, not guesswork.',
+      'Traffic is expensive — I focus on the templates shoppers already hit: product, cart, and key landing sections, with changes your team can iterate after launch.',
     bullets: [
-      'Conversion audits and quick wins',
-      'Core Web Vitals and theme performance',
-      'Editor-friendly section systems',
+      'Friction audits on PDP, cart, and mobile navigation',
+      'Theme performance cleanup without rebuilding from scratch',
+      'Section systems designed for ongoing merchandising tests',
     ],
   },
   {
     label: 'Packages and support',
     fit: 'PACKAGES & SUPPORT',
     text:
-      'Starter, Growth, and Premium engagements for launches and refreshes, plus retainers when you want a long-term Shopify partner.',
+      'Not every project needs a full rebuild. I offer scoped packages for launches and refreshes, plus retainers when you want a Shopify partner on call.',
     bullets: [
-      'Scoped project packages',
-      '[TBD] stores launched — add verified count',
-      'Fashion, food, jewelry, supplements, and more',
+      'Starter, Growth, and Premium project scopes',
+      'Post-launch support and theme maintenance retainers',
+      'Industries such as fashion, food, jewelry, and supplements',
     ],
   },
 ]

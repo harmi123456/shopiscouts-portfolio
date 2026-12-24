@@ -1,9 +1,16 @@
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { ScrollSmoother } from 'gsap/ScrollSmoother'
 import { CustomEase } from 'gsap/CustomEase'
 import { initLatestWorkGl } from './latestWorkGl.js'
 
-gsap.registerPlugin(ScrollTrigger, CustomEase)
+gsap.registerPlugin(ScrollTrigger, ScrollSmoother, CustomEase)
+
+const SCROLLER = '#smooth-wrapper'
+
+function getScroller() {
+  return ScrollSmoother.get() ? SCROLLER : undefined
+}
 CustomEase.create('lwReveal', '0.11,0.06,0.18,1')
 
 export function initLatestWork(root) {
@@ -33,6 +40,7 @@ export function initLatestWork(root) {
           immediateRender: true,
           scrollTrigger: {
             trigger: root,
+            scroller: getScroller(),
             start: 'top 92%',
             once: true,
             toggleActions: 'play none none none',

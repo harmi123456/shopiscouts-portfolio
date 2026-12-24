@@ -1,0 +1,1 @@
+export const SITE_URL = 'https://portfolio1-delta-jade-95.vercel.app'

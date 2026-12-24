@@ -6,6 +6,7 @@ import {
   PROOF_STRIP_ITEMS,
 } from './proofStripData.js'
 import { initProofStrip } from './proofStripMotion.js'
+import customThemeImg from '../../assets/custom-theme.png'
 import './ProofStrip.css'
 
 function PriorityPanel({ item }) {
@@ -24,27 +25,14 @@ function PriorityPanel({ item }) {
   )
 }
 
-function AnalysePanel({ item }) {
+function FocusThemePanel() {
   return (
-    <div className={`proof-strip__panel-art proof-strip__panel-art--${item.id}`}>
-      <div className="proof-strip__mock-phone" aria-hidden>
-        <div className="proof-strip__mock-notch" />
-        <div className="proof-strip__mock-screen proof-strip__mock-screen--heat" />
-        <p className="proof-strip__mock-rage">dead clicks ×7</p>
-        <div className="proof-strip__mock-bar proof-strip__mock-bar--a" />
-        <div className="proof-strip__mock-bar proof-strip__mock-bar--b" />
-      </div>
-      <ul className="proof-strip__mock-metrics" aria-hidden>
-        {['scroll depth', 'hero image', 'CTA visibility'].map((label, i) => (
-          <li key={label}>
-            <span>{label}</span>
-            <span className="proof-strip__mock-track">
-              <i style={{ width: `${72 + i * 8}%` }} />
-            </span>
-          </li>
-        ))}
-      </ul>
-    </div>
+    <img
+      className="proof-strip__panel-theme-img"
+      src={customThemeImg}
+      alt=""
+      decoding="async"
+    />
   )
 }
 
@@ -87,25 +75,29 @@ function BuildPanel() {
 
 function ProofPanel({ item, index }) {
   let body = null
+  const isFocusPanel = item.id === 'focus'
+
   if (item.panelKind === 'priority') body = <PriorityPanel item={item} />
-  else if (item.panelKind === 'analyse') body = <AnalysePanel item={item} />
+  else if (item.panelKind === 'analyse') body = <FocusThemePanel />
   else if (item.panelKind === 'metrics') body = <MetricsPanel />
   else body = <BuildPanel />
 
   return (
     <div
-      className={`proof-strip__panel sms-panel${index === 0 ? ' is-on sms-panel--initial' : ''}`}
+      className={`proof-strip__panel sms-panel${index === 0 ? ' is-on sms-panel--initial' : ''}${isFocusPanel ? ' proof-strip__panel--theme' : ''}`}
       data-proof-panel
       data-panel-id={item.id}
       aria-hidden={index !== 0}
     >
-      <p className="proof-strip__panel-k">
-        <span>{item.panelTag}</span>
-        <span className="proof-strip__panel-live">
-          <span className="proof-strip__panel-dot" aria-hidden />
-          {item.panelStatus}
-        </span>
-      </p>
+      {!isFocusPanel ? (
+        <p className="proof-strip__panel-k">
+          <span>{item.panelTag}</span>
+          <span className="proof-strip__panel-live">
+            <span className="proof-strip__panel-dot" aria-hidden />
+            {item.panelStatus}
+          </span>
+        </p>
+      ) : null}
       <div className="proof-strip__panel-body">{body}</div>
     </div>
   )
@@ -134,8 +126,8 @@ export default function ProofStrip() {
             <span className="proof-strip__eyebrow">{PROOF_STRIP_EYEBROW}</span>
           </div>
           <h2 id="proof-strip-heading" className="proof-strip__title">
-            <span className="proof-strip__title-dim">{PROOF_STRIP_HEADLINE_DIM}</span>{' '}
-            {PROOF_STRIP_HEADLINE}
+            <span className="proof-strip__title-dim">{PROOF_STRIP_HEADLINE_DIM}</span>
+            <span className="proof-strip__title-bright">{PROOF_STRIP_HEADLINE}</span>
           </h2>
         </header>
 

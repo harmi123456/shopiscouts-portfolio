@@ -298,6 +298,21 @@ html[data-theme='dark'] .feedback-section .feedback-loop {
   flex: none;
 }
 
+.feedback-section .feedback-icon--sample {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  object-fit: unset;
+  font-family: var(--m);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: color-mix(in srgb, var(--fg) 55%, transparent);
+  background: color-mix(in srgb, var(--fg) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--fg) 12%, transparent);
+}
+
 .feedback-section .feedback-name {
   font-family: var(--fb-heading);
   color: var(--fb-name-text);

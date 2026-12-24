@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { openContactDrawer } from '../Contact/contactDrawerBus.js'
 import { PROCESS_STEPS, PROCESS_SUBTITLE, PROCESS_TITLE } from './processData.js'
-import { applyProcessStep, transitionProcessSlide } from './processSliderMotion.js'
+import { transitionProcessSlide } from './processSliderMotion.js'
 import './Process.css'
 
 function ProcessArrow({ direction }) {
@@ -31,9 +32,14 @@ export default function Process() {
   )
   const desktopPanelRef = useRef(null)
   const mobileTrackRef = useRef(null)
+  const cardRef = useRef(null)
   const scrollRaf = useRef(0)
   const transitioning = useRef(false)
+  const swipeStart = useRef(null)
+  const goToRef = useRef(() => {})
+  const activeRef = useRef(0)
   const [active, setActive] = useState(0)
+  const [desktopIndex, setDesktopIndex] = useState(0)
   const count = PROCESS_STEPS.length
 
   const scrollMobileTo = useCallback((index) => {
@@ -55,10 +61,19 @@ export default function Process() {
       scrollMobileTo(next)
 
       const panel = desktopPanelRef.current
-      const step = PROCESS_STEPS[next]
       const desktop = window.matchMedia('(min-width: 1024px)').matches
 
-      void transitionProcessSlide(desktop ? panel : null, step, reduced.current).finally(() => {
+      if (!desktop) {
+        setDesktopIndex(next)
+      }
+
+      void transitionProcessSlide(
+        desktop ? panel : null,
+        reduced.current,
+        () => {
+          flushSync(() => setDesktopIndex(next))
+        },
+      ).finally(() => {
         transitioning.current = false
       })
     },
@@ -68,8 +83,59 @@ export default function Process() {
   const goPrev = useCallback(() => goTo(active - 1), [active, goTo])
   const goNext = useCallback(() => goTo(active + 1), [active, goTo])
 
+  goToRef.current = goTo
+  activeRef.current = active
+
   useEffect(() => {
-    applyProcessStep(desktopPanelRef.current, PROCESS_STEPS[0])
+    const card = cardRef.current
+    if (!card) return undefined
+
+    const mobileMq = window.matchMedia('(max-width: 1023.98px)')
+    const SWIPE_MIN_PX = 48
+    const AXIS_DOMINANCE = 1.35
+
+    const isMobile = () => mobileMq.matches
+
+    const onTouchStart = (e) => {
+      if (!isMobile() || e.touches.length !== 1) return
+      const t = e.touches[0]
+      const track = mobileTrackRef.current
+      swipeStart.current = {
+        x: t.clientX,
+        y: t.clientY,
+        scrollLeft: track?.scrollLeft ?? 0,
+      }
+    }
+
+    const onTouchEnd = (e) => {
+      const start = swipeStart.current
+      swipeStart.current = null
+      if (!start || !isMobile()) return
+      const track = mobileTrackRef.current
+      if (track && Math.abs(track.scrollLeft - start.scrollLeft) > 24) return
+      const t = e.changedTouches[0]
+      const dx = t.clientX - start.x
+      const dy = t.clientY - start.y
+      if (Math.abs(dx) < SWIPE_MIN_PX) return
+      if (Math.abs(dx) < Math.abs(dy) * AXIS_DOMINANCE) return
+      const idx = activeRef.current
+      if (dx < 0) goToRef.current(idx + 1)
+      else goToRef.current(idx - 1)
+    }
+
+    const onTouchCancel = () => {
+      swipeStart.current = null
+    }
+
+    card.addEventListener('touchstart', onTouchStart, { passive: true })
+    card.addEventListener('touchend', onTouchEnd, { passive: true })
+    card.addEventListener('touchcancel', onTouchCancel, { passive: true })
+
+    return () => {
+      card.removeEventListener('touchstart', onTouchStart)
+      card.removeEventListener('touchend', onTouchEnd)
+      card.removeEventListener('touchcancel', onTouchCancel)
+    }
   }, [])
 
   useEffect(() => {
@@ -83,8 +149,9 @@ export default function Process() {
         if (!slide) return
         const w = slide.offsetWidth + 32
         if (w <= 0) return
-        const idx = Math.round(track.scrollLeft / w)
-        setActive(Math.max(0, Math.min(count - 1, idx)))
+        const idx = Math.max(0, Math.min(count - 1, Math.round(track.scrollLeft / w)))
+        setActive(idx)
+        setDesktopIndex(idx)
       })
     }
 
@@ -95,7 +162,7 @@ export default function Process() {
     }
   }, [count])
 
-  const step = PROCESS_STEPS[active]
+  const desktopStep = PROCESS_STEPS[desktopIndex]
 
   return (
     <section className="process" id="process" aria-labelledby="process-heading">
@@ -109,6 +176,7 @@ export default function Process() {
         </header>
 
         <div
+          ref={cardRef}
           className="process__card"
           role="region"
           aria-roledescription="carousel"
@@ -164,17 +232,17 @@ export default function Process() {
           <div className="process__desktop" ref={desktopPanelRef} aria-live="polite">
             <h3 className="process__slide-title" data-process-slide-title>
               <span className="process__slide-num" data-process-num aria-hidden="true">
-                {step.id}
+                {desktopStep.id}
               </span>
-              <span data-process-title>{step.title}</span>
+              <span data-process-title>{desktopStep.title}</span>
             </h3>
             <div
-              className={`process__visual process__visual--${step.id}`}
+              className={`process__visual process__visual--${desktopStep.id}`}
               data-process-slide-visual
               aria-hidden="true"
             />
             <div className="process__slide-copy" data-process-slide-copy>
-              <p data-process-copy>{step.text}</p>
+              <p data-process-copy>{desktopStep.text}</p>
             </div>
           </div>
 

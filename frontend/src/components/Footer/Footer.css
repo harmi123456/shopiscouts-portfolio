@@ -232,4 +232,9 @@ html[data-theme='light'] .site-footer {
   .site-footer__ask-links {
     justify-content: center;
   }
+
+  .site-footer__lead{
+    align-items: center;
+    text-align: center;
+  }
 }

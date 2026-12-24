@@ -402,7 +402,10 @@ html[data-theme='light'] .services-section__head {
   }
 
   .services-section__cards {
-    gap: 26px 14px;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    max-width: none;
+    gap: 26px;
   }
 
   .services-section__card:nth-child(n) {
