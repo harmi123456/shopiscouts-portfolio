@@ -9,29 +9,45 @@ import './Header.css'
 gsap.registerPlugin(ScrollTrigger)
 
 const DESKTOP_LINKS = [
-  { sectionId: 'latest-work', label: 'Latest Work' },
+  { sectionId: 'proof', label: 'Experience' },
+  { sectionId: 'latest-work', label: 'Selected Work' },
   { sectionId: 'about', label: 'About' },
+  { sectionId: 'process', label: 'Process' },
   { sectionId: 'services', label: 'Services' },
   { sectionId: 'contact', label: 'Contact' },
 ]
 
 const MOBILE_LINKS = [
-  { sectionId: 'latest-work', num: '01', label: 'Latest Work' },
-  { sectionId: 'about', num: '02', label: 'About' },
-  { sectionId: 'services', num: '03', label: 'Services' },
-  { sectionId: 'contact', num: '04', label: 'Contact' },
+  { sectionId: 'proof', num: '01', label: 'Experience' },
+  { sectionId: 'latest-work', num: '02', label: 'Selected Work' },
+  { sectionId: 'about', num: '03', label: 'About' },
+  { sectionId: 'process', num: '04', label: 'Process' },
+  { sectionId: 'services', num: '05', label: 'Services' },
+  { sectionId: 'contact', num: '06', label: 'Contact' },
 ]
 
 const LEGACY_HOME = '/old'
 
 const MENU_MS = 800
 const NAV_SCROLL_DURATION = 1.45
+/** Keeps section titles below floating nav (scroll-mt-20 ≈ 80px) */
+const NAV_SCROLL_OFFSET_PX = 80
+const LATEST_WORK_SCROLL_OFFSET_PX = 112
+const NAV_SCROLL_ALIGN = `top top+=${NAV_SCROLL_OFFSET_PX}`
+
+function navScrollAlignFor(sectionId, target) {
+  const id = sectionId || target?.id || ''
+  if (id === 'latest-work') return `top top+=${LATEST_WORK_SCROLL_OFFSET_PX}`
+  return NAV_SCROLL_ALIGN
+}
 const NAV_INDICATOR_SECTIONS = new Set(DESKTOP_LINKS.map(({ sectionId }) => sectionId))
 
 const HOME_SPY_SECTIONS = [
   { domId: 'home-hero', navId: '' },
+  { domId: 'proof', navId: 'proof' },
   { domId: 'latest-work', navId: 'latest-work' },
   { domId: 'about-us-v2', navId: 'about' },
+  { domId: 'process', navId: 'process' },
   { domId: 'services', navId: 'services' },
   { domId: 'contact-v2', navId: 'contact' },
 ]
@@ -87,6 +103,7 @@ function resolveDomSectionId(sectionId, pathname) {
   if (pathname !== '/') return sectionId
   if (sectionId === 'about') return 'about-us-v2'
   if (sectionId === 'contact') return 'contact-v2'
+  if (sectionId === 'process') return 'process'
   return sectionId
 }
 
@@ -95,16 +112,17 @@ function clampSmootherScrollTop(smoother, value) {
   return Math.min(Math.max(0, value), max)
 }
 
-function scrollToElement(target) {
+function scrollToElement(target, sectionId = '') {
   if (!target) return false
+  const align = navScrollAlignFor(sectionId, target)
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   const smoother = ScrollSmoother.get()
   if (smoother) {
     ScrollTrigger.refresh()
     if (reduced) {
-      smoother.scrollTo(target, false, 'top top')
+      smoother.scrollTo(target, false, align)
     } else if (typeof smoother.offset === 'function') {
-      const y = clampSmootherScrollTop(smoother, smoother.offset(target, 'top top'))
+      const y = clampSmootherScrollTop(smoother, smoother.offset(target, align))
       gsap.to(smoother, {
         scrollTop: y,
         duration: NAV_SCROLL_DURATION,
@@ -116,7 +134,7 @@ function scrollToElement(target) {
         },
       })
     } else {
-      smoother.scrollTo(target, false, 'top top')
+      smoother.scrollTo(target, false, align)
     }
   } else {
     target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' })
@@ -201,7 +219,7 @@ export default function Header() {
 
         const base = navSectionBase(sectionId, pathname)
         const domId = resolveDomSectionId(sectionId, base)
-        const scrollToTarget = () => scrollToElement(document.getElementById(domId))
+        const scrollToTarget = () => scrollToElement(document.getElementById(domId), sectionId)
 
         const runScroll = () => {
           if (!scrollToTarget()) {
@@ -462,7 +480,7 @@ export default function Header() {
             <i />
             Index
           </span>
-          <span>Jay Varmora — Designer &amp; Builder</span>
+          <span>Jay Varmora — Shopify Developer</span>
         </p>
         <nav aria-label="Menu">
           <ol className="mn-l">
@@ -483,7 +501,7 @@ export default function Header() {
             ))}
             <li>
               <a href="/old" onClick={goTo('/old', { closeMenuAfter: true })}>
-                <span className="mn-n">05</span>
+                <span className="mn-n">06</span>
                 <span className="mn-t">Old</span>
                 <span className="mn-a" aria-hidden="true">
                   →
@@ -493,15 +511,19 @@ export default function Header() {
           </ol>
         </nav>
         <div className="mn-f">
-          <a className="m" href="mailto:jay@example.com">
-            jay@example.com
+          <a className="m" href="mailto:jayvarmora16@gmail.com">
+            jayvarmora16@gmail.com
           </a>
           <span className="so">
-            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">
+            <a
+              href="https://www.linkedin.com/in/jay-varmora16/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               LinkedIn ↗
             </a>
-            <a href="https://www.awwwards.com/" target="_blank" rel="noopener noreferrer">
-              Awwwards ↗
+            <a href="https://twitter.com/Jay_varmora16" target="_blank" rel="noopener noreferrer">
+              Twitter ↗
             </a>
           </span>
         </div>

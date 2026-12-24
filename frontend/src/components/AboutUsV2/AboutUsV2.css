@@ -308,10 +308,6 @@ html[data-theme='light'] .about-us-v2--caps {
   }
 }
 
-.about-us-v2:not(.is-caps-pinned) .about-us-v2__caps-stage {
-  padding: clamp(64px, 10vh, 120px) var(--au2-cap-gutter);
-}
-
 .about-us-v2:not(.is-caps-pinned) .about-us-v2__cap + .about-us-v2__cap {
   margin-top: clamp(40px, 7vh, 80px);
 }

@@ -2,13 +2,14 @@
   --lw-col-w: min(52vw, 92svh);
   --lw-col-gap: 3.5rem;
   --lw-cap-gap: 50px;
-  --lw-gutter: 40px;
+  --lw-gutter: var(--page-gutter);
   --lw-ink: var(--fg);
   --lw-muted: color-mix(in srgb, var(--lw-ink) 55%, transparent);
   --lw-appear: cubic-bezier(0.11, 0.06, 0.18, 1);
 
   z-index: 2;
   position: relative;
+  scroll-margin-top: 7rem;
   isolation: isolate;
   padding-bottom: 16svh;
   color: var(--lw-ink);
@@ -17,20 +18,45 @@
 
 .latest-work__head {
   z-index: 3;
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 7svh var(--lw-gutter) 6svh;
+  padding: 7svh 0 6svh;
   position: relative;
   background: var(--bg);
 }
 
+.latest-work__head-inner {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+}
+
 .latest-work__heading {
-  margin: 0;
-  font: 300 clamp(4rem, 12vw, 11rem) / 0.86 var(--b);
-  letter-spacing: -0.05em;
   color: var(--lw-ink);
+}
+
+.latest-work__tag {
+  margin: 0 0 8px;
+  font-family: var(--m);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--lw-muted);
+}
+
+.latest-work__outcome {
+  margin: 8px 0 0;
+  font-size: 0.95em;
+  line-height: 1.35;
+  color: var(--lw-ink);
+}
+
+.latest-work__link-label {
+  margin: 10px 0 0;
+  font-size: 0.85em;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--lw-muted);
 }
 
 .latest-work__track {
@@ -144,7 +170,7 @@
   .latest-work {
     --lw-col-w: min(58vw, 90svh);
     --lw-col-gap: 3rem;
-    --lw-gutter: 32px;
+    --lw-gutter: var(--page-gutter);
   }
 
   .latest-work__cap {
@@ -213,7 +239,7 @@
     --lw-col-w: min(92vw, 72svh);
     --lw-col-gap: 5.25rem;
     --lw-cap-gap: 18px;
-    --lw-gutter: 16px;
+    --lw-gutter: var(--page-gutter);
     padding-bottom: 16.5svh;
   }
 
@@ -221,10 +247,6 @@
     align-items: last baseline;
     padding-bottom: clamp(1rem, 3.5vh, 1.5rem);
     z-index: 6;
-  }
-
-  .latest-work__heading {
-    font-size: clamp(3rem, 15vw, 4.5rem);
   }
 
   .latest-work:not(.latest-work--gl) .latest-work__track {
@@ -249,10 +271,6 @@
   .latest-work {
     --lw-col-gap: 5.25rem;
     padding-bottom: 14svh;
-  }
-
-  .latest-work__heading {
-    font-size: clamp(2.75rem, 14vw, 3.25rem);
   }
 
   .latest-work__cap {

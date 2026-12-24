@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { FEEDBACK_ITEMS } from './feedbackData.js'
+import { FEEDBACK_FEATURED_ID, FEEDBACK_ITEMS } from './feedbackData.js'
 import { FeedbackStars, MarqueeMark } from './FeedbackIcons.jsx'
 import { initFeedback } from './feedbackMotion.js'
 import './Feedback.css'
@@ -18,17 +18,20 @@ function MarqueeStrip() {
   )
 }
 
-function FeedbackCard({ item }) {
+function FeedbackCard({ item, featured }) {
   return (
-    <div className={`feedback-card _${item.id}`}>
+    <div className={`feedback-card _${item.id}${featured ? ' feedback-card--featured' : ''}`}>
       <div className="feedback-review front">
+        {featured ? <p className="feedback-card__eyebrow">Client words</p> : null}
         <FeedbackStars className="feedback-star" />
         <div className="feedback-text">{item.quote}</div>
+        {item.result ? <p className="feedback-result">{item.result}</p> : null}
         <div className="feedback-auth">
           <img loading="lazy" src={item.photo} alt={item.name} className="feedback-icon" />
           <div className="feedback-info">
             <div className="feedback-name">{item.name}</div>
             <div className="feedback-desig">{item.role}</div>
+            {item.industry ? <div className="feedback-industry">{item.industry}</div> : null}
           </div>
         </div>
       </div>
@@ -47,7 +50,7 @@ export default function Feedback() {
   }, [])
 
   return (
-    <section className="feedback-section" ref={rootRef} aria-labelledby="feedback-heading">
+    <section className="feedback-section" id="testimonials" ref={rootRef} aria-labelledby="feedback-heading">
       <h2 id="feedback-heading" className="sr-only">
         Testimonials
       </h2>
@@ -61,7 +64,11 @@ export default function Feedback() {
             <div className="feedback-wrap">
               <div className="feedback-wrapp">
                 {FEEDBACK_ITEMS.map((item) => (
-                  <FeedbackCard key={item.id} item={item} />
+                  <FeedbackCard
+                    key={item.id}
+                    item={item}
+                    featured={item.id === FEEDBACK_FEATURED_ID}
+                  />
                 ))}
               </div>
             </div>

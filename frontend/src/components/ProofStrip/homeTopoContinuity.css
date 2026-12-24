@@ -1,0 +1,41 @@
+.home-topo-continuity {
+  --topo-ink: #111210;
+  --topo-line: rgba(238, 235, 227, 0.085);
+  --topo-accent: rgba(212, 255, 58, 0.14);
+  --topo-accent-hot: rgba(212, 255, 58, 0.32);
+
+  position: relative;
+  background: var(--bg);
+}
+
+html[data-theme='light'] .home-topo-continuity {
+  --topo-ink: var(--bg);
+  --topo-line: rgba(17, 18, 16, 0.07);
+  --topo-accent: color-mix(in srgb, var(--green) 55%, transparent);
+  --topo-accent-hot: color-mix(in srgb, var(--green) 75%, transparent);
+}
+
+.home-topo-continuity .mobius-hero {
+  background: transparent;
+}
+
+.home-topo-continuity .mobius-hero__bg {
+  background:
+    radial-gradient(ellipse 72% 58% at 58% 74%, var(--mobius-wash), transparent 72%),
+    radial-gradient(ellipse 48% 40% at 18% 22%, color-mix(in srgb, var(--mobius-fg) 5%, transparent), transparent 70%),
+    transparent;
+}
+
+.home-topo-continuity .proof-strip {
+  background: transparent;
+}
+
+.home-topo-continuity .latest-work,
+.home-topo-continuity .latest-work__head {
+  background: transparent;
+}
+
+.home-topo-continuity__content {
+  position: relative;
+  z-index: 1;
+}

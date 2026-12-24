@@ -7,6 +7,32 @@
   font-display: swap;
 }
 
+.feedback-card__eyebrow {
+  margin: 0 0 0.65rem;
+  font-family: var(--fb-paragraph);
+  font-size: var(--fb-text-sm);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.feedback-card--featured .feedback-review.front {
+  border: 1px solid color-mix(in srgb, var(--fb-neutral) 12%, transparent);
+}
+
+.feedback-result {
+  margin: 0.65rem 0 0;
+  font-size: var(--fb-text-sm);
+  font-style: italic;
+  opacity: 0.85;
+}
+
+.feedback-industry {
+  margin-top: 2px;
+  font-size: 0.85em;
+  opacity: 0.75;
+}
+
 .feedback-section {
   --fb-neutral: #020202;
   --fb-white: #fff;

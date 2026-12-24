@@ -44,17 +44,24 @@ export function initHow(root) {
     pathEl.style.strokeDashoffset = `${pathLen * (1 - p)}`
   }
 
+  const pathHost = root.querySelector('[data-services-path-host]') || section
+  const stage = root.querySelector('[data-services-stage]') || cardsList
+
   const layoutPath = () => {
-    const points = cardEls.map((card) => ({
-      x: card.offsetLeft + card.offsetWidth / 2,
-      y: card.offsetTop + card.offsetHeight / 2,
-    }))
+    const hostRect = pathHost.getBoundingClientRect()
+    const points = cardEls.map((card) => {
+      const r = card.getBoundingClientRect()
+      return {
+        x: r.left - hostRect.left + r.width / 2,
+        y: r.top - hostRect.top + r.height / 2,
+      }
+    })
     if (!points.length) return
 
     const first = points[0]
-    const sectionLeft = -section.getBoundingClientRect().left - 4
-    const right = window.innerWidth + sectionLeft + 8
-    const left = sectionLeft
+    const last = points[points.length - 1]
+    const left = 8
+    const right = hostRect.width - 8
     const startY = first.y - 100
     const dx = first.x - left
     let d = `M ${left} ${startY} C ${left + dx * 0.5} ${startY}, ${first.x - dx * 0.5} ${first.y}, ${first.x} ${first.y}`
@@ -66,11 +73,9 @@ export function initHow(root) {
       d += ` C ${prev.x + gap * 0.5} ${prev.y}, ${cur.x - gap * 0.5} ${cur.y}, ${cur.x} ${cur.y}`
     }
 
-    const last = points[points.length - 1]
-    const endX = right
     const endY = last.y + 100
-    const tail = endX - last.x
-    d += ` C ${last.x + tail * 0.5} ${last.y}, ${endX - tail * 0.5} ${endY}, ${endX} ${endY}`
+    const tail = right - last.x
+    d += ` C ${last.x + tail * 0.5} ${last.y}, ${right - tail * 0.5} ${endY}, ${right} ${endY}`
 
     pathEl.setAttribute('d', d)
     pathLen = pathEl.getTotalLength() || 0
@@ -107,6 +112,8 @@ export function initHow(root) {
     })
   })
   ro.observe(section)
+  ro.observe(pathHost)
+  ro.observe(stage)
   ro.observe(cardsList)
 
   const onReady = () => {

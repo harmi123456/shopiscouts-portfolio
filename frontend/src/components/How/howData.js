@@ -4,9 +4,11 @@ export const HOW_SERVICES = [
     index: 0,
     bg: '#C6F432',
     fg: '#1d2a00',
-    title: 'Shopify Theme Development',
-    description: 'The basic functionality of a Shopify store with customization options',
-    link: null,
+    outcome: 'A faster store that’s easier for your team to merchandise.',
+    title: 'Custom Shopify themes',
+    description:
+      'Online Store 2.0 sections, performance budgets, and editor-friendly layouts — built to convert, not just look good.',
+    link: true,
     sticker: 'custom-quote',
   },
   {
@@ -14,9 +16,11 @@ export const HOW_SERVICES = [
     index: 1,
     bg: '#FF7AC6',
     fg: '#3d0a26',
-    title: 'Website Design',
-    description: 'Basic 4-5 pages website',
-    link: '/contact',
+    outcome: 'Clearer paths to purchase after redesign or migration.',
+    title: 'Redesigns & migrations',
+    description:
+      'Move or refresh your storefront with conversion-focused templates, improved PDP/cart UX, and minimal launch risk.',
+    link: true,
     sticker: null,
   },
   {
@@ -24,9 +28,11 @@ export const HOW_SERVICES = [
     index: 2,
     bg: '#2E90FA',
     fg: '#ffffff',
-    title: 'WordPress Theme Development',
-    description: 'Basic 4-5 pages website',
-    link: '/contact',
+    outcome: 'Measurable gains in speed and checkout confidence.',
+    title: 'CRO & performance',
+    description:
+      'Core Web Vitals, theme audits, and iterative UX improvements on the templates that drive revenue.',
+    link: true,
     sticker: 'spark',
   },
   {
@@ -34,10 +40,11 @@ export const HOW_SERVICES = [
     index: 3,
     bg: '#ED4A1C',
     fg: '#ffffff',
-    title: 'Emailer Design',
+    outcome: 'Stay sharp after launch with a partner who knows your theme.',
+    title: 'Ongoing support',
     description:
-      '4-5 Emailer compatibility with Gmail, Mailchimp, Outlook, and other platforms.',
-    link: '/contact',
+      'Retainers for updates, A/B-ready sections, and ongoing optimization — scoped to your roadmap.',
+    link: true,
     sticker: 'from-price',
   },
 ]

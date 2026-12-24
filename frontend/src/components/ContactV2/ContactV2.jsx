@@ -66,7 +66,7 @@ export default function ContactV2() {
         Contact
       </h2>
       <div className="contact-v2__screen">
-        <div className="contact-v2__center">
+        <div className="contact-v2__center page-container">
           <a
             className="contact-v2__row contact-v2__row--phone"
             href="tel:+919723047268"
@@ -95,13 +95,16 @@ export default function ContactV2() {
               </span>
             </span>
           </a>
+          <p className="contact-v2__availability" data-contact-v2-reveal>
+            Remote (Rajkot, IN) · Typically replies within 1 business day
+          </p>
           <div className="contact-v2__actions" data-contact-v2-reveal>
             <button
               type="button"
               className="contact-v2__connect site-btn--motion"
               onClick={() => setDrawerOpen(true)}
             >
-              <span>LET&apos;S CONNECT</span>
+              <span>Start a project inquiry</span>
               <ButtonArrow />
             </button>
           </div>

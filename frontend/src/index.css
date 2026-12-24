@@ -1,4 +1,6 @@
 @import './theme/themes.css';
+@import './styles/pageContainer.css';
+@import './styles/sectionSystem.css';
 @import './styles/globalButtonHover.css';
 
 * {
@@ -10,6 +12,7 @@
 html {
   background: var(--bg);
   color: var(--bone);
+  scroll-padding-top: 5rem;
   -webkit-font-smoothing: antialiased;
 }
 

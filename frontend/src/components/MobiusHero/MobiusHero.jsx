@@ -1,4 +1,6 @@
 import { useEffect, useRef } from 'react'
+import { openContactDrawer } from '../Contact/contactDrawerBus.js'
+import ButtonArrow from '../ui/ButtonArrow.jsx'
 import { MOBIUS_HERO_CARDS } from './mobiusHeroData.js'
 import { initMobiusHero } from './mobiusHeroMotion.js'
 import './MobiusHero.css'
@@ -22,10 +24,28 @@ export default function MobiusHero() {
             <span className="mobius-hero__intro-mask">
               <span className="mobius-hero__intro-inner">
                 <strong>Jay Varmora</strong>
-                {' — Shopify Developer crafting high-performance eCommerce experiences through clean code, creative thinking, and modern web technologies. Building scalable Shopify stores and seamless digital experiences for ambitious brands.'}
+                {' — Shopify developer building stores that load fast, convert better, and stay easy for your team to run.'}
               </span>
             </span>
           </p>
+          <p className="mobius-hero__proof">
+            <span className="mobius-hero__proof-mask">
+              <span className="mobius-hero__proof-inner">
+                Shopify · CRO · Performance
+                <span className="mobius-hero__proof-ph"> — verified stats [TBD]</span>
+              </span>
+            </span>
+          </p>
+          <div className="mobius-hero__cta-wrap">
+            <button
+              type="button"
+              className="mobius-hero__cta contact-section__connect site-btn--motion"
+              onClick={() => openContactDrawer()}
+            >
+              <span>Start a project</span>
+              <ButtonArrow />
+            </button>
+          </div>
         </div>
 
         <div className="mobius-hero__stack" aria-hidden="false">

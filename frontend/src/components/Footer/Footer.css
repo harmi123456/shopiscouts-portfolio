@@ -28,7 +28,22 @@ html[data-theme='light'] .site-footer {
   justify-content: space-between;
   align-items: center;
   gap: clamp(1rem, 3vw, 2rem);
-  padding: 22px var(--pad);
+  padding-block: 22px;
+}
+
+.site-footer__lead {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  max-width: 28rem;
+  align-items: flex-start;
+}
+
+.site-footer__tagline {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--footer-muted);
 }
 
 .site-footer__copy {

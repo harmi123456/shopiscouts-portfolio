@@ -1,0 +1,19 @@
+/* Matches .about-us-v2__caps-stage width and gutters (do not change About caps CSS) */
+:root {
+  --page-max-width: 1840px;
+  --page-gutter: clamp(16px, 3.4vw, 60px);
+}
+
+@media (width <= 749px) {
+  :root {
+    --page-gutter: clamp(16px, 4vw, 24px);
+  }
+}
+
+.page-container {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--page-max-width);
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}

@@ -18,14 +18,29 @@ export default function How() {
     <section
       className="services-section"
       id="services"
-      aria-label="Services"
+      aria-labelledby="services-heading"
       data-services
       ref={rootRef}
     >
-      <svg className="services-section__path" aria-hidden>
-        <path data-services-path />
-      </svg>
-      <ol className="services-section__cards" data-services-cards>
+      <div className="page-container">
+      <header className="services-section__head" data-section-reveal>
+        <p className="services-section__eyebrow">Services</p>
+        <h2 id="services-heading" className="services-section__title">
+          Shopify builds that{' '}
+          <span className="services-section__title-accent">convert</span>
+        </h2>
+        <p className="services-section__lede">
+          Outcome-led work from first theme to ongoing optimization. Scoped per project; retainers
+          when you want a long-term partner.
+        </p>
+      </header>
+      </div>
+      <div className="services-section__stage-outer" data-services-path-host>
+        <svg className="services-section__path" aria-hidden>
+          <path data-services-path />
+        </svg>
+        <div className="services-section__stage page-container" data-services-stage>
+          <ol className="services-section__cards" data-services-cards>
         {HOW_SERVICES.map((item) => (
           <li
             key={item.id}
@@ -40,24 +55,24 @@ export default function How() {
             <span className="services-section__num">{item.id}</span>
             {item.sticker ? <HowCardSticker kind={item.sticker} /> : null}
             <div className="services-section__body">
+              <p className="services-section__outcome">{item.outcome}</p>
               <h3>{item.title}</h3>
               <p>{item.description}</p>
               {item.link ? (
-                <a
+                <button
+                  type="button"
                   className="services-section__more"
-                  href="#"
-                  onClick={(e) => {
-                    e.preventDefault()
-                    openContactDrawer()
-                  }}
+                  onClick={() => openContactDrawer()}
                 >
-                  Contact us <span aria-hidden>→</span>
-                </a>
+                  Get a custom quote <span aria-hidden>→</span>
+                </button>
               ) : null}
             </div>
           </li>
         ))}
-      </ol>
+          </ol>
+        </div>
+      </div>
     </section>
   )
 }

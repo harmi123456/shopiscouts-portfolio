@@ -14,7 +14,7 @@
   --services-shell-bg: #05080c;
   z-index: 2;
   width: 100%;
-  padding: 140px var(--pad) 60px;
+  padding: clamp(5rem, 11vw, 8.75rem) 0 60px;
   scroll-margin-top: 0;
   position: relative;
   overflow-x: clip;
@@ -24,6 +24,50 @@
 html[data-theme='light'] .services-section {
   --services-path-stroke: #0a0a0a;
   --services-shell-bg: #f5f5f5;
+}
+
+.services-section__head {
+  position: relative;
+  z-index: 2;
+  max-width: 42rem;
+  margin: 0 auto clamp(2.5rem, 6vw, 3.5rem);
+  padding: 0 0 0.5rem;
+  color: var(--bone);
+  text-align: center;
+}
+
+html[data-theme='light'] .services-section__head {
+  color: var(--fg);
+}
+
+.services-section__title-accent {
+  color: var(--green);
+}
+
+.services-section__head .services-section__lede {
+  opacity: 0.82;
+}
+
+.services-section__outcome {
+  margin: 0 0 6px;
+  font-family: var(--services-font-inter);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  opacity: 0.92;
+}
+
+.services-section__stage-outer {
+  position: relative;
+  width: 100vw;
+  max-width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+}
+
+.services-section__stage {
+  position: relative;
+  z-index: 1;
 }
 
 .services-section__path {
@@ -39,8 +83,9 @@ html[data-theme='light'] .services-section {
 .services-section__path path {
   fill: none;
   stroke: var(--services-path-stroke);
-  stroke-width: 8px;
+  stroke-width: 6px;
   stroke-linecap: round;
+  opacity: 0.92;
   will-change: stroke-dashoffset;
 }
 
@@ -49,8 +94,7 @@ html[data-theme='light'] .services-section {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   align-items: start;
   gap: 44px;
-  max-width: 1520px;
-  margin: 0 auto;
+  margin: 0;
   padding: 0;
   list-style: none;
   display: grid;
@@ -119,13 +163,13 @@ html[data-theme='light'] .services-section {
 }
 
 .services-section__body h3 {
-  font-family: var(--services-font-archivo);
-  text-transform: uppercase;
+  font-family: var(--services-font-inter);
+  text-transform: none;
   margin: 0;
-  font-size: 40px;
-  font-weight: 900;
-  font-stretch: 62%;
-  line-height: 0.95em;
+  font-size: clamp(1.15rem, 1.6vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
 }
 
 .services-section__body p {
@@ -146,6 +190,12 @@ html[data-theme='light'] .services-section {
   font-size: 14px;
   font-weight: 600;
   text-decoration: underline color-mix(in srgb, currentColor 45%, transparent);
+  appearance: none;
+  border: none;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+  padding: 0;
 }
 
 .services-section__more:hover {
@@ -348,7 +398,7 @@ html[data-theme='light'] .services-section {
 
 @media (width <= 809.98px) {
   .services-section {
-    padding: 70px var(--pad) 30px;
+    padding: 70px 0 30px;
   }
 
   .services-section__cards {

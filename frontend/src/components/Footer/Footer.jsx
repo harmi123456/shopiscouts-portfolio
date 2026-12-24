@@ -8,8 +8,13 @@ export default function Footer() {
 
   return (
     <footer className="site-footer" aria-label="Footer">
-      <div className="site-footer__bar">
-        <p className="site-footer__copy">© 2026 Jay Varmora. All rights reserved.</p>
+      <div className="site-footer__bar page-container">
+        <div className="site-footer__lead">
+          <p className="site-footer__tagline">
+            Shopify development · conversion optimization · performance-focused builds.
+          </p>
+          <p className="site-footer__copy">© 2026 Jay Varmora. All rights reserved.</p>
+        </div>
         <div className="site-footer__bar-ai">
           <p className="site-footer__ask-label">ASK AI ABOUT ME</p>
           <nav className="site-footer__ask-links" aria-label="Ask AI about Jay Varmora">
