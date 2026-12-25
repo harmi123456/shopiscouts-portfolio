@@ -1,15 +1,18 @@
 import { useEffect, useRef } from 'react'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import {
   RESULTS_STRIP_EYEBROW,
   RESULTS_STRIP_NOTE,
   RESULTS_STRIP_STATS,
 } from './resultsStripData.js'
 import {
-  formatStatValue,
-  parseStatValue,
+  isResultsStripInView,
   runResultsStripCounters,
+  zeroStatDisplay,
 } from './resultsStripCounter.js'
 import './ResultsStrip.css'
+
+const COUNTERS_DONE_ATTR = 'data-results-counters-done'
 
 export default function ResultsStrip() {
   const sectionRef = useRef(null)
@@ -18,14 +21,6 @@ export default function ResultsStrip() {
   useEffect(() => {
     const section = sectionRef.current
     if (!section) return undefined
-
-    const parsed = RESULTS_STRIP_STATS.map((s) => parseStatValue(s.value))
-
-    const setInitial = () => {
-      valueRefs.current.forEach((el, i) => {
-        if (el) el.textContent = formatStatValue(0, parsed[i])
-      })
-    }
 
     const setFinal = () => {
       valueRefs.current.forEach((el, i) => {
@@ -36,29 +31,76 @@ export default function ResultsStrip() {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (reduced) {
       setFinal()
+      section.setAttribute(COUNTERS_DONE_ATTR, 'true')
       return undefined
     }
 
-    setInitial()
+    if (section.getAttribute(COUNTERS_DONE_ATTR) === 'true') {
+      setFinal()
+      return undefined
+    }
 
     let cancelAnim = () => {}
     let started = false
 
+    const startCounters = () => {
+      if (started || section.getAttribute(COUNTERS_DONE_ATTR) === 'true') return
+      if (!isResultsStripInView(section)) return
+
+      started = true
+      section.setAttribute(COUNTERS_DONE_ATTR, 'true')
+      io.disconnect()
+      detachScroll()
+      cancelAnim = runResultsStripCounters(valueRefs.current, RESULTS_STRIP_STATS)
+    }
+
     const io = new IntersectionObserver(
       (entries) => {
         const entry = entries[0]
-        if (!entry?.isIntersecting || started) return
-        started = true
-        io.disconnect()
-        cancelAnim = runResultsStripCounters(valueRefs.current, RESULTS_STRIP_STATS)
+        if (entry?.isIntersecting) startCounters()
       },
-      { threshold: 0.22, rootMargin: '0px 0px -4% 0px' },
+      {
+        root: null,
+        threshold: [0, 0.12, 0.2, 0.35],
+        rootMargin: '0px 0px 0px 0px',
+      },
     )
 
     io.observe(section)
 
+    let scrollBound = false
+    const onScroll = () => startCounters()
+
+    const attachScroll = () => {
+      if (scrollBound) return
+      scrollBound = true
+      ScrollTrigger.addEventListener('scroll', onScroll)
+      ScrollTrigger.addEventListener('scrollEnd', onScroll)
+    }
+
+    const detachScroll = () => {
+      if (!scrollBound) return
+      scrollBound = false
+      ScrollTrigger.removeEventListener('scroll', onScroll)
+      ScrollTrigger.removeEventListener('scrollEnd', onScroll)
+    }
+
+    const onSmootherReady = () => {
+      attachScroll()
+      onScroll()
+    }
+
+    if (document.documentElement.classList.contains('gsap-smooth-active')) {
+      attachScroll()
+      requestAnimationFrame(() => startCounters())
+    } else {
+      window.addEventListener('scrollsmoother:ready', onSmootherReady, { once: true })
+    }
+
     return () => {
       io.disconnect()
+      detachScroll()
+      window.removeEventListener('scrollsmoother:ready', onSmootherReady)
       cancelAnim()
     }
   }, [])
@@ -87,7 +129,7 @@ export default function ResultsStrip() {
                   valueRefs.current[index] = el
                 }}
               >
-                {stat.value}
+                {zeroStatDisplay(stat.value)}
               </p>
               <p className="results-strip__label">{stat.label}</p>
             </li>

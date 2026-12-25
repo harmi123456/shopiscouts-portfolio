@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
+import { useLocation } from 'react-router-dom'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import {
   CUSTOMIZE_MAILTO,
@@ -16,6 +17,11 @@ export default function SocialRail() {
   const rootRef = useRef(null)
   const panelId = useId()
   const copyTimerRef = useRef(null)
+  const location = useLocation()
+  const dockLiftRef = useRef({
+    bindFooter: () => {},
+    updateFooterOffset: () => {},
+  })
 
   useEffect(() => {
     if (!open) return undefined
@@ -46,7 +52,11 @@ export default function SocialRail() {
     let scrollBound = false
 
     const updateFooterOffset = () => {
-      if (!footer) return
+      if (!footer || !footer.isConnected) {
+        root.style.setProperty('--social-dock-footer-lift', '0px')
+        return
+      }
+
       const footerTop = footer.getBoundingClientRect().top
       const viewportH = window.innerHeight
       const dockInset = 12
@@ -58,10 +68,21 @@ export default function SocialRail() {
       root.style.setProperty('--social-dock-footer-lift', `${lift}px`)
     }
 
+    const teardownFooter = () => {
+      io?.disconnect()
+      ro?.disconnect()
+      io = null
+      ro = null
+      footer = null
+    }
+
     const bindFooter = () => {
-      if (footer) return true
+      teardownFooter()
       footer = document.querySelector('.site-footer')
-      if (!footer) return false
+      if (!footer) {
+        updateFooterOffset()
+        return false
+      }
 
       updateFooterOffset()
 
@@ -77,6 +98,8 @@ export default function SocialRail() {
       return true
     }
 
+    dockLiftRef.current = { bindFooter, updateFooterOffset }
+
     const onScroll = () => updateFooterOffset()
 
     const attachScroll = () => {
@@ -87,7 +110,7 @@ export default function SocialRail() {
       window.addEventListener('resize', onScroll, { passive: true })
     }
 
-  const onSmootherReady = () => {
+    const onSmootherReady = () => {
       bindFooter()
       updateFooterOffset()
       attachScroll()
@@ -112,9 +135,9 @@ export default function SocialRail() {
 
     if (document.documentElement.classList.contains('gsap-smooth-active')) {
       onSmootherReady()
-    } else {
-      window.addEventListener('scrollsmoother:ready', onSmootherReady, { once: true })
     }
+
+    window.addEventListener('scrollsmoother:ready', onSmootherReady)
 
     window.setTimeout(() => {
       bindFooter()
@@ -123,8 +146,7 @@ export default function SocialRail() {
 
     return () => {
       contentObserver?.disconnect()
-      io?.disconnect()
-      ro?.disconnect()
+      teardownFooter()
       window.removeEventListener('scrollsmoother:ready', onSmootherReady)
       if (scrollBound) {
         ScrollTrigger.removeEventListener('scroll', onScroll)
@@ -132,8 +154,40 @@ export default function SocialRail() {
         window.removeEventListener('resize', onScroll)
       }
       root.style.removeProperty('--social-dock-footer-lift')
+      dockLiftRef.current = {
+        bindFooter: () => {},
+        updateFooterOffset: () => {},
+      }
     }
   }, [])
+
+  useEffect(() => {
+    const root = rootRef.current
+    if (!root) return undefined
+
+    const syncDockPosition = () => {
+      const { bindFooter, updateFooterOffset } = dockLiftRef.current
+      bindFooter()
+      updateFooterOffset()
+    }
+
+    const onReady = () => syncDockPosition()
+    window.addEventListener('scrollsmoother:ready', onReady)
+
+    let raf2 = 0
+    const raf1 = requestAnimationFrame(() => {
+      raf2 = requestAnimationFrame(syncDockPosition)
+    })
+
+    const timer = window.setTimeout(syncDockPosition, 520)
+
+    return () => {
+      window.removeEventListener('scrollsmoother:ready', onReady)
+      cancelAnimationFrame(raf1)
+      if (raf2) cancelAnimationFrame(raf2)
+      window.clearTimeout(timer)
+    }
+  }, [location.pathname])
 
   const openFormFromBadge = () => {
     setOpen(false)

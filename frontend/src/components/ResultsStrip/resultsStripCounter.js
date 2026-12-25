@@ -27,6 +27,22 @@ export function formatStatValue(progress, { target, suffix, decimals }) {
   return `${display}${suffix}`
 }
 
+/** Zero-state label for SSR/first paint (matches animated start). */
+export function zeroStatDisplay(value) {
+  return formatStatValue(0, parseStatValue(value))
+}
+
+/** Viewport visibility for counters (works with ScrollSmoother transforms). */
+export function isResultsStripInView(section) {
+  if (!section) return false
+  const rect = section.getBoundingClientRect()
+  const viewportH = window.innerHeight || document.documentElement.clientHeight
+  if (rect.bottom <= 0 || rect.top >= viewportH) return false
+  const visiblePx = Math.min(rect.bottom, viewportH) - Math.max(rect.top, 0)
+  const minPx = Math.min(72, rect.height * 0.18)
+  return visiblePx >= minPx
+}
+
 /**
  * @param {HTMLElement[]} elements `.results-strip__value` nodes
  * @param {{ value: string }[]} stats
