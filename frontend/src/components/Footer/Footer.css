@@ -234,7 +234,7 @@ html[data-theme='light'] .site-footer {
   }
 
   .site-footer__lead{
-    align-items: center;
+    align-items: center;  
     text-align: center;
   }
 }

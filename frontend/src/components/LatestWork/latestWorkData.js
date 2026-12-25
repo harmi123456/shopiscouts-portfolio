@@ -14,7 +14,6 @@ export const LATEST_WORK_PROJECTS = [
     linkLabel: 'View case study',
     image: '/assets/latest-work/hipromine.webp',
     videoStem: 'hipromine.73532c7e',
-    href: 'https://melon.studio/work/hipromine',
     caseStudySlug: 'hipromine',
   },
   {
@@ -27,7 +26,6 @@ export const LATEST_WORK_PROJECTS = [
     linkLabel: 'View case study',
     image: '/assets/latest-work/sawicki-legal.webp',
     videoStem: 'sawicki-legal.3a81741e',
-    href: 'https://melon.studio/work/sawicki-legal',
     caseStudySlug: 'sawicki-legal',
   },
   {
@@ -40,7 +38,6 @@ export const LATEST_WORK_PROJECTS = [
     linkLabel: 'View case study',
     image: '/assets/latest-work/mastercard-music.webp',
     videoStem: 'mastercard-music.74b4874e',
-    href: 'https://melon.studio/work/mastercard-music',
     caseStudySlug: 'mastercard-music',
   },
   {
@@ -53,7 +50,6 @@ export const LATEST_WORK_PROJECTS = [
     linkLabel: 'View project',
     image: '/assets/latest-work/all-aces-games.webp',
     videoStem: 'allaces-games.798ce7ca',
-    href: 'https://melon.studio/work/allaces-games',
     caseStudySlug: null,
   },
   {
@@ -66,7 +62,6 @@ export const LATEST_WORK_PROJECTS = [
     linkLabel: 'View project',
     image: '/assets/latest-work/onedynamics.webp',
     videoStem: 'onedynamics.5d1013f1',
-    href: 'https://melon.studio/work/onedynamics',
     caseStudySlug: null,
   },
   {
@@ -79,7 +74,6 @@ export const LATEST_WORK_PROJECTS = [
     linkLabel: 'View project',
     image: '/assets/latest-work/huuuge-games.webp',
     videoStem: 'huuuge-games.d28103a2',
-    href: 'https://melon.studio/work/huuuge-games',
     caseStudySlug: null,
   },
   {
@@ -92,7 +86,6 @@ export const LATEST_WORK_PROJECTS = [
     linkLabel: 'View project',
     image: '/assets/latest-work/interact.webp',
     videoStem: 'ipg-interact.2a67d51b',
-    href: 'https://melon.studio/work/ipg-interact',
     caseStudySlug: null,
   },
 ]

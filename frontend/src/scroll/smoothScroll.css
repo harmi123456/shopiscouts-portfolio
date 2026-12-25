@@ -5,17 +5,27 @@
   height: 100%;
   overflow: hidden;
   overscroll-behavior: none;
+  touch-action: pan-y;
 }
 
 #smooth-content {
   width: 100%;
   max-width: 100%;
   overflow: clip;
+  will-change: transform;
+}
+
+html.gsap-smooth-active {
+  scroll-behavior: auto;
 }
 
 html.gsap-smooth-active,
 html.gsap-smooth-active body {
   overscroll-behavior: none;
+}
+
+html.gsap-smooth-active body {
+  overflow: hidden;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -5,7 +5,7 @@ gsap.registerPlugin(ScrollTrigger, ScrollSmoother)
 
 const SCROLLER = '#smooth-wrapper'
 const READY_EVENT = 'scrollsmoother:ready'
-const STEP_MIN_H = 820
+const STEP_PIN_MIN = 200
 const SLIDE_MS = 550
 
 function getScroller() {
@@ -139,7 +139,8 @@ function bindStickyPin(root, reduced, disablePin) {
     trigger: layout,
     scroller,
     start: 'top top+=88',
-    end: () => `+=${Math.max(stepsCol.offsetHeight - window.innerHeight * 0.35, STEP_MIN_H)}`,
+    end: () =>
+      `+=${Math.max(stepsCol.offsetHeight - window.innerHeight * 0.35, STEP_PIN_MIN)}`,
     pin: media,
     pinSpacing: false,
     anticipatePin: 1,

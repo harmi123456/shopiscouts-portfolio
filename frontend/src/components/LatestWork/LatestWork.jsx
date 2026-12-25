@@ -29,7 +29,7 @@ export default function LatestWork() {
       <div className="latest-work__cap-float" aria-hidden="true" />
       <div className="latest-work__track" id="latest-work-track">
         {LATEST_WORK_PROJECTS.map(
-          ({ slug, title, tag, kind, outcome, linkLabel, image, videoStem, href, caseStudySlug }) => {
+          ({ slug, title, tag, kind, outcome, linkLabel, image, videoStem, caseStudySlug }) => {
             const caseStudyTo = caseStudySlug ? `/work/${caseStudySlug}` : null
             const cardLabel = `${title}: ${linkLabel}`
             const cardImage = (
@@ -56,15 +56,9 @@ export default function LatestWork() {
                 {cardImage}
               </Link>
             ) : (
-              <a
-                className="latest-work__card"
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={cardLabel}
-              >
+              <div className="latest-work__card latest-work__card--static" aria-label={cardLabel}>
                 {cardImage}
-              </a>
+              </div>
             )}
             <div className="latest-work__cap">
               <p className="latest-work__tag">{tag}</p>

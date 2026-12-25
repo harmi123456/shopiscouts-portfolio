@@ -10,12 +10,15 @@ import ContactV2 from './components/ContactV2/ContactV2.jsx'
 import Footer from './components/Footer/Footer.jsx'
 import MobiusHero from './components/MobiusHero/MobiusHero.jsx'
 import ProofStrip from './components/ProofStrip/ProofStrip.jsx'
+import ResultsStrip from './components/ResultsStrip/ResultsStrip.jsx'
 import HomeTopoContinuity from './components/ProofStrip/HomeTopoContinuity.jsx'
 import Process from './components/Process/Process.jsx'
 import AboutUsV2 from './components/AboutUsV2/AboutUsV2.jsx'
+import MarqueeHover from './components/MarqueeHover/MarqueeHover.jsx'
 import SocialRail from './components/SocialRail/SocialRail.jsx'
 import SiteCursor from './cursor/SiteCursor.jsx'
 import CaseStudyPage from './pages/CaseStudyPage.jsx'
+import OldHomePage from './pages/OldHomePage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
 import { initSectionReveal } from './scroll/sectionReveal.js'
 import './scroll/smoothScroll.css'
@@ -27,8 +30,10 @@ function HomePage() {
       <HomeTopoContinuity>
         <MobiusHero />
         <ProofStrip />
+        <ResultsStrip />
         <LatestWork />
       </HomeTopoContinuity>
+      <MarqueeHover />
       <AboutUsV2 />
       <Process />
       <How />
@@ -41,7 +46,7 @@ function HomePage() {
 
 function App() {
   const location = useLocation()
-  useGsapScroll()
+  useGsapScroll(location.pathname)
 
   useEffect(() => {
     let cleanup = () => {}
@@ -66,7 +71,7 @@ function App() {
             <Route path="/" element={<HomePage />} />
             <Route path="/work/:slug" element={<CaseStudyPage />} />
             <Route path="/work" element={<Navigate to="/#latest-work" replace />} />
-            <Route path="/old" element={<Navigate to="/" replace />} />
+            <Route path="/old" element={<OldHomePage />} />
             <Route path="/about" element={<Navigate to="/#about" replace />} />
             <Route path="/products" element={<Navigate to="/" replace />} />
             <Route path="/process" element={<Navigate to="/#process" replace />} />

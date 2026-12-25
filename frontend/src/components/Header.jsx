@@ -109,29 +109,35 @@ function scrollToElement(target, sectionId = '') {
   if (!target) return false
   const align = navScrollAlignFor(sectionId, target)
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  const smoother = ScrollSmoother.get()
-  if (smoother) {
-    ScrollTrigger.refresh()
-    if (reduced) {
-      smoother.scrollTo(target, false, align)
-    } else if (typeof smoother.offset === 'function') {
-      const y = clampSmootherScrollTop(smoother, smoother.offset(target, align))
-      gsap.to(smoother, {
-        scrollTop: y,
-        duration: NAV_SCROLL_DURATION,
-        ease: 'power2.inOut',
-        overwrite: 'auto',
-        onComplete: () => {
-          const max = ScrollTrigger.maxScroll(window)
-          if (smoother.scrollTop() > max) smoother.scrollTop(max)
-        },
-      })
+
+  const run = () => {
+    const smoother = ScrollSmoother.get()
+    if (smoother) {
+      if (reduced) {
+        smoother.scrollTo(target, false, align)
+        return
+      }
+      if (typeof smoother.offset === 'function') {
+        const y = clampSmootherScrollTop(smoother, smoother.offset(target, align))
+        gsap.to(smoother, {
+          scrollTop: y,
+          duration: NAV_SCROLL_DURATION,
+          ease: 'power3.inOut',
+          overwrite: 'auto',
+          onComplete: () => {
+            const max = ScrollTrigger.maxScroll(window)
+            if (smoother.scrollTop() > max) smoother.scrollTop(max)
+          },
+        })
+      } else {
+        smoother.scrollTo(target, true, align)
+      }
     } else {
-      smoother.scrollTo(target, false, align)
+      target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' })
     }
-  } else {
-    target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' })
   }
+
+  requestAnimationFrame(run)
   return true
 }
 

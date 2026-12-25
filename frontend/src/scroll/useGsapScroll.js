@@ -1,46 +1,89 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ScrollSmoother } from 'gsap/ScrollSmoother'
 
 gsap.registerPlugin(ScrollTrigger, ScrollSmoother)
 
-export function useGsapScroll() {
+ScrollTrigger.config({ limitCallbacks: true })
+
+function prefersReducedMotion() {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches
+}
+
+function isTouchLikeViewport() {
+  return (
+    window.matchMedia('(pointer: coarse)').matches || window.innerWidth <= 900
+  )
+}
+
+function scheduleScrollRefresh() {
+  requestAnimationFrame(() => {
+    ScrollTrigger.refresh()
+    window.dispatchEvent(new Event('scrollsmoother:ready'))
+  })
+}
+
+export function useGsapScroll(pathname = '/') {
+  const smootherRef = useRef(null)
+
   useEffect(() => {
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduce) return undefined
+    if (prefersReducedMotion()) return undefined
 
     const wrapper = document.querySelector('#smooth-wrapper')
     const content = document.querySelector('#smooth-content')
     if (!wrapper || !content) return undefined
 
-    const touch = matchMedia('(pointer: coarse)').matches || innerWidth <= 749
+    const touch = isTouchLikeViewport()
     const smoother = ScrollSmoother.create({
       wrapper: '#smooth-wrapper',
       content: '#smooth-content',
-      smooth: touch ? 1 : 1.15,
-      smoothTouch: touch ? 0.14 : 0.12,
+      smooth: touch ? 0.95 : 1.28,
+      smoothTouch: touch ? 0.18 : 0.14,
       effects: false,
       normalizeScroll: true,
       ignoreMobileResize: true,
     })
 
+    smootherRef.current = smoother
     document.documentElement.classList.add('gsap-smooth-active')
-    window.dispatchEvent(new Event('scrollsmoother:ready'))
+    scheduleScrollRefresh()
 
-    const ro = new ResizeObserver(() => {
-      ScrollTrigger.refresh()
-    })
+    let resizeRaf = 0
+    const queueRefresh = () => {
+      cancelAnimationFrame(resizeRaf)
+      resizeRaf = requestAnimationFrame(() => ScrollTrigger.refresh())
+    }
+
+    const ro = new ResizeObserver(queueRefresh)
     ro.observe(content)
-    ro.observe(document.body)
 
-    requestAnimationFrame(() => ScrollTrigger.refresh())
-    requestAnimationFrame(() => window.dispatchEvent(new Event('scrollsmoother:ready')))
+    const onWindowResize = () => queueRefresh()
+    window.addEventListener('resize', onWindowResize, { passive: true })
 
     return () => {
+      cancelAnimationFrame(resizeRaf)
       ro.disconnect()
-      smoother?.kill()
+      window.removeEventListener('resize', onWindowResize)
+      smoother.kill()
+      smootherRef.current = null
       document.documentElement.classList.remove('gsap-smooth-active')
     }
   }, [])
+
+  useEffect(() => {
+    if (prefersReducedMotion()) return undefined
+
+    const smoother = ScrollSmoother.get()
+    if (smoother) {
+      smoother.scrollTop(0, false)
+    } else {
+      window.scrollTo(0, 0)
+    }
+
+    scheduleScrollRefresh()
+    return undefined
+  }, [pathname])
+
+  return null
 }

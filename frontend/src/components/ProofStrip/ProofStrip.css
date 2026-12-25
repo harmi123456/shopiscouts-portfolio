@@ -126,14 +126,16 @@ html[data-theme='light'] .proof-strip__prio:not(.is-active) span:last-child {
 }
 
 .proof-strip__steps {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(28px, 4.5vh, 48px);
   flex: 1.05 1 420px;
   min-width: 0;
 }
 
 .proof-strip__step {
   display: flex;
-  align-items: center;
-  min-height: 820px;
+  align-items: flex-start;
   position: relative;
   z-index: 1;
 }
@@ -144,7 +146,7 @@ html[data-theme='light'] .proof-strip__prio:not(.is-active) span:last-child {
   align-items: start;
   column-gap: clamp(16px, 2.4vw, 28px);
   margin: 0;
-  padding: 8px 0;
+  padding: 0;
   border: 0;
   background: none;
   font: inherit;
@@ -213,7 +215,8 @@ html[data-theme='light'] .proof-strip__prio:not(.is-active) span:last-child {
 }
 
 .proof-strip__steps-spacer {
-  height: clamp(140px, 20vh, 220px);
+  flex: 0 0 auto;
+  height: clamp(32px, 6vh, 72px);
 }
 
 .proof-strip__media {
@@ -654,10 +657,7 @@ html[data-theme='light'] .proof-strip__prio:not(.is-active) span:last-child {
   }
 
   .proof-strip__step {
-    display: flex;
     align-items: flex-start;
-    min-height: clamp(300px, 40vh, 440px);
-    padding: 10px 0;
   }
 
   .proof-strip__step button {
@@ -674,7 +674,7 @@ html[data-theme='light'] .proof-strip__prio:not(.is-active) span:last-child {
   }
 
   .proof-strip__steps-spacer {
-    height: clamp(56px, 8vh, 96px);
+    height: clamp(24px, 5vh, 48px);
   }
 
   .proof-strip__screen {
@@ -702,9 +702,8 @@ html[data-theme='light'] .proof-strip__prio:not(.is-active) span:last-child {
     display: none;
   }
 
-  .proof-strip__step {
-    min-height: auto;
-    padding: 28px 0;
+  .proof-strip__steps {
+    gap: clamp(20px, 5vw, 32px);
   }
 
   .proof-strip__steps-spacer {
